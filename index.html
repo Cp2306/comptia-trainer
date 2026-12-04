@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA Exam Drill | SY0-801 · CS0-004 · PT0-003</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-tag">SEC//DRILL</span>
+        <h1>CompTIA Active Recall Hub</h1>
+      </div>
+
+      <nav class="exam-tabs" aria-label="Exam Track">
+        <button class="tab-btn active" data-exam="SY0-801">Security+ <span>SY0-801</span></button>
+        <button class="tab-btn" data-exam="CS0-004">CySA+ <span>CS0-004</span></button>
+        <button class="tab-btn" data-exam="PT0-003">PenTest+ <span>PT0-003</span></button>
+      </nav>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card readiness-card">
+        <div class="stat-header">
+          <span class="stat-label">Simulated Score (100–900)</span>
+          <span class="stat-value" id="readiness-score">500</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meter-fill" style="width: 50%"></div>
+          <div class="pass-marker" title="Passing Score: 750">
+            <span>750 PASS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="accuracy-val">0%</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="streak-val">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <span class="stat-value" id="count-val">0</span>
+      </div>
+    </section>
+
+    <div class="controls-row">
+      <div class="mode-pills">
+        <button class="pill-btn active" data-mode="all">All Drills</button>
+        <button class="pill-btn" data-mode="recall">Typed Recall</button>
+        <button class="pill-btn" data-mode="scenario">Concepts & Logs</button>
+        <button class="pill-btn missed-pill" data-mode="missed">
+          Missed Items (<span id="missed-count">0</span>)
+        </button>
+      </div>
+      <button class="reset-btn" id="reset-btn" title="Reset progress for current exam">Reset Track</button>
+    </div>
+
+    <main class="drill-card" id="drill-card">
+      <div class="card-meta">
+        <span class="domain-badge" id="domain-badge">Domain 1.0</span>
+        <span class="type-badge" id="type-badge">CONCEPT</span>
+      </div>
+
+      <p class="prompt-text" id="prompt-text">Loading prompt...</p>
+
+      <pre class="code-snippet hidden" id="code-snippet"></pre>
+
+      <!-- Multiple Choice Container -->
+      <div class="options-grid" id="options-grid"></div>
+
+      <!-- Typed Recall Container -->
+      <form class="recall-form hidden" id="recall-form" autocomplete="off">
+        <input
+          type="text"
+          id="recall-input"
+          class="recall-input"
+          placeholder="Type exact answer and press Enter..."
+        />
+        <button type="submit" class="submit-btn">Check</button>
+      </form>
+
+      <div class="feedback-box hidden" id="feedback-box">
+        <div class="feedback-status" id="feedback-status"></div>
+        <p class="feedback-explanation" id="feedback-explanation"></p>
+        <button class="next-btn" id="next-btn">Next Prompt <kbd>Enter</kbd></button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Built for SY0-801, CS0-004 &amp; PT0-003 prep · Target: 750/900</span>
+      <span>Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> to select · <kbd>Enter</kbd> to advance</span>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
