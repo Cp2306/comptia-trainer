@@ -1,0 +1,252 @@
+const STORAGE_KEY = "comptia_drill_state_v1";
+
+const defaultExamState = () => ({
+  correct: 0,
+  total: 0,
+  streak: 0,
+  missedIds: []
+});
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  "SY0-801": defaultExamState(),
+  "CS0-004": defaultExamState(),
+  "PT0-003": defaultExamState()
+};
+
+let currentExam = "SY0-801";
+let currentMode = "all";
+let currentQuestion = null;
+let awaitingNext = false;
+let lastQuestionId = null;
+
+// DOM Elements
+const tabBtns = document.querySelectorAll(".tab-btn");
+const pillBtns = document.querySelectorAll(".pill-btn");
+const resetBtn = document.getElementById("reset-btn");
+
+const readinessScoreEl = document.getElementById("readiness-score");
+const meterFillEl = document.getElementById("meter-fill");
+const accuracyValEl = document.getElementById("accuracy-val");
+const streakValEl = document.getElementById("streak-val");
+const countValEl = document.getElementById("count-val");
+const missedCountEl = document.getElementById("missed-count");
+
+const domainBadgeEl = document.getElementById("domain-badge");
+const typeBadgeEl = document.getElementById("type-badge");
+const promptTextEl = document.getElementById("prompt-text");
+const codeSnippetEl = document.getElementById("code-snippet");
+const optionsGridEl = document.getElementById("options-grid");
+const recallFormEl = document.getElementById("recall-form");
+const recallInputEl = document.getElementById("recall-input");
+const feedbackBoxEl = document.getElementById("feedback-box");
+const feedbackStatusEl = document.getElementById("feedback-status");
+const feedbackExplanationEl = document.getElementById("feedback-explanation");
+const nextBtnEl = document.getElementById("next-btn");
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function updateStatsUI() {
+  const s = state[currentExam];
+  const acc = s.total === 0 ? 0 : Math.round((s.correct / s.total) * 100);
+
+  // Map accuracy onto CompTIA's 100-900 scale (starts at 500 baseline until answered)
+  const simScore = s.total === 0 ? 500 : Math.round(100 + (acc / 100) * 800);
+  const pctFill = ((simScore - 100) / 800) * 100;
+
+  readinessScoreEl.textContent = simScore;
+  meterFillEl.style.width = `${Math.min(100, Math.max(0, pctFill))}%`;
+  meterFillEl.classList.toggle("passing", simScore >= 750);
+
+  accuracyValEl.textContent = `${acc}%`;
+  streakValEl.textContent = s.streak;
+  countValEl.textContent = s.total;
+  missedCountEl.textContent = s.missedIds.length;
+}
+
+function getPool() {
+  const bank = QUESTION_BANK[currentExam] || [];
+  const missedSet = new Set(state[currentExam].missedIds);
+
+  if (currentMode === "missed") {
+    return bank.filter((q) => missedSet.has(q.id));
+  }
+  if (currentMode === "recall") {
+    return bank.filter((q) => q.type === "recall");
+  }
+  if (currentMode === "scenario") {
+    return bank.filter((q) => q.type === "mc");
+  }
+  return bank;
+}
+
+function loadNextQuestion() {
+  awaitingNext = false;
+  feedbackBoxEl.classList.add("hidden");
+  feedbackBoxEl.classList.remove("correct", "wrong");
+
+  const pool = getPool();
+
+  if (pool.length === 0) {
+    domainBadgeEl.textContent = currentExam;
+    typeBadgeEl.textContent = "QUEUE CLEAR";
+    promptTextEl.textContent =
+      currentMode === "missed"
+        ? "Zero missed items left in this track. Switch back to All Drills to keep going."
+        : "No prompts found in this filter yet. Add more items to questions.js!";
+    codeSnippetEl.classList.add("hidden");
+    optionsGridEl.innerHTML = "";
+    recallFormEl.classList.add("hidden");
+    return;
+  }
+
+  let candidates = pool.filter((q) => q.id !== lastQuestionId);
+  if (candidates.length === 0) candidates = pool;
+
+  currentQuestion = candidates[Math.floor(Math.random() * candidates.length)];
+  lastQuestionId = currentQuestion.id;
+
+  domainBadgeEl.textContent = currentQuestion.domain;
+  typeBadgeEl.textContent = currentQuestion.type === "recall" ? "TYPED RECALL" : "CONCEPT / LOG";
+  promptTextEl.textContent = currentQuestion.prompt;
+
+  if (currentQuestion.snippet) {
+    codeSnippetEl.textContent = currentQuestion.snippet;
+    codeSnippetEl.classList.remove("hidden");
+  } else {
+    codeSnippetEl.classList.add("hidden");
+  }
+
+  if (currentQuestion.type === "recall") {
+    optionsGridEl.classList.add("hidden");
+    recallFormEl.classList.remove("hidden");
+    recallInputEl.value = "";
+    recallInputEl.disabled = false;
+    setTimeout(() => recallInputEl.focus(), 20);
+  } else {
+    recallFormEl.classList.add("hidden");
+    optionsGridEl.classList.remove("hidden");
+    renderOptions(currentQuestion.options);
+  }
+}
+
+function renderOptions(options) {
+  optionsGridEl.innerHTML = "";
+  options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.dataset.index = idx;
+    btn.innerHTML = `<span class="option-key">${idx + 1}</span><span>${optText}</span>`;
+    btn.addEventListener("click", () => handleMultipleChoice(idx));
+    optionsGridEl.appendChild(btn);
+  });
+}
+
+function recordResult(isCorrect, correctLabel) {
+  awaitingNext = true;
+  const s = state[currentExam];
+  s.total += 1;
+
+  if (isCorrect) {
+    s.correct += 1;
+    s.streak += 1;
+    s.missedIds = s.missedIds.filter((id) => id !== currentQuestion.id);
+    feedbackBoxEl.classList.add("correct");
+    feedbackStatusEl.textContent = "CORRECT";
+  } else {
+    s.streak = 0;
+    if (!s.missedIds.includes(currentQuestion.id)) {
+      s.missedIds.push(currentQuestion.id);
+    }
+    feedbackBoxEl.classList.add("wrong");
+    feedbackStatusEl.textContent = `INCORRECT — Expected: ${correctLabel}`;
+  }
+
+  feedbackExplanationEl.textContent = currentQuestion.explanation;
+  feedbackBoxEl.classList.remove("hidden");
+  saveState();
+  updateStatsUI();
+}
+
+function handleMultipleChoice(selectedIndex) {
+  if (awaitingNext || !currentQuestion) return;
+
+  const buttons = optionsGridEl.querySelectorAll(".option-btn");
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === currentQuestion.answerIndex) {
+      btn.classList.add("correct");
+    } else if (idx === selectedIndex) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const isCorrect = selectedIndex === currentQuestion.answerIndex;
+  const correctLabel = currentQuestion.options[currentQuestion.answerIndex];
+  recordResult(isCorrect, correctLabel);
+}
+
+recallFormEl.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (awaitingNext) {
+    loadNextQuestion();
+    return;
+  }
+  const userVal = recallInputEl.value.trim().toLowerCase();
+  if (!userVal) return;
+
+  recallInputEl.disabled = true;
+  const accepted = currentQuestion.answers.map((a) => a.toLowerCase());
+  const isCorrect = accepted.includes(userVal);
+  recordResult(isCorrect, currentQuestion.answers[0]);
+});
+
+nextBtnEl.addEventListener("click", loadNextQuestion);
+
+tabBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentExam = btn.dataset.exam;
+    lastQuestionId = null;
+    updateStatsUI();
+    loadNextQuestion();
+  });
+});
+
+pillBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    pillBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    lastQuestionId = null;
+    loadNextQuestion();
+  });
+});
+
+resetBtn.addEventListener("click", () => {
+  state[currentExam] = defaultExamState();
+  saveState();
+  updateStatsUI();
+  loadNextQuestion();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && awaitingNext) {
+    e.preventDefault();
+    loadNextQuestion();
+    return;
+  }
+
+  if (!awaitingNext && currentQuestion && currentQuestion.type === "mc") {
+    const num = parseInt(e.key, 10);
+    if (num >= 1 && num <= currentQuestion.options.length) {
+      handleMultipleChoice(num - 1);
+    }
+  }
+});
+
+// Initialize
+updateStatsUI();
+loadNextQuestion();
