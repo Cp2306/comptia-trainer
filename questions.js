@@ -36,7 +36,267 @@ const QUESTION_BANK = {
       ],
       answerIndex: 0,
       explanation: "Indirect prompt injection hides malicious instructions inside external data sources that an AI model processes."
-    }
+    },
+     {
+      id: "sec-4",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for SSH, SCP, and SFTP:",
+      answers: ["22"],
+      explanation: "SSH, SCP, and SFTP all operate securely over TCP port 22."
+    },
+    {
+      id: "sec-5",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for RDP (Remote Desktop Protocol):",
+      answers: ["3389"],
+      explanation: "RDP uses TCP and UDP port 3389 for graphical remote Windows sessions."
+    },
+    {
+      id: "sec-6",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default UDP port number used for Syslog:",
+      answers: ["514"],
+      explanation: "Standard unencrypted Syslog sends log messages over UDP port 514 (Syslog over TLS uses TCP 6514)."
+    },
+    {
+      id: "sec-7",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for direct SMB file sharing:",
+      answers: ["445"],
+      explanation: "Modern SMB runs directly over TCP port 445 without needing NetBIOS."
+    },
+    {
+      id: "sec-8",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default UDP port number used by NTP (Network Time Protocol):",
+      answers: ["123"],
+      explanation: "NTP synchronizes clocks across network devices over UDP port 123 for accurate log correlation."
+    },
+    {
+      id: "sec-9",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default UDP port number used for RADIUS authentication:",
+      answers: ["1812"],
+      explanation: "RADIUS uses UDP port 1812 for authentication/authorization and UDP 1813 for accounting."
+    },
+    {
+      id: "sec-10",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for TACACS+:",
+      answers: ["49"],
+      explanation: "TACACS+ uses TCP port 49 and encrypts the entire payload, unlike RADIUS."
+    },
+    {
+      id: "sec-11",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for IMAPS (IMAP over TLS):",
+      answers: ["993"],
+      explanation: "IMAPS encrypts email retrieval over TCP port 993 (unencrypted IMAP uses port 143)."
+    },
+    {
+      id: "sec-12",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP/UDP port number used for Kerberos authentication:",
+      answers: ["88"],
+      explanation: "Kerberos ticket-granting requests operate over port 88."
+    },
+    {
+      id: "sec-13",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for Microsoft SQL Server:",
+      answers: ["1433"],
+      explanation: "Microsoft SQL Server listens on TCP port 1433 by default."
+    },
+    {
+      id: "sec-14",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "A security team places decoy files and fake credentials inside an internal file share to detect lateral movement early. Which control is this?",
+      options: [
+        "Honeytoken / Deception technology",
+        "Data Loss Prevention (DLP)",
+        "Mandatory Access Control (MAC)",
+        "Network Access Control (NAC)"
+      ],
+      answerIndex: 0,
+      explanation: "Honeytokens are decoy data artifacts designed to trigger an alert the moment an unauthorized actor accesses them."
+    },
+    {
+      id: "sec-15",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "In a Zero Trust architecture, which component evaluates user identity, device posture, and context before granting access to a resource?",
+      options: [
+        "Policy Decision Point (PDP)",
+        "Public Key Infrastructure (PKI)",
+        "Border Gateway Protocol (BGP)",
+        "RAID Controller"
+      ],
+      answerIndex: 0,
+      explanation: "The Policy Decision Point (PDP) evaluates trust signals and makes the allow/deny decision, while the PEP enforces it."
+    },
+    {
+      id: "sec-16",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which cryptographic property ensures that if a server's long-term private key is compromised in the future, previously captured TLS session traffic cannot be decrypted?",
+      options: [
+        "Perfect Forward Secrecy (PFS)",
+        "Key Escrow",
+        "Salting",
+        "Security through Obscurity"
+      ],
+      answerIndex: 0,
+      explanation: "Perfect Forward Secrecy uses ephemeral session keys (such as ECDHE) so past sessions remain unreadable even if the server private key leaks."
+    },
+    {
+      id: "sec-17",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "An attacker compromises a popular third-party JavaScript library used by hundreds of websites to skim payment data. What type of attack is this?",
+      options: [
+        "Supply Chain Attack",
+        "Watering Hole Attack",
+        "ARP Spoofing",
+        "Bluesnarfing"
+      ],
+      answerIndex: 0,
+      explanation: "Compromising an upstream software vendor, library, or dependency to infect downstream users is a supply chain attack."
+    },
+    {
+      id: "sec-18",
+      domain: "Threats & AI Security",
+      type: "mc",
+      prompt: "An attacker intentionally feeds mislabeled samples into an organization's machine learning training pipeline to degrade malware detection accuracy. What is this called?",
+      options: [
+        "Data Poisoning",
+        "Model Extraction",
+        "Credential Stuffing",
+        "Session Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "Data poisoning corrupts training data so the resulting AI/ML model makes flawed predictions or misses threats."
+    },
+    {
+      id: "sec-19",
+      domain: "Identity & Access Management",
+      type: "mc",
+      prompt: "A user receives dozens of unexpected MFA push notifications at 2:00 AM until they tap 'Approve' just to stop the alerts. Which attack succeeded?",
+      options: [
+        "MFA Fatigue (Push Bombing)",
+        "Pass-the-Hash",
+        "Typosquatting",
+        "SIM Swapping"
+      ],
+      answerIndex: 0,
+      explanation: "MFA fatigue spams push requests until a user approves one; number matching helps stop this attack."
+    },
+    {
+      id: "sec-20",
+      domain: "Identity & Access Management",
+      type: "mc",
+      prompt: "Which federation standard uses XML-based assertions to enable Single Sign-On (SSO) between an Identity Provider (IdP) and a Service Provider (SP)?",
+      options: [
+        "SAML 2.0",
+        "OAuth 2.0",
+        "RADIUS",
+        "IKEv2"
+      ],
+      answerIndex: 0,
+      explanation: "SAML (Security Assertion Markup Language) exchanges signed XML tokens for enterprise web SSO."
+    },
+    {
+      id: "sec-21",
+      domain: "Network Security",
+      type: "mc",
+      prompt: "Which switch feature prevents rogue DHCP servers from assigning unauthorized IP addresses or default gateways to clients on a local VLAN?",
+      options: [
+        "DHCP Snooping",
+        "Port Mirroring (SPAN)",
+        "802.1Q Trunking",
+        "Split Tunneling"
+      ],
+      answerIndex: 0,
+      explanation: "DHCP Snooping designates trusted and untrusted switch ports, dropping DHCP Offer messages from unauthorized ports."
+    },
+    {
+      id: "sec-22",
+      domain: "Network Security",
+      type: "mc",
+      prompt: "Which wireless security standard uses Simultaneous Authentication of Equals (SAE) to protect against offline dictionary attacks?",
+      options: [
+        "WPA3",
+        "WPA2-PSK",
+        "WEP",
+        "WPS"
+      ],
+      answerIndex: 0,
+      explanation: "WPA3 replaces the WPA2 four-way handshake with SAE (Dragonfly) to prevent offline password cracking."
+    },
+    {
+      id: "sec-23",
+      domain: "Security Operations",
+      type: "mc",
+      prompt: "Which platform automates repetitive incident response workflows—such as isolating an infected host and blocking an IP—via predefined playbooks?",
+      options: [
+        "SOAR",
+        "SIEM",
+        "CASB",
+        "WAF"
+      ],
+      answerIndex: 0,
+      explanation: "SOAR (Security Orchestration, Automation, and Response) executes automated response playbooks across security tools."
+    },
+    {
+      id: "sec-24",
+      domain: "Security Operations",
+      type: "mc",
+      prompt: "After confirming active ransomware encryption on a production file server, what is the FIRST action an analyst should take?",
+      options: [
+        "Isolate the host from the network (Containment)",
+        "Reimage the server immediately",
+        "Delete the ransom note",
+        "Run a full vulnerability scan across the subnet"
+      ],
+      answerIndex: 0,
+      explanation: "Containment stops lateral spread to other shares while preserving volatile memory for investigation."
+    },
+    {
+      id: "sec-25",
+      domain: "Governance & Risk",
+      type: "mc",
+      prompt: "Which metric defines the maximum tolerable duration of downtime after a disruption before unacceptable business impact occurs?",
+      options: [
+        "RTO (Recovery Time Objective)",
+        "RPO (Recovery Point Objective)",
+        "MTBF (Mean Time Between Failures)",
+        "ALE (Annualized Loss Expectancy)"
+      ],
+      answerIndex: 0,
+      explanation: "RTO measures acceptable downtime duration, whereas RPO measures acceptable data loss measured backward in time."
+    },
+    {
+      id: "sec-26",
+      domain: "Governance & Risk",
+      type: "mc",
+      prompt: "An asset is valued at 100,000 USD, a threat has a 40% Exposure Factor, and it occurs once every 2 years (ARO = 0.5). What is the Annualized Loss Expectancy (ALE)?",
+      options: [
+        "20,000 USD",
+        "40,000 USD",
+        "50,000 USD",
+        "80,000 USD"
+      ],
+      answerIndex: 0,
   ],
 
   "CS0-004": [
