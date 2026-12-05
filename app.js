@@ -277,7 +277,7 @@ function renderGuidePanel(mode) {
   const panel = document.getElementById("guide-panel");
   if (!panel) return;
 
-  const quizElements = document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box, #next-btn");
+  const quizElements = document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box,");
   quizElements.forEach(el => el.classList.add("hidden"));
   panel.classList.remove("hidden");
 
