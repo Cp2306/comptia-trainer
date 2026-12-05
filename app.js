@@ -79,7 +79,13 @@ function getPool() {
   }
   return bank;
 }
-
+ const guidePanel = document.getElementById("guide-panel");
+  if (currentMode === "tips" || currentMode === "resources") {
+    renderGuidePanel(currentMode);
+    return;
+  }
+  if (guidePanel) guidePanel.classList.add("hidden");
+  document.querySelectorAll(".card-meta, #prompt-text, #options-grid").forEach(el => el.classList.remove("hidden"));
 function loadNextQuestion() {
   awaitingNext = false;
   feedbackBoxEl.classList.add("hidden");
@@ -267,3 +273,35 @@ document.addEventListener("keydown", (e) => {
 // Initialize
 updateStatsUI();
 loadNextQuestion();
+function renderGuidePanel(mode) {
+  const panel = document.getElementById("guide-panel");
+  if (!panel) return;
+
+  const quizElements = document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box, #next-btn");
+  quizElements.forEach(el => el.classList.add("hidden"));
+  panel.classList.remove("hidden");
+
+  if (mode === "tips") {
+    const tips = EXAM_TIPS[currentExam] || [];
+    panel.innerHTML = tips.map((tip, i) => `
+      <div class="guide-card">
+        <div class="guide-card-header">
+          <span class="guide-title">${i + 1}. ${tip.title}</span>
+          <span class="guide-badge">${currentExam} TIP</span>
+        </div>
+        <p class="guide-body">${tip.body}</p>
+      </div>
+    `).join("");
+  } else if (mode === "resources") {
+    panel.innerHTML = STUDY_RESOURCES.map((res, i) => `
+      <div class="guide-card">
+        <div class="guide-card-header">
+          <span class="guide-title">${i + 1}. ${res.title}</span>
+          <span class="guide-badge">${res.category}</span>
+        </div>
+        <p class="guide-body">${res.desc}</p>
+        <a class="guide-link" href="${res.url}" target="_blank" rel="noopener noreferrer">Open Resource ↗</a>
+      </div>
+    `).join("");
+  }
+}
