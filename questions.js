@@ -297,6 +297,36 @@ const QUESTION_BANK = {
         "80,000 USD"
       ],
       answerIndex: 0,
+      explanation: "SLE = 100,000 x 0.40 = 40,000 USD. ALE = SLE (40,000) x ARO (0.5) = 20,000 USD."
+},
+{
+id: "sec-27",
+domain: "Cryptography",
+type: "mc",
+prompt: "Which PKI mechanism allows a web server to fetch a timestamped revocation response from a CA and attach it directly to its TLS handshake?",
+options: [
+"OCSP Stapling",
+"Certificate Pinning",
+"CRL Distribution",
+"Key Stretching"
+],
+answerIndex: 0,
+explanation: "OCSP Stapling reduces latency and improves client privacy by having the server attach its own signed OCSP status."
+},
+{
+id: "sec-28",
+domain: "Threats & Vulnerabilities",
+type: "mc",
+prompt: "An attacker registers 'rnicrosoft.com' (using 'r' and 'n' instead of 'm') to trick users into entering credentials. Which technique is this?",
+options: [
+"Typosquatting / Homoglyph attack",
+"DNS Cache Poisoning",
+"Subdomain Takeover",
+"Domain Hijacking"
+],
+answerIndex: 0,
+explanation: "Typosquatting and homoglyph attacks use lookalike characters to spoof trusted domain names."
+}
   ],
 
   "CS0-004": [
