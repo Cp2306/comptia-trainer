@@ -509,3 +509,78 @@ kbd {
   background: #0f172a;
   color: #f8fafc;
 }
+.mock-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.mock-timer {
+  font-family: monospace;
+  font-size: 1rem;
+  color: #38bdf8;
+  background: rgba(15, 23, 42, 0.7);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.mock-finish-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mock-finish-btn:hover {
+  background: #7dd3fc;
+}
+
+.mock-report {
+  text-align: center;
+  padding: 10px 4px;
+}
+
+.mock-score-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.mock-pass {
+  color: #4ade80;
+}
+
+.mock-fail {
+  color: #f87171;
+}
+
+.mock-domain-list {
+  text-align: left;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mock-domain-row {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
