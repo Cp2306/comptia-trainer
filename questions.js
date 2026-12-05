@@ -326,7 +326,227 @@ options: [
 ],
 answerIndex: 0,
 explanation: "Typosquatting and homoglyph attacks use lookalike characters to spoof trusted domain names."
-}
+},
+    {
+      id: "sec-29",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for HTTPS (HTTP over TLS):",
+      answers: ["443"],
+      explanation: "HTTPS encrypts web traffic using TLS over TCP port 443."
+    },
+    {
+      id: "sec-30",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default UDP/TCP port number used by DNS (Domain Name System):",
+      answers: ["53"],
+      explanation: "DNS uses UDP port 53 for standard name queries and TCP port 53 for zone transfers and large responses."
+    },
+    {
+      id: "sec-31",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for implicit SMTPS (SMTP over TLS):",
+      answers: ["465"],
+      explanation: "TCP port 465 is used for implicit SMTPS, while TCP 587 is used for authenticated SMTP submission with STARTTLS."
+    },
+    {
+      id: "sec-32",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for implicit FTPS control connections:",
+      answers: ["990"],
+      explanation: "Implicit FTPS uses TCP port 990 for control and TCP port 989 for data, distinct from SFTP which uses TCP 22."
+    },
+    {
+      id: "sec-33",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for Telnet (unencrypted remote terminal):",
+      answers: ["23"],
+      explanation: "Telnet transmits credentials and commands in plaintext over TCP port 23 and should be replaced by SSH (port 22)."
+    },
+    {
+      id: "sec-34",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for POP3S (POP3 over TLS):",
+      answers: ["995"],
+      explanation: "POP3S encrypts mail retrieval over TCP port 995, replacing plaintext POP3 on port 110."
+    },
+    {
+      id: "sec-35",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for MySQL database connections:",
+      answers: ["3306"],
+      explanation: "MySQL listens on TCP port 3306 by default."
+    },
+    {
+      id: "sec-36",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for PostgreSQL database connections:",
+      answers: ["5432"],
+      explanation: "PostgreSQL listens on TCP port 5432 by default."
+    },
+    {
+      id: "sec-37",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default UDP port number used by SNMP for agent polling:",
+      answers: ["161"],
+      explanation: "SNMP managers poll agents on UDP port 161, while agents send asynchronous traps on UDP port 162."
+    },
+    {
+      id: "sec-38",
+      domain: "Ports & Protocols",
+      type: "recall",
+      prompt: "Type the default TCP port number used for Syslog over TLS:",
+      answers: ["6514"],
+      explanation: "Syslog over TLS encrypts log transport over TCP port 6514, replacing plaintext UDP 514."
+    },
+    {
+      id: "sec-39",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "Which security principle dictates that users and service accounts should only be granted the minimum permissions required to perform their specific tasks?",
+      options: [
+        "Least Privilege",
+        "Separation of Duties",
+        "Defense in Depth",
+        "Non-Repudiation"
+      ],
+      answerIndex: 0,
+      explanation: "Least privilege restricts access rights to the bare minimum needed, limiting blast radius if an account is compromised."
+    },
+    {
+      id: "sec-40",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "A bank requires two separate administrators to approve any wire transfer exceeding 50,000 USD so no single insider can commit fraud alone. Which control is this?",
+      options: [
+        "Separation of Duties (Dual Control)",
+        "Job Rotation",
+        "Mandatory Vacation",
+        "Implicit Deny"
+      ],
+      answerIndex: 0,
+      explanation: "Separation of duties divides critical tasks across multiple individuals to prevent unilateral fraud or error."
+    },
+    {
+      id: "sec-41",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "Which security property guarantees that the sender of a digitally signed message cannot later deny having sent it?",
+      options: [
+        "Non-Repudiation",
+        "Availability",
+        "Confidentiality",
+        "Obfuscation"
+      ],
+      answerIndex: 0,
+      explanation: "Digital signatures bind a message to the signer's private key, providing cryptographic proof of origin and non-repudiation."
+    },
+    {
+      id: "sec-42",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "Bollards, security guards, and mantrap access control vestibules fall under which category of security controls?",
+      options: [
+        "Physical Controls",
+        "Technical Controls",
+        "Administrative Controls",
+        "Compensating Controls"
+      ],
+      answerIndex: 0,
+      explanation: "Physical controls are tangible barriers and mechanisms that protect facilities, hardware, and personnel."
+    },
+    {
+      id: "sec-43",
+      domain: "General Security Concepts",
+      type: "mc",
+      prompt: "An organization deploys an EDR agent, a network IDS, and a SIEM alert rule to detect malware execution across endpoints and traffic. Which control function do these serve?",
+      options: [
+        "Detective Controls",
+        "Preventive Controls",
+        "Deterrent Controls",
+        "Corrective Controls"
+      ],
+      answerIndex: 0,
+      explanation: "Detective controls identify and alert on suspicious or malicious activity during or after it occurs."
+    },
+    {
+      id: "sec-44",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "In a Zero Trust model, what is the role of the Policy Enforcement Point (PEP)?",
+      options: [
+        "Intercepting access requests and enforcing the allow or deny decision made by the PDP",
+        "Issuing X.509 digital certificates to internal servers",
+        "Storing hashed user passwords in Active Directory",
+        "Scanning source code for buffer overflows"
+      ],
+      answerIndex: 0,
+      explanation: "The PEP sits in the data path, enabling, monitoring, and terminating connections based on commands from the Policy Decision Point."
+    },
+    {
+      id: "sec-45",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "Which network design practice divides a data center into granular security zones so lateral movement between workloads is blocked by default?",
+      options: [
+        "Microsegmentation",
+        "Port Aggregation (LACP)",
+        "NAT Overload (PAT)",
+        "Anycast Routing"
+      ],
+      answerIndex: 0,
+      explanation: "Microsegmentation enforces fine-grained east-west traffic policies between individual workloads or servers."
+    },
+    {
+      id: "sec-46",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "A high-security research lab physically disconnects its test workstations from the internet and all corporate networks. What is this isolation method called?",
+      options: [
+        "Air-Gapping",
+        "Split Tunneling",
+        "SD-WAN",
+        "Reverse Proxying"
+      ],
+      answerIndex: 0,
+      explanation: "Air-gapping physically isolates a system or network from any external network connections."
+    },
+    {
+      id: "sec-47",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "Which cloud security service sits between users and cloud applications (SaaS) to enforce DLP policies, visibility, and access controls on shadow IT?",
+      options: [
+        "CASB (Cloud Access Security Broker)",
+        "WAF (Web Application Firewall)",
+        "HSM (Hardware Security Module)",
+        "SIEM (Security Information and Event Management)"
+      ],
+      answerIndex: 0,
+      explanation: "A CASB acts as a policy enforcement gatekeeper between enterprise users and cloud service providers."
+    },
+    {
+      id: "sec-48",
+      domain: "Architecture & Zero Trust",
+      type: "mc",
+      prompt: "Which dedicated hardware appliance tamper-proofs cryptographic keys and offloads high-speed encryption/signing operations?",
+      options: [
+        "HSM (Hardware Security Module)",
+        "TPM (Trusted Platform Module)",
+        "NAC (Network Access Control)",
+        "KVM Switch"
+      ],
+      answerIndex: 0,
+      explanation: "An HSM is a dedicated network or PCIe appliance built to safeguard and manage cryptographic keys at enterprise scale."
+    }
   ],
 
   "CS0-004": [
