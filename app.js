@@ -260,53 +260,11 @@ function finishMockExam() {
 function loadNextQuestion() {
    updateDomainDropdown();
    const guidePanel = document.getElementById("guide-panel");
-   const mockBar = document.getElementById("mock-bar");
-  if (currentMode === "mock") {
-    if (!mockSession || mockSession.finished) startMockExam();
-    if (mockSession.index >= mockSession.queue.length) {
-      finishMockExam();
-      return;
-    }
-    if (guidePanel) guidePanel.classList.add("hidden");
-    document.querySelectorAll(".card-meta, #prompt-text, #options-grid").forEach(el => el.classList.remove("hidden"));
-    awaitingNext = false;
-    feedbackBoxEl.classList.add("hidden");
-    updateMockBarUI();
-
-    let picked = { ...mockSession.queue[mockSession.index] };
-    if (picked.type === "mc") {
-      const tagged = picked.options.map((text, idx) => ({ text, isCorrect: idx === picked.answerIndex }));
-      for (let i = tagged.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
-      }
-      picked.options = tagged.map(item => item.text);
-      picked.answerIndex = tagged.findIndex(item => item.isCorrect);
-    }
-    currentQuestion = picked;
-    domainBadgeEl.textContent = formatDomain(currentExam, currentQuestion.domain, currentQuestion.prompt);
-    typeBadgeEl.textContent = currentQuestion.type === "recall" ? "MOCK RECALL" : "MOCK SCENARIO";
-    promptTextEl.textContent = currentQuestion.prompt;
-    if (currentQuestion.snippet) {
-      codeSnippetEl.textContent = currentQuestion.snippet;
-      codeSnippetEl.classList.remove("hidden");
-    } else {
-      codeSnippetEl.classList.add("hidden");
-    }
-    if (currentQuestion.type === "recall") {
-      optionsGridEl.classList.add("hidden");
-      recallFormEl.classList.remove("hidden");
-      recallInputEl.value = "";
-      recallInputEl.disabled = false;
-      setTimeout(() => recallInputEl.focus(), 20);
-    } else {
-      recallFormEl.classList.add("hidden");
-      optionsGridEl.classList.remove("hidden");
-      renderOptions(currentQuestion.options);
-    }
+ if (currentMode === "blitz") {
+    renderBlitzIntro();
     return;
   }
-  if (mockBar) mockBar.classList.add("hidden");
+  stopBlitz();
   if (currentMode === "tips" || currentMode === "resources") {
     renderGuidePanel(currentMode);
     return;
