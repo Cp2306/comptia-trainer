@@ -8680,8 +8680,8 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       id: "pen-71",
       domain: "Web Application Exploitation",
       type: "mc",
-      prompt: "Review the HTTP request below. A tester changes `{"user":"bob","role":"user"}` to `{"user":"bob","role":"admin"}` in a POST body and gains admin privileges. What vulnerability is this?",
-      snippet: `POST /api/v1/profile/update HTTP/1.1 | {"user":"bob","role":"admin"}`,
+      prompt: "Review the HTTP request below. A tester changes {user: bob, role: user} to {user: bob, role: admin} in a POST body and gains admin privileges. What vulnerability is this?",
+      snippet: "POST /api/v1/profile/update HTTP/1.1 | {user: bob, role: admin}",
       options: [
         "Mass Assignment (Over-Posting)",
         "Stored Cross-Site Scripting (XSS)",
