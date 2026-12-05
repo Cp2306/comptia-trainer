@@ -86,6 +86,11 @@ function loadNextQuestion() {
   feedbackBoxEl.classList.add("hidden");
   feedbackBoxEl.classList.remove("correct", "wrong");
 
+  function loadNextQuestion() {
+  awaitingNext = false;
+  feedbackBoxEl.classList.add("hidden");
+  feedbackBoxEl.classList.remove("correct", "wrong");
+
   const pool = getPool();
 
   if (pool.length === 0) {
@@ -104,8 +109,26 @@ function loadNextQuestion() {
   let candidates = pool.filter((q) => q.id !== lastQuestionId);
   if (candidates.length === 0) candidates = pool;
 
-  currentQuestion = candidates[Math.floor(Math.random() * candidates.length)];
-  lastQuestionId = currentQuestion.id;
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  lastQuestionId = picked.id;
+
+  if (picked.type === "mc") {
+    const tagged = picked.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === picked.answerIndex
+    }));
+    for (let i = tagged.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+    }
+    currentQuestion = {
+      ...picked,
+      options: tagged.map((item) => item.text),
+      answerIndex: tagged.findIndex((item) => item.isCorrect)
+    };
+  } else {
+    currentQuestion = picked;
+  }
 
   domainBadgeEl.textContent = currentQuestion.domain;
   typeBadgeEl.textContent = currentQuestion.type === "recall" ? "TYPED RECALL" : "CONCEPT / LOG";
@@ -130,13 +153,6 @@ function loadNextQuestion() {
     renderOptions(currentQuestion.options);
   }
 }
-
-function renderOptions(options) {
-  optionsGridEl.innerHTML = "";
-  options.forEach((optText, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.dataset.index = idx;
     btn.innerHTML = `<span class="option-key">${idx + 1}</span><span>${optText}</span>`;
     btn.addEventListener("click", () => handleMultipleChoice(idx));
     optionsGridEl.appendChild(btn);
