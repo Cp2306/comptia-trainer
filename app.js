@@ -51,7 +51,6 @@ function updateStatsUI() {
   const s = state[currentExam];
   const acc = s.total === 0 ? 0 : Math.round((s.correct / s.total) * 100);
 
-  // Map accuracy onto CompTIA's 100-900 scale (starts at 500 baseline until answered)
   const simScore = s.total === 0 ? 500 : Math.round(100 + (acc / 100) * 800);
   const pctFill = ((simScore - 100) / 800) * 100;
 
@@ -82,11 +81,6 @@ function getPool() {
 }
 
 function loadNextQuestion() {
-  awaitingNext = false;
-  feedbackBoxEl.classList.add("hidden");
-  feedbackBoxEl.classList.remove("correct", "wrong");
-
-  function loadNextQuestion() {
   awaitingNext = false;
   feedbackBoxEl.classList.add("hidden");
   feedbackBoxEl.classList.remove("correct", "wrong");
@@ -165,6 +159,7 @@ function renderOptions(options) {
     optionsGridEl.appendChild(btn);
   });
 }
+
 function recordResult(isCorrect, correctLabel) {
   awaitingNext = true;
   const s = state[currentExam];
