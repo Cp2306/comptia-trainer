@@ -486,3 +486,26 @@ kbd {
 .guide-link:hover {
   text-decoration: underline;
 }
+.domain-select {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.domain-select:hover,
+.domain-select:focus {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.domain-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
