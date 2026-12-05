@@ -153,12 +153,18 @@ function loadNextQuestion() {
     renderOptions(currentQuestion.options);
   }
 }
+
+function renderOptions(options) {
+  optionsGridEl.innerHTML = "";
+  options.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.dataset.index = idx;
     btn.innerHTML = `<span class="option-key">${idx + 1}</span><span>${optText}</span>`;
     btn.addEventListener("click", () => handleMultipleChoice(idx));
     optionsGridEl.appendChild(btn);
   });
 }
-
 function recordResult(isCorrect, correctLabel) {
   awaitingNext = true;
   const s = state[currentExam];
