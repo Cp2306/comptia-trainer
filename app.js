@@ -169,93 +169,135 @@ function updateDomainDropdown() {
   select.value = sortedDomains.includes(prevValue) ? prevValue : "all";
   currentDomainFilter = select.value;
 }
-const MOCK_SPECS = {
-  "SY0-801": { minutes: 90, totalQuestions: 90 },
-  "CS0-004": { minutes: 165, totalQuestions: 85 },
-  "PT0-003": { minutes: 165, totalQuestions: 85 }
-};
+const BLITZ_CARDS = [
+  { port: "Port 20 / 21", proto: "FTP (File Transfer)" },
+  { port: "Port 22", proto: "SSH / SFTP / SCP" },
+  { port: "Port 23", proto: "Telnet (Unencrypted)" },
+  { port: "Port 25", proto: "SMTP (Mail Sending)" },
+  { port: "Port 53", proto: "DNS (Domain Name)" },
+  { port: "Port 67 / 68", proto: "DHCP (IP Assignment)" },
+  { port: "Port 69", proto: "TFTP (Trivial FTP)" },
+  { port: "Port 80", proto: "HTTP (Unencrypted Web)" },
+  { port: "Port 88", proto: "Kerberos (Auth)" },
+  { port: "Port 110", proto: "POP3 (Mail Retrieval)" },
+  { port: "Port 123", proto: "NTP (Time Sync)" },
+  { port: "Port 137–139", proto: "NetBIOS" },
+  { port: "Port 143", proto: "IMAP (Mail Retrieval)" },
+  { port: "Port 161 / 162", proto: "SNMP (Monitoring)" },
+  { port: "Port 389", proto: "LDAP (Directory)" },
+  { port: "Port 443", proto: "HTTPS (TLS Web)" },
+  { port: "Port 445", proto: "SMB / CIFS (File Share)" },
+  { port: "Port 514", proto: "Syslog (Logging)" },
+  { port: "Port 587", proto: "SMTP Secure (TLS)" },
+  { port: "Port 636", proto: "LDAPS (Secure LDAP)" },
+  { port: "Port 993", proto: "IMAPS (Secure IMAP)" },
+  { port: "Port 995", proto: "POP3S (Secure POP3)" },
+  { port: "Port 1433", proto: "MS SQL Server" },
+  { port: "Port 3306", proto: "MySQL Database" },
+  { port: "Port 3389", proto: "RDP (Remote Desktop)" },
+  { port: "Port 5060 / 5061", proto: "SIP (VoIP)" }
+];
 
-let mockSession = null;
-let mockTimerInterval = null;
+let blitzTimer = null;
+let blitzState = null;
 
-function stopMockTimer() {
-  if (mockTimerInterval) {
-    clearInterval(mockTimerInterval);
-    mockTimerInterval = null;
+function stopBlitz() {
+  if (blitzTimer) {
+    clearInterval(blitzTimer);
+    blitzTimer = null;
   }
 }
 
-function startMockExam() {
-  const spec = MOCK_SPECS[currentExam] || { minutes: 90, totalQuestions: 90 };
-  const bank = [...(QUESTION_BANK[currentExam] || [])];
-  for (let i = bank.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [bank[i], bank[j]] = [bank[j], bank[i]];
-  }
+function renderBlitzIntro() {
+  const panel = document.getElementById("guide-panel");
+  if (!panel) return;
+  document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box").forEach(el => el.classList.add("hidden"));
+  panel.classList.remove("hidden");
+  const best = Number(localStorage.getItem("comptia_blitz_best") || 0);
+  panel.innerHTML = `
+    <div class="blitz-box">
+      <span class="guide-badge">ARCADE DRILL • 60 SECONDS</span>
+      <div class="blitz-prompt">Port & Protocol Speed Blitz</div>
+      <p class="blitz-sub">Match as many CompTIA ports and protocols as you can in 60 seconds. Streak multipliers boost your score • High Score: <strong>${best}</strong></p>
+      <button class="blitz-start-btn" type="button" onclick="startBlitzGame()">Start 60s Blitz</button>
+    </div>
+  `;
+}
 
-  mockSession = {
-    queue: bank.slice(0, spec.totalQuestions),
-    index: 0,
-    correct: 0,
-    domainStats: {},
-    secondsLeft: spec.minutes * 60,
-    finished: false
-  };
-
-  stopMockTimer();
-  mockTimerInterval = setInterval(() => {
-    if (!mockSession || mockSession.finished) return;
-    mockSession.secondsLeft--;
-    updateMockBarUI();
-    if (mockSession.secondsLeft <= 0) finishMockExam();
+function startBlitzGame() {
+  stopBlitz();
+  blitzState = { score: 0, streak: 0, timeLeft: 60, current: null, lock: false };
+  nextBlitzRound();
+  blitzTimer = setInterval(() => {
+    if (!blitzState) return;
+    blitzState.timeLeft--;
+    const tEl = document.getElementById("blitz-time");
+    if (tEl) tEl.textContent = `${blitzState.timeLeft}s`;
+    if (blitzState.timeLeft <= 0) endBlitzGame();
   }, 1000);
 }
 
-function updateMockBarUI() {
-  const bar = document.getElementById("mock-bar");
-  const prog = document.getElementById("mock-progress");
-  const timer = document.getElementById("mock-timer");
-  if (!bar || !mockSession) return;
-
-  bar.classList.remove("hidden");
-  prog.textContent = `Question ${Math.min(mockSession.index + 1, mockSession.queue.length)} / ${mockSession.queue.length}`;
-  const mins = Math.floor(Math.max(0, mockSession.secondsLeft) / 60);
-  const secs = String(Math.max(0, mockSession.secondsLeft) % 60).padStart(2, "0");
-  timer.textContent = `${mins}:${secs}`;
-}
-
-function finishMockExam() {
-  if (!mockSession) return;
-  mockSession.finished = true;
-  stopMockTimer();
-
-  const bar = document.getElementById("mock-bar");
+function nextBlitzRound() {
   const panel = document.getElementById("guide-panel");
-  if (bar) bar.classList.add("hidden");
+  if (!panel || !blitzState) return;
+  blitzState.lock = false;
 
-  document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box").forEach(el => el.classList.add("hidden"));
-  if (!panel) return;
-  panel.classList.remove("hidden");
+  const shuffled = [...BLITZ_CARDS].sort(() => Math.random() - 0.5);
+  const target = shuffled[0];
+  const choices = shuffled.slice(0, 4).sort(() => Math.random() - 0.5);
+  const askPort = Math.random() > 0.5;
+  blitzState.current = target;
 
-  const answeredCount = Math.max(1, mockSession.index);
-  const pct = mockSession.correct / mockSession.queue.length;
-  const scaledScore = Math.round(100 + pct * 800);
-  const passed = scaledScore >= 750;
-
-  const domainRows = Object.entries(mockSession.domainStats).sort().map(([dom, st]) => {
-    const dPct = Math.round((st.correct / st.total) * 100);
-    return `<div class="mock-domain-row"><span>${dom}</span><span>${st.correct}/${st.total} (${dPct}%)</span></div>`;
-  }).join("");
-
+  const best = Number(localStorage.getItem("comptia_blitz_best") || 0);
   panel.innerHTML = `
-    <div class="mock-report">
-      <span class="guide-badge">${currentExam} OFFICIAL SIMULATION</span>
-      <div class="mock-score-big ${passed ? "mock-pass" : "mock-fail"}">${scaledScore} / 900 — ${passed ? "PASS" : "NOT PASSED"}</div>
-      <p class="guide-body">Passing Score: 750 • Answered: ${mockSession.correct} / ${mockSession.queue.length} (${Math.round(pct * 100)}%)</p>
-      <div class="mock-domain-list">${domainRows || "<p class='guide-body'>No questions answered before submission.</p>"}</div>
-      <button class="mock-finish-btn" style="margin-top:16px;" onclick="mockSession=null; loadNextQuestion();">Retake Mock Exam</button>
+    <div class="blitz-box">
+      <div class="blitz-hud">
+        <span>Score: ${blitzState.score} (x${Math.min(4, 1 + Math.floor(blitzState.streak / 3))})</span>
+        <span class="blitz-timer" id="blitz-time">${blitzState.timeLeft}s</span>
+        <span>Best: ${best}</span>
+      </div>
+      <div class="blitz-prompt">${askPort ? target.port : target.proto}</div>
+      <div class="blitz-sub">${askPort ? "Select the matching protocol/service" : "Select the matching port number"}</div>
+      <div class="blitz-grid">
+        ${choices.map((c) => `<button class="blitz-choice" type="button" onclick="pickBlitzChoice(this, ${c.port === target.port})">${askPort ? c.proto : c.port}</button>`).join("")}
+      </div>
     </div>
   `;
+}
+
+function pickBlitzChoice(btn, isHit) {
+  if (!blitzState || blitzState.lock) return;
+  blitzState.lock = true;
+  if (isHit) {
+    blitzState.streak++;
+    const mult = Math.min(4, 1 + Math.floor(blitzState.streak / 3));
+    blitzState.score += 100 * mult;
+    btn.classList.add("hit");
+  } else {
+    blitzState.streak = 0;
+    btn.classList.add("miss");
+  }
+  setTimeout(nextBlitzRound, 220);
+}
+
+function endBlitzGame() {
+  stopBlitz();
+  const panel = document.getElementById("guide-panel");
+  if (!panel || !blitzState) return;
+  const prevBest = Number(localStorage.getItem("comptia_blitz_best") || 0);
+  const newBest = Math.max(prevBest, blitzState.score);
+  localStorage.setItem("comptia_blitz_best", String(newBest));
+
+  panel.innerHTML = `
+    <div class="blitz-box">
+      <span class="guide-badge">TIME'S UP</span>
+      <div class="blitz-prompt">Final Score: ${blitzState.score}</div>
+      <p class="blitz-sub">${blitzState.score > prevBest && blitzState.score > 0 ? "🔥 New Personal Best!" : `All-Time Best: ${newBest}`}</p>
+      <button class="blitz-start-btn" type="button" onclick="startBlitzGame()">Play Again</button>
+    </div>
+  `;
+}
+
 }
 function loadNextQuestion() {
    updateDomainDropdown();
@@ -493,6 +535,3 @@ document.getElementById("domain-filter")?.addEventListener("change", (e) => {
   currentDomainFilter = e.target.value;
   loadNextQuestion();
 });
-document.getElementById("mock-finish-btn")?.addEventListener("click", finishMockExam);
-   mockSession = null;
-    stopMockTimer();
