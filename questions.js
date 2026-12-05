@@ -5769,7 +5769,7 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       id: "cysa-146",
       domain: "Vulnerability Management",
       type: "mc",
-      prompt: "A cloud security scan flags an IAM role attached to an EC2 web server with `"Action": "*"` and `"Resource": "*"`. What principle does this violate, and what is the primary risk?",
+      prompt: "A cloud security scan flags an IAM role attached to an EC2 web server with Action: * and Resource: *. What principle does this violate, and what is the primary risk?",
       options: [
         "Violates Least Privilege; if the web server is compromised via SSRF or RCE, the attacker gains full administrative control over the entire cloud account",
         "Violates RAID 5 parity; causes physical hard drive failure",
