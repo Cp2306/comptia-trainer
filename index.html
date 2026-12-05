@@ -61,6 +61,7 @@
         </button>
       <button class="pill-btn" data-mode="tips">Exam Tips (25)</button>
         <button class="pill-btn" data-mode="resources">Resources (25)</button></div>
+         <button class="pill-btn" data-mode="mock">Mock Exam</button>
       <button class="reset-btn" id="reset-btn" title="Reset progress for current exam">Reset Track</button>
            <select id="domain-filter" class="domain-select" aria-label="Filter by exam domain">
           <option value="all">Domain: All Domains</option>
@@ -68,6 +69,11 @@
     </div>
  <div id="guide-panel" class="guide-panel hidden"></div>
     <main class="drill-card" id="drill-card">
+       <div id="mock-bar" class="mock-bar hidden">
+        <span id="mock-progress">Question 1 / 90</span>
+        <span id="mock-timer" class="mock-timer">90:00</span>
+        <button id="mock-finish-btn" class="mock-finish-btn" type="button">Submit Exam</button>
+      </div>
       <div class="card-meta">
         <span class="domain-badge" id="domain-badge">Domain 1.0</span>
         <span class="type-badge" id="type-badge">CONCEPT</span>
