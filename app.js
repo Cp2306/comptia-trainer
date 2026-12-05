@@ -536,3 +536,5 @@ document.getElementById("domain-filter")?.addEventListener("change", (e) => {
   loadNextQuestion();
 });
 document.getElementById("mock-finish-btn")?.addEventListener("click", finishMockExam);
+   mockSession = null;
+    stopMockTimer();
