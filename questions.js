@@ -546,7 +546,287 @@ explanation: "Typosquatting and homoglyph attacks use lookalike characters to sp
       ],
       answerIndex: 0,
       explanation: "An HSM is a dedicated network or PCIe appliance built to safeguard and manage cryptographic keys at enterprise scale."
-    }
+    },
+     {
+      id: "sec-49",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which cryptographic technique adds a unique random value to each password before hashing to defeat precomputed rainbow table attacks?",
+      options: [
+        "Salting",
+        "Key Escrow",
+        "Steganography",
+        "Tokenization"
+      ],
+      answerIndex: 0,
+      explanation: "Salting ensures identical passwords produce completely different hashes, rendering precomputed rainbow tables useless."
+    },
+    {
+      id: "sec-50",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which password-hashing algorithm is specifically designed to be memory-hard to resist GPU and ASIC cracking attacks?",
+      options: [
+        "Argon2",
+        "SHA-1",
+        "MD5",
+        "RC4"
+      ],
+      answerIndex: 0,
+      explanation: "Argon2 (specifically Argon2id) uses configurable memory, time, and parallelism costs to slow down hardware-accelerated password cracking."
+    },
+    {
+      id: "sec-51",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which symmetric encryption mode provides both confidentiality and built-in data authentication (AEAD) with high performance?",
+      options: [
+        "AES-GCM (Galois/Counter Mode)",
+        "AES-ECB (Electronic Codebook)",
+        "DES-CBC",
+        "3DES"
+      ],
+      answerIndex: 0,
+      explanation: "AES-GCM is an Authenticated Encryption with Associated Data (AEAD) mode widely used in TLS 1.3 and IPsec."
+    },
+    {
+      id: "sec-52",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Why is Electronic Codebook (ECB) mode considered insecure for encrypting structured data?",
+      options: [
+        "Identical plaintext blocks encrypt into identical ciphertext blocks, leaking data patterns",
+        "It requires an asymmetric private key for every packet",
+        "It only supports 40-bit key lengths",
+        "It cannot encrypt files larger than 1 KB"
+      ],
+      answerIndex: 0,
+      explanation: "ECB lacks an initialization vector (IV) and diffusion across blocks, leaving patterns visible in the ciphertext."
+    },
+    {
+      id: "sec-53",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which process replaces sensitive credit card numbers in a database with non-sensitive surrogate values while storing the original mapping in a secure vault?",
+      options: [
+        "Tokenization",
+        "Data Masking",
+        "Salting",
+        "Key Stretching"
+      ],
+      answerIndex: 0,
+      explanation: "Tokenization substitutes sensitive fields with random tokens that have no mathematical relationship to the original value, reducing PCI-DSS scope."
+    },
+    {
+      id: "sec-54",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which hardware chip soldered onto a motherboard securely stores disk encryption keys (like BitLocker) and verifies boot integrity?",
+      options: [
+        "TPM (Trusted Platform Module)",
+        "HSM (Hardware Security Module)",
+        "RAID Controller",
+        "KVM Switch"
+      ],
+      answerIndex: 0,
+      explanation: "A TPM is an on-board cryptoprocessor that binds encryption keys and platform measurements to a specific physical device."
+    },
+    {
+      id: "sec-55",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which key exchange protocol uses elliptic curves to establish a shared secret over an insecure channel with smaller key sizes than classic Diffie-Hellman?",
+      options: [
+        "ECDHE (Elliptic Curve Diffie-Hellman Ephemeral)",
+        "AES-256",
+        "SHA-384",
+        "HMAC"
+      ],
+      answerIndex: 0,
+      explanation: "ECDHE provides fast key agreement and Perfect Forward Secrecy using shorter elliptic-curve keys."
+    },
+    {
+      id: "sec-56",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which file format is commonly used to submit a Certificate Signing Request (CSR) to a Certificate Authority in Base64-encoded ASCII text?",
+      options: [
+        "PEM (.pem / .csr)",
+        "PFX (.pfx)",
+        "PCAP (.pcap)",
+        "ISO (.iso)"
+      ],
+      answerIndex: 0,
+      explanation: "PEM files wrap Base64-encoded certificates or CSRs between BEGIN and END header lines."
+    },
+    {
+      id: "sec-57",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which archival container format bundles both an X.509 certificate AND its corresponding password-protected private key into a single binary file?",
+      options: [
+        "PKCS#12 (.pfx / .p12)",
+        "DER (.der)",
+        "CRL (.crl)",
+        "TXT (.txt)"
+      ],
+      answerIndex: 0,
+      explanation: "PKCS#12 (.pfx or .p12) packages the public certificate chain together with the encrypted private key for server imports."
+    },
+    {
+      id: "sec-58",
+      domain: "Cryptography",
+      type: "mc",
+      prompt: "Which technique hides a secret payload inside the least significant bits of an image or audio file without altering its visible appearance?",
+      options: [
+        "Steganography",
+        "Data Masking",
+        "Hashing",
+        "Obfuscation"
+      ],
+      answerIndex: 0,
+      explanation: "Steganography conceals the existence of a message inside a carrier file, unlike encryption which scrambles readable text."
+    },
+    {
+      id: "sec-59",
+      domain: "Threats & AI Security",
+      type: "mc",
+      prompt: "An attacker queries a public machine learning API thousands of times with crafted inputs to reconstruct a copy of the proprietary model's weights and behavior. Which attack is this?",
+      options: [
+        "Model Extraction (Model Stealing)",
+        "Data Poisoning",
+        "ARP Spoofing",
+        "DNS Sinkholing"
+      ],
+      answerIndex: 0,
+      explanation: "Model extraction abuses repeated API inference queries to clone a proprietary AI model's functionality."
+    },
+    {
+      id: "sec-60",
+      domain: "Threats & AI Security",
+      type: "mc",
+      prompt: "An attacker crafts a subtle adversarial sticker on a stop sign that causes an autonomous vision model to classify it as a speed limit sign. What is this attack?",
+      options: [
+        "Evasion Attack (Adversarial Input)",
+        "Model Inversion",
+        "SQL Injection",
+        "Credential Stuffing"
+      ],
+      answerIndex: 0,
+      explanation: "Evasion attacks manipulate inputs at inference time to fool a trained ML classifier into making a wrong prediction."
+    },
+    {
+      id: "sec-61",
+      domain: "Threats & AI Security",
+      type: "mc",
+      prompt: "An attacker queries an AI model to infer whether a specific individual's medical record was included in the model's private training dataset. Which privacy attack is this?",
+      options: [
+        "Membership Inference Attack",
+        "Pass-the-Hash",
+        "SYN Flood",
+        "Clickjacking"
+      ],
+      answerIndex: 0,
+      explanation: "Membership inference exploits model confidence scores to determine if a specific data record was part of the training set."
+    },
+    {
+      id: "sec-62",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "An attacker compromises a niche industry forum frequently visited by defense contractors and embeds an exploit kit on the site. Which attack strategy is this?",
+      options: [
+        "Watering Hole Attack",
+        "Vishing",
+        "Pretexting",
+        "Bluesnarfing"
+      ],
+      answerIndex: 0,
+      explanation: "A watering hole attack infects a legitimate website trusted by a targeted group rather than attacking the group directly."
+    },
+    {
+      id: "sec-63",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "An attacker takes over an abandoned cloud storage bucket or SaaS tenant still pointed to by a company's active DNS CNAME record (`https://company.com`). What is this vulnerability?",
+      options: [
+        "Subdomain Takeover (Dangling DNS)",
+        "DNS Cache Poisoning",
+        "BGP Hijacking",
+        "ARP Spoofing"
+      ],
+      answerIndex: 0,
+      explanation: "When a DNS CNAME points to a deprovisioned external resource, an attacker can claim that resource and serve malicious content under the company's domain."
+    },
+    {
+      id: "sec-64",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "An attacker sends forged unsolicited ARP replies on a local LAN segment to map their own MAC address to the default gateway's IP address. What does this enable?",
+      options: [
+        "On-Path (Man-in-the-Middle) traffic interception",
+        "Remote code execution over WAN",
+        "SQL database table dropping",
+        "Brute-forcing WPA3 SAE"
+      ],
+      answerIndex: 0,
+      explanation: "ARP poisoning corrupts local ARP caches so hosts send gateway traffic through the attacker's machine."
+    },
+    {
+      id: "sec-65",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "Which network switch security feature validates ARP packets against the DHCP snooping binding database to block ARP spoofing?",
+      options: [
+        "Dynamic ARP Inspection (DAI)",
+        "PortFast",
+        "BPDU Guard",
+        "802.1X"
+      ],
+      answerIndex: 0,
+      explanation: "DAI inspects incoming ARP packets and drops any whose IP-to-MAC binding does not match trusted DHCP snooping records."
+    },
+    {
+      id: "sec-66",
+      domain: "Threats & Vulnerabilities",
+      type: "mc",
+      prompt: "An attacker exploits a flaw in an application where two threads access and modify a shared file simultaneously between a security check and file execution. What vulnerability is this?",
+      options: [
+        "Race Condition (TOCTOU - Time-of-Check to Time-of-Use)",
+        "Integer Overflow",
+        "Cross-Site Request Forgery",
+        "Directory Traversal"
+      ],
+      answerIndex: 0,
+      explanation: "A TOCTOU race condition occurs when a resource's state changes between the moment it is verified and the moment it is used."
+},
+{
+id: "sec-67",
+domain: "Threats & Vulnerabilities",
+type: "mc",
+prompt: "An attacker tests a list of username-and-password pairs leaked from a breached third-party website against a banking login portal. What attack is this?",
+options: [
+"Credential Stuffing",
+"Password Spraying",
+"Rainbow Table Attack",
+"Kerberoasting"
+],
+answerIndex: 0,
+explanation: "Credential stuffing automates testing leaked credential pairs across other sites, exploiting password reuse."
+},
+{
+id: "sec-68",
+domain: "Threats & Vulnerabilities",
+type: "mc",
+prompt: "A user calls the IT help desk claiming to be the VP of Finance locked out of their account while traveling and pressures the technician to bypass verification. Which social engineering principle is being abused?",
+options: [
+"Authority and Urgency",
+"Scarcity",
+"Familiarity",
+"Consensus"
+],
+answerIndex: 0,
+explanation: "Attackers combine executive authority with artificial urgency to intimidate staff into skipping identity verification procedures."
+}
   ],
 
   "CS0-004": [
