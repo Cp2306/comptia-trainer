@@ -169,9 +169,144 @@ function updateDomainDropdown() {
   select.value = sortedDomains.includes(prevValue) ? prevValue : "all";
   currentDomainFilter = select.value;
 }
+const MOCK_SPECS = {
+  "SY0-801": { minutes: 90, totalQuestions: 90 },
+  "CS0-004": { minutes: 165, totalQuestions: 85 },
+  "PT0-003": { minutes: 165, totalQuestions: 85 }
+};
+
+let mockSession = null;
+let mockTimerInterval = null;
+
+function stopMockTimer() {
+  if (mockTimerInterval) {
+    clearInterval(mockTimerInterval);
+    mockTimerInterval = null;
+  }
+}
+
+function startMockExam() {
+  const spec = MOCK_SPECS[currentExam] || { minutes: 90, totalQuestions: 90 };
+  const bank = [...(QUESTION_BANK[currentExam] || [])];
+  for (let i = bank.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [bank[i], bank[j]] = [bank[j], bank[i]];
+  }
+
+  mockSession = {
+    queue: bank.slice(0, spec.totalQuestions),
+    index: 0,
+    correct: 0,
+    domainStats: {},
+    secondsLeft: spec.minutes * 60,
+    finished: false
+  };
+
+  stopMockTimer();
+  mockTimerInterval = setInterval(() => {
+    if (!mockSession || mockSession.finished) return;
+    mockSession.secondsLeft--;
+    updateMockBarUI();
+    if (mockSession.secondsLeft <= 0) finishMockExam();
+  }, 1000);
+}
+
+function updateMockBarUI() {
+  const bar = document.getElementById("mock-bar");
+  const prog = document.getElementById("mock-progress");
+  const timer = document.getElementById("mock-timer");
+  if (!bar || !mockSession) return;
+
+  bar.classList.remove("hidden");
+  prog.textContent = `Question ${Math.min(mockSession.index + 1, mockSession.queue.length)} / ${mockSession.queue.length}`;
+  const mins = Math.floor(Math.max(0, mockSession.secondsLeft) / 60);
+  const secs = String(Math.max(0, mockSession.secondsLeft) % 60).padStart(2, "0");
+  timer.textContent = `${mins}:${secs}`;
+}
+
+function finishMockExam() {
+  if (!mockSession) return;
+  mockSession.finished = true;
+  stopMockTimer();
+
+  const bar = document.getElementById("mock-bar");
+  const panel = document.getElementById("guide-panel");
+  if (bar) bar.classList.add("hidden");
+
+  document.querySelectorAll(".card-meta, #prompt-text, #code-snippet, #options-grid, #recall-form, #feedback-box").forEach(el => el.classList.add("hidden"));
+  if (!panel) return;
+  panel.classList.remove("hidden");
+
+  const answeredCount = Math.max(1, mockSession.index);
+  const pct = mockSession.correct / mockSession.queue.length;
+  const scaledScore = Math.round(100 + pct * 800);
+  const passed = scaledScore >= 750;
+
+  const domainRows = Object.entries(mockSession.domainStats).sort().map(([dom, st]) => {
+    const dPct = Math.round((st.correct / st.total) * 100);
+    return `<div class="mock-domain-row"><span>${dom}</span><span>${st.correct}/${st.total} (${dPct}%)</span></div>`;
+  }).join("");
+
+  panel.innerHTML = `
+    <div class="mock-report">
+      <span class="guide-badge">${currentExam} OFFICIAL SIMULATION</span>
+      <div class="mock-score-big ${passed ? "mock-pass" : "mock-fail"}">${scaledScore} / 900 — ${passed ? "PASS" : "NOT PASSED"}</div>
+      <p class="guide-body">Passing Score: 750 • Answered: ${mockSession.correct} / ${mockSession.queue.length} (${Math.round(pct * 100)}%)</p>
+      <div class="mock-domain-list">${domainRows || "<p class='guide-body'>No questions answered before submission.</p>"}</div>
+      <button class="mock-finish-btn" style="margin-top:16px;" onclick="mockSession=null; loadNextQuestion();">Retake Mock Exam</button>
+    </div>
+  `;
+}
 function loadNextQuestion() {
    updateDomainDropdown();
    const guidePanel = document.getElementById("guide-panel");
+   const mockBar = document.getElementById("mock-bar");
+  if (currentMode === "mock") {
+    if (!mockSession || mockSession.finished) startMockExam();
+    if (mockSession.index >= mockSession.queue.length) {
+      finishMockExam();
+      return;
+    }
+    if (guidePanel) guidePanel.classList.add("hidden");
+    document.querySelectorAll(".card-meta, #prompt-text, #options-grid").forEach(el => el.classList.remove("hidden"));
+    awaitingNext = false;
+    feedbackBoxEl.classList.add("hidden");
+    updateMockBarUI();
+
+    let picked = { ...mockSession.queue[mockSession.index] };
+    if (picked.type === "mc") {
+      const tagged = picked.options.map((text, idx) => ({ text, isCorrect: idx === picked.answerIndex }));
+      for (let i = tagged.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+      }
+      picked.options = tagged.map(item => item.text);
+      picked.answerIndex = tagged.findIndex(item => item.isCorrect);
+    }
+    currentQuestion = picked;
+    domainBadgeEl.textContent = formatDomain(currentExam, currentQuestion.domain, currentQuestion.prompt);
+    typeBadgeEl.textContent = currentQuestion.type === "recall" ? "MOCK RECALL" : "MOCK SCENARIO";
+    promptTextEl.textContent = currentQuestion.prompt;
+    if (currentQuestion.snippet) {
+      codeSnippetEl.textContent = currentQuestion.snippet;
+      codeSnippetEl.classList.remove("hidden");
+    } else {
+      codeSnippetEl.classList.add("hidden");
+    }
+    if (currentQuestion.type === "recall") {
+      optionsGridEl.classList.add("hidden");
+      recallFormEl.classList.remove("hidden");
+      recallInputEl.value = "";
+      recallInputEl.disabled = false;
+      setTimeout(() => recallInputEl.focus(), 20);
+    } else {
+      recallFormEl.classList.add("hidden");
+      optionsGridEl.classList.remove("hidden");
+      renderOptions(currentQuestion.options);
+    }
+    return;
+  }
+  if (mockBar) mockBar.classList.add("hidden");
   if (currentMode === "tips" || currentMode === "resources") {
     renderGuidePanel(currentMode);
     return;
@@ -400,3 +535,4 @@ document.getElementById("domain-filter")?.addEventListener("change", (e) => {
   currentDomainFilter = e.target.value;
   loadNextQuestion();
 });
+document.getElementById("mock-finish-btn")?.addEventListener("click", finishMockExam);
