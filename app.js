@@ -65,7 +65,10 @@ function updateStatsUI() {
 }
 
 function getPool() {
-  const bank = QUESTION_BANK[currentExam] || [];
+  let bank = QUESTION_BANK[currentExam] || [];
+  if (currentDomainFilter !== "all") {
+    bank = bank.filter(q => formatDomain(currentExam, q.domain, q.prompt) === currentDomainFilter);
+  }
   const missedSet = new Set(state[currentExam].missedIds);
 
   if (currentMode === "missed") {
@@ -126,7 +129,48 @@ function formatDomain(exam, rawDomain, promptText) {
   }
   return (OFFICIAL_DOMAINS[exam] && OFFICIAL_DOMAINS[exam][rawDomain]) || rawDomain;
 }
+let currentDomainFilter = "all";
+
+function updateDomainDropdown() {
+  const select = document.getElementById("domain-filter");
+  if (!select) return;
+
+  const questions = QUESTION_BANK[currentExam] || [];
+  const examState = state[currentExam] || { total: 0, missedIds: [] };
+  const missedSet = new Set(examState.missedIds || []);
+  const domainCounts = {};
+
+  questions.forEach(q => {
+    const d = formatDomain(currentExam, q.domain, q.prompt);
+    if (!domainCounts[d]) domainCounts[d] = { total: 0, missed: 0 };
+    domainCounts[d].total++;
+    if (missedSet.has(q.id)) domainCounts[d].missed++;
+  });
+
+  const sortedDomains = Object.keys(domainCounts).sort();
+  let weakestDomain = null;
+  let mostMissed = 0;
+
+  sortedDomains.forEach(d => {
+    if (domainCounts[d].missed > mostMissed) {
+      mostMissed = domainCounts[d].missed;
+      weakestDomain = d;
+    }
+  });
+
+  const prevValue = currentDomainFilter;
+  select.innerHTML = `<option value="all">Domain: All Domains${weakestDomain ? ` (Needs Work: ${weakestDomain.split(" ")[0]} — ${mostMissed} missed)` : ""}</option>` +
+    sortedDomains.map(d => {
+      const missed = domainCounts[d].missed;
+      const missText = missed > 0 ? ` — ${missed} missed ⚠️` : "";
+      return `<option value="${d}">${d}${missText}</option>`;
+    }).join("");
+
+  select.value = sortedDomains.includes(prevValue) ? prevValue : "all";
+  currentDomainFilter = select.value;
+}
 function loadNextQuestion() {
+   updateDomainDropdown();
    const guidePanel = document.getElementById("guide-panel");
   if (currentMode === "tips" || currentMode === "resources") {
     renderGuidePanel(currentMode);
@@ -352,3 +396,7 @@ function renderGuidePanel(mode) {
     `).join("");
   }
 }
+document.getElementById("domain-filter")?.addEventListener("change", (e) => {
+  currentDomainFilter = e.target.value;
+  loadNextQuestion();
+});
