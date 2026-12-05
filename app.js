@@ -120,8 +120,8 @@ const OFFICIAL_DOMAINS = {
   }
 };
 
-function formatDomain(exam, rawDomain, promptText = "") {
-  if (exam === "CS0-004" && /\b(report|reporting|executive|stakeholder|metrics|kpi|lessons learned)\b/i.test(promptText)) {
+function formatDomain(exam, rawDomain, promptText) {
+  if (exam === "CS0-004" && /report|executive|stakeholder|metrics|lessons learned/i.test(promptText || "")) {
     return "4.0 Reporting & Communication";
   }
   return (OFFICIAL_DOMAINS[exam] && OFFICIAL_DOMAINS[exam][rawDomain]) || rawDomain;
