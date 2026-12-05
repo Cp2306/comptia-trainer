@@ -59,10 +59,11 @@
         <button class="pill-btn missed-pill" data-mode="missed">
           Missed Items (<span id="missed-count">0</span>)
         </button>
-      </div>
+      <button class="pill-btn" data-mode="tips">Exam Tips (25)</button>
+        <button class="pill-btn" data-mode="resources">Resources (25)</button></div>
       <button class="reset-btn" id="reset-btn" title="Reset progress for current exam">Reset Track</button>
     </div>
-
+ <div id="guide-panel" class="guide-panel hidden"></div>
     <main class="drill-card" id="drill-card">
       <div class="card-meta">
         <span class="domain-badge" id="domain-badge">Domain 1.0</span>
@@ -101,6 +102,7 @@
   </div>
 
   <script src="questions.js"></script>
+  <script src="guides.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
