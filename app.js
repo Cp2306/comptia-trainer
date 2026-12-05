@@ -79,14 +79,14 @@ function getPool() {
   }
   return bank;
 }
- const guidePanel = document.getElementById("guide-panel");
+function loadNextQuestion() {
+   const guidePanel = document.getElementById("guide-panel");
   if (currentMode === "tips" || currentMode === "resources") {
     renderGuidePanel(currentMode);
     return;
   }
   if (guidePanel) guidePanel.classList.add("hidden");
   document.querySelectorAll(".card-meta, #prompt-text, #options-grid").forEach(el => el.classList.remove("hidden"));
-function loadNextQuestion() {
   awaitingNext = false;
   feedbackBoxEl.classList.add("hidden");
   feedbackBoxEl.classList.remove("correct", "wrong");
