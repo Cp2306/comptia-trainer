@@ -28,7 +28,7 @@ const EXAM_TIPS = {
   ],
   "CS0-004": [
     { title: "Read logs from timestamp and source IP first", body: "In CySA+ log snippets, anchor on timestamps, source/destination IPs, HTTP status codes, and user agents before reading the answer choices." },
-    { title: "Spot SQL injection vs. XSS in URLs", body: "SQLi payloads look like `' OR 1=1--` or `UNION SELECT` targeting databases. XSS payloads contain `<script>`, `onerror=`, or `alert()` targeting user browsers." },
+    { title: "Spot SQL injection vs. XSS in URLs", body: "SQLi payloads look like `' OR 1=1--` or `UNION SELECT` targeting databases. XSS payloads contain `&lt;script&gt;`, `onerror=`, or `alert()` targeting user browsers." },
     { title: "Decode Base64 strings mentally by structure", body: "Strings ending in `=` or `==` with alphanumeric characters in command-line logs (like `powershell -enc`) indicate encoded obfuscation." },
     { title: "Know CVSS base metrics cold", body: "Network Attack Vector (AV:N), Low Attack Complexity (AC:L), and No Privileges Required (PR:N) create the highest critical base scores." },
     { title: "Prioritize patching by context, not CVSS alone", body: "An internet-facing server with an active exploit and high business criticality always outranks a higher CVSS flaw on an isolated internal test box." },
