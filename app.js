@@ -79,6 +79,53 @@ function getPool() {
   }
   return bank;
 }
+const OFFICIAL_DOMAINS = {
+  "SY0-801": {
+    "General Security Concepts": "1.0 General Security Concepts",
+    "Cryptography": "1.0 General Security Concepts",
+    "Threats & AI Security": "2.0 Threats, Vulnerabilities, & Attacks",
+    "Threats & Vulnerabilities": "2.0 Threats, Vulnerabilities, & Attacks",
+    "Architecture & Zero Trust": "3.0 Security Architecture",
+    "Network Security": "3.0 Security Architecture",
+    "Cloud & Virtualization": "3.0 Security Architecture",
+    "Architecture & Resilience": "3.0 Security Architecture",
+    "Architecture & Cloud Security": "3.0 Security Architecture",
+    "Ports & Protocols": "4.0 Security Operations",
+    "Identity & Access Management": "4.0 Security Operations",
+    "Security Operations": "4.0 Security Operations",
+    "Application & Endpoint Security": "4.0 Security Operations",
+    "Governance & Risk": "5.0 Security Program Management & Oversight"
+  },
+  "CS0-004": {
+    "Security Operations & Logs": "1.0 Security Operations",
+    "Windows Event Triage": "1.0 Security Operations",
+    "Threat Hunting & IOCs": "1.0 Security Operations",
+    "Vulnerability Management": "2.0 Vulnerability Management",
+    "Application Security": "2.0 Vulnerability Management",
+    "Incident Response": "3.0 Incident Response Management"
+  },
+  "PT0-003": {
+    "Engagement Management": "1.0 Engagement Management",
+    "Reporting & Cleanup": "1.0 Engagement Management",
+    "Reconnaissance & Enumeration": "2.0 Reconnaissance & Enumeration",
+    "Network Scanning": "3.0 Vulnerability Discovery & Analysis",
+    "Tools & Command Recognition": "3.0 Vulnerability Discovery & Analysis",
+    "Attacks & Exploits": "4.0 Attacks & Exploits",
+    "Network & Active Directory Attacks": "4.0 Attacks & Exploits",
+    "Web Application Exploitation": "4.0 Attacks & Exploits",
+    "Wireless & Mobile Attacks": "4.0 Attacks & Exploits",
+    "Cloud & Container Security": "4.0 Attacks & Exploits",
+    "Post-Exploitation & Privilege Escalation": "5.0 Post-exploitation & Lateral Movement",
+    "Post-Exploitation & Pivoting": "5.0 Post-exploitation & Lateral Movement"
+  }
+};
+
+function formatDomain(exam, rawDomain, promptText = "") {
+  if (exam === "CS0-004" && /\b(report|reporting|executive|stakeholder|metrics|kpi|lessons learned)\b/i.test(promptText)) {
+    return "4.0 Reporting & Communication";
+  }
+  return (OFFICIAL_DOMAINS[exam] && OFFICIAL_DOMAINS[exam][rawDomain]) || rawDomain;
+}
 function loadNextQuestion() {
    const guidePanel = document.getElementById("guide-panel");
   if (currentMode === "tips" || currentMode === "resources") {
@@ -130,7 +177,7 @@ function loadNextQuestion() {
     currentQuestion = picked;
   }
 
-  domainBadgeEl.textContent = currentQuestion.domain;
+   domainBadgeEl.textContent = formatDomain(currentExam, currentQuestion.domain, currentQuestion.prompt);
   typeBadgeEl.textContent = currentQuestion.type === "recall" ? "TYPED RECALL" : "CONCEPT / LOG";
   promptTextEl.textContent = currentQuestion.prompt;
 
