@@ -7781,9 +7781,7 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       answers: ["1102"],
       explanation: "Event ID 1102 alerts whenever the Windows Security audit log is wiped."
     }
-     { id: "cysa-rec-d2", domain: "Vulnerability Management", type: "recall", prompt: "Type the four-letter acronym for an inventory list of third-party software components and dependencies.", answers: ["sbom"], explanation: "An SBOM (Software Bill of Materials) lists all libraries and packages inside an application to track supply-chain risk." },
-    { id: "cysa-rec-d3", domain: "Incident Response and Management", type: "recall", prompt: "Type the three-letter acronym for the process used to identify the underlying cause of an incident.", answers: ["rca"], explanation: "RCA (Root Cause Analysis) uncovers why an incident occurred so permanent fixes can prevent recurrence." },
-    { id: "cysa-rec-d4", domain: "Reporting and Communication", type: "recall", prompt: "Type the four-letter incident metric measuring the average time it takes to detect a threat.", answers: ["mttd"], explanation: "MTTD (Mean Time to Detect) tracks the average elapsed time between compromise and alert detection." }
+     
 
     
     
@@ -11784,10 +11782,7 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       answerIndex: 0,
       explanation: "CVSS Scope captures whether an exploit crosses a security boundary—such as a VM escape or XSS executing inside a victim's browser."
     }
-     { id: "pen-rec-d1", domain: "Engagement Management", type: "recall", prompt: "Type the three-letter acronym for the contract defining penetration test deliverables, timelines, and scope.", answers: ["sow"], explanation: "A Statement of Work (SoW) defines exact testing scope, deliverables, schedules, and costs." },
-    { id: "pen-rec-d3", domain: "Vulnerability Discovery and Analysis", type: "recall", prompt: "Type the four-letter acronym for application testing that inspects source code without running the program.", answers: ["sast"], explanation: "SAST (Static Application Security Testing) analyzes source code or binaries at rest for flaws." },
-    { id: "pen-rec-d4", domain: "Attacks and Exploits", type: "recall", prompt: "Type the three-letter acronym for a web vulnerability allowing attackers to read arbitrary local files on a server.", answers: ["lfi"], explanation: "LFI (Local File Inclusion) exploits improper path validation to read local system files." },
-    { id: "pen-rec-d5", domain: "Post-exploitation and Lateral Movement", type: "recall", prompt: "Type the five-letter acronym for the Windows remote management protocol commonly used over ports 5985/5986.", answers: ["winrm"], explanation: "WinRM (Windows Remote Management) enables remote command execution and lateral movement over HTTP/HTTPS." }
+    
                                                                  
 
   ]
