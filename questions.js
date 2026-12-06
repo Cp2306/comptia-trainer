@@ -3871,11 +3871,8 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       prompt: "Type the default TCP port number used for SSH (Secure Shell) — final Security+ check:",
       answers: ["22"],
       explanation: "SSH uses TCP port 22 for encrypted remote command-line access, SCP, and SFTP."
-    },
-     { id: "sec-rec-d1", domain: "General Security Concepts", type: "recall", prompt: "Type the three-letter security triad standing for Confidentiality, Integrity, and Availability.", answers: ["cia"], explanation: "CIA stands for Confidentiality, Integrity, and Availability, the core foundation of information security." },
-    { id: "sec-rec-d2", domain: "Threats, Vulnerabilities, and Attacks", type: "recall", prompt: "Type the four-letter acronym for the scoring system used to rate vulnerability severity from 0.0 to 10.0.", answers: ["cvss"], explanation: "CVSS (Common Vulnerability Scoring System) provides standardized severity ratings from 0.0 to 10.0." },
-    { id: "sec-rec-d3", domain: "Security Architecture", type: "recall", prompt: "Type the three-letter recovery metric defining the maximum tolerable downtime after an outage.", answers: ["rto"], explanation: "RTO (Recovery Time Objective) is the maximum acceptable time to restore systems after a disruption." },
-    { id: "sec-rec-d5", domain: "Security Program Management and Oversight", type: "recall", prompt: "Type the three-letter acronym for a legal agreement protecting confidential information shared between parties.", answers: ["nda"], explanation: "An NDA (Non-Disclosure Agreement) legally binds parties to protect sensitive or proprietary information." }
+    }
+     
         
     
 
@@ -7783,7 +7780,7 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       prompt: "Type the Windows Security Event ID generated when the Security audit log is cleared (`The audit log was cleared` — final CySA+ check):",
       answers: ["1102"],
       explanation: "Event ID 1102 alerts whenever the Windows Security audit log is wiped."
-    },
+    }
      { id: "cysa-rec-d2", domain: "Vulnerability Management", type: "recall", prompt: "Type the four-letter acronym for an inventory list of third-party software components and dependencies.", answers: ["sbom"], explanation: "An SBOM (Software Bill of Materials) lists all libraries and packages inside an application to track supply-chain risk." },
     { id: "cysa-rec-d3", domain: "Incident Response and Management", type: "recall", prompt: "Type the three-letter acronym for the process used to identify the underlying cause of an incident.", answers: ["rca"], explanation: "RCA (Root Cause Analysis) uncovers why an incident occurred so permanent fixes can prevent recurrence." },
     { id: "cysa-rec-d4", domain: "Reporting and Communication", type: "recall", prompt: "Type the four-letter incident metric measuring the average time it takes to detect a threat.", answers: ["mttd"], explanation: "MTTD (Mean Time to Detect) tracks the average elapsed time between compromise and alert detection." }
@@ -11786,7 +11783,7 @@ explanation: "Attackers combine executive authority with artificial urgency to i
       ],
       answerIndex: 0,
       explanation: "CVSS Scope captures whether an exploit crosses a security boundary—such as a VM escape or XSS executing inside a victim's browser."
-    },
+    }
      { id: "pen-rec-d1", domain: "Engagement Management", type: "recall", prompt: "Type the three-letter acronym for the contract defining penetration test deliverables, timelines, and scope.", answers: ["sow"], explanation: "A Statement of Work (SoW) defines exact testing scope, deliverables, schedules, and costs." },
     { id: "pen-rec-d3", domain: "Vulnerability Discovery and Analysis", type: "recall", prompt: "Type the four-letter acronym for application testing that inspects source code without running the program.", answers: ["sast"], explanation: "SAST (Static Application Security Testing) analyzes source code or binaries at rest for flaws." },
     { id: "pen-rec-d4", domain: "Attacks and Exploits", type: "recall", prompt: "Type the three-letter acronym for a web vulnerability allowing attackers to read arbitrary local files on a server.", answers: ["lfi"], explanation: "LFI (Local File Inclusion) exploits improper path validation to read local system files." },
