@@ -468,6 +468,7 @@ pillBtns.forEach((btn) => {
     pillBtns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     currentMode = btn.dataset.mode;
+    if (currentMode === "recall") currentDomainFilter = "all";
     lastQuestionId = null;
     loadNextQuestion();
   });
@@ -532,5 +533,9 @@ function renderGuidePanel(mode) {
 }
 document.getElementById("domain-filter")?.addEventListener("change", (e) => {
   currentDomainFilter = e.target.value;
+  if (currentMode === "recall" && currentDomainFilter !== "all") {
+    currentMode = "all";
+    pillBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === "all"));
+  }
   loadNextQuestion();
 });
