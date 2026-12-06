@@ -82,9 +82,9 @@ const EXAM_TIPS = {
   ]
 };
 const STUDY_RESOURCES = [
-  { category: "Official", title: "CompTIA Security+ (SY0-801) Exam Objectives", desc: "Official domain breakdown, acronyms list, and AI/security topics directly from CompTIA.", url: "https://www.comptia.org/en-us/certifications/security/v8/" },
-  { category: "Official", title: "CompTIA CySA+ (CS0-004) Exam Objectives", desc: "Official blueprint covering security operations, vulnerability management, incident response, and reporting.", url: "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/" },
-  { category: "Official", title: "CompTIA PenTest+ (PT0-003) Exam Objectives", desc: "Official scope, tools, Nmap/script syntax, and engagement lifecycle requirements.", url: "https://www.comptia.org/en-us/certifications/pentest/" },
+  { category: "Official", title: "CompTIA Security+ (SY0-801) Exam Objectives", desc: "Official domain breakdown, acronyms list, and AI/security topics directly from CompTIA.", url: "https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928" },
+  { category: "Official", title: "CompTIA CySA+ (CS0-004) Exam Objectives", desc: "Official blueprint covering security operations, vulnerability management, incident response, and reporting.", url: "https://crucialexams.com/exams/comptia/cysa/cs0-004/p/comptia-cysa-cs0-004-v4-exam-objectives" },
+  { category: "Official", title: "CompTIA PenTest+ (PT0-003) Exam Objectives", desc: "Official scope, tools, Nmap/script syntax, and engagement lifecycle requirements.", url: "https://www.koenig-solutions.com/CourseContent/custom/2025225676-comptiapentestpt0003examobjectives30.pdf" },
   { category: "Video Course", title: "Professor Messer Free Video Courses", desc: "Complete, objective-by-objective free video training series for CompTIA certifications.", url: "https://professormesser.com" },
   { category: "Study Groups", title: "Professor Messer YouTube & Live Study Groups", desc: "Live and archived interactive multiple-choice and PBQ walkthrough sessions.", url: "https://youtube.com" },
   { category: "Framework", title: "MITRE ATT&CK Enterprise Matrix", desc: "Essential reference for mapping attacker tactics, techniques, and procedures (TTPs) on CySA+ and PenTest+.", url: "https://mitre.org" },
