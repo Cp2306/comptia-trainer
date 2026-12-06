@@ -298,7 +298,6 @@ function endBlitzGame() {
   `;
 }
 
-}
 function loadNextQuestion() {
    updateDomainDropdown();
    const guidePanel = document.getElementById("guide-panel");
