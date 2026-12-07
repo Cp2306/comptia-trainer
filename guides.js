@@ -107,4 +107,3 @@ const STUDY_RESOURCES = [
   { category: "Threat Intel", title: "VirusTotal File & URL Analyzer", desc: "Practice checking SHA-256 hashes, IP reputation, and sandbox behavior indicators.", url: "https://virustotal.com" },
   { category: "Threat Intel", title: "AbuseIPDB IP Reputation Checker", desc: "Reference for looking up suspicious source IPs from firewall and SSH brute-force logs.", url: "https://abuseipdb.com" },
   { category: "Regex & Logs", title: "Regex101 Interactive Tester", desc: "Test and debug regular expressions used in SIEM detection rules and DLP filters.", url: "https://regex101.com" }
-];
