@@ -82,9 +82,9 @@ const EXAM_TIPS = {
   ]
 };
 const STUDY_RESOURCES = [
-  { category: "Official", title: "CompTIA Security+ (SY0-801) Exam Objectives", desc: "Official domain breakdown, acronyms list, and AI/security topics directly from CompTIA.", url: "https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928" },
-  { category: "Official", title: "CompTIA CySA+ (CS0-004) Exam Objectives", desc: "Official blueprint covering security operations, vulnerability management, incident response, and reporting.", url: "https://crucialexams.com/exams/comptia/cysa/cs0-004/p/comptia-cysa-cs0-004-v4-exam-objectives/attachments/8/comptia-cysa-cs0-004-exam-objectives-(2-0).pdf" },
-  { category: "Official", title: "CompTIA PenTest+ (PT0-003) Exam Objectives", desc: "Official scope, tools, Nmap/script syntax, and engagement lifecycle requirements.", url: "https://www.koenig-solutions.com/CourseContent/custom/2025225676-comptiapentestpt0003examobjectives30.pdf" },
+  { category: "Official", title: "CompTIA Security+ (SY0-801) Exam Objectives", desc: "Official domain breakdown, acronyms list, and AI/security topics directly from CompTIA.", url: "https://optimizely.com" },
+  { category: "Official", title: "CompTIA CySA+ (CS0-004) Exam Objectives", desc: "Official blueprint covering security operations, vulnerability management, incident response, and reporting.", url: "https://crucialexams.com" },
+  { category: "Official", title: "CompTIA PenTest+ (PT0-003) Exam Objectives", desc: "Official scope, tools, Nmap/script syntax, and engagement lifecycle requirements.", url: "https://koenig-solutions.com" },
   { category: "Video Course", title: "Professor Messer Free Video Courses", desc: "Complete, objective-by-objective free video training series for CompTIA certifications.", url: "https://professormesser.com" },
   { category: "Study Groups", title: "Professor Messer YouTube & Live Study Groups", desc: "Live and archived interactive multiple-choice and PBQ walkthrough sessions.", url: "https://youtube.com" },
   { category: "Framework", title: "MITRE ATT&CK Enterprise Matrix", desc: "Essential reference for mapping attacker tactics, techniques, and procedures (TTPs) on CySA+ and PenTest+.", url: "https://mitre.org" },
@@ -96,10 +96,10 @@ const STUDY_RESOURCES = [
   { category: "Hands-On Labs", title: "Hack The Box Academy (Information Security Foundations)", desc: "Structured modules covering Nmap, Linux privilege escalation, and web enumeration.", url: "https://hackthebox.com" },
   { category: "Wargame", title: "OverTheWire: Bandit Wargame", desc: "Free SSH command-line game that builds core Linux navigation, permissions, and piping muscle memory.", url: "https://overthewire.org" },
   { category: "Cheat Sheet", title: "Nmap Official Reference Guide", desc: "Complete breakdown of scan types, timing templates, NSE scripts, and output formats.", url: "https://nmap.org" },
-  { category: "Cheat Sheet", title: "GTFOBins (Linux Privilege Escalation)", desc: "Curated list of Unix binaries that can be used to bypass local security restrictions.", url: "https://gtfobins.org/" },
-  { category: "Cheat Sheet", title: "LOLBAS (Windows Living Off The Land)", desc: "Reference for native Windows binaries abused for execution, persistence, and defense evasion.", url: "https://lolbas-project.github.io/" },
-  { category: "Cheat Sheet", title: "PayloadsAllTheThings (GitHub)", desc: "Comprehensive syntax reference for SQLi, XSS, reverse shells, and Active Directory attacks.", url: "https://github.com/swisskyrepo/payloadsallthethings" },
-  { category: "Analysis", title: "CyberChef (The Cyber Swiss Army Knife)", desc: "Browser tool for decoding Base64, hex, URL encoding, and analyzing obfuscated log payloads.", url: "https://gchq.github.io/CyberChef/" },
+  { category: "Cheat Sheet", title: "GTFOBins (Linux Privilege Escalation)", desc: "Curated list of Unix binaries that can be used to bypass local security restrictions.", url: "https://gtfobins.org" },
+  { category: "Cheat Sheet", title: "LOLBAS (Windows Living Off The Land)", desc: "Reference for native Windows binaries abused for execution, persistence, and defense evasion.", url: "https://github.io" },
+  { category: "Cheat Sheet", title: "PayloadsAllTheThings (GitHub)", desc: "Comprehensive syntax reference for SQLi, XSS, reverse shells, and Active Directory attacks.", url: "https://github.com" },
+  { category: "Analysis", title: "CyberChef (The Cyber Swiss Army Knife)", desc: "Browser tool for decoding Base64, hex, URL encoding, and analyzing obfuscated log payloads.", url: "https://github.io" },
   { category: "Vulnerability", title: "FIRST CVSS Calculator", desc: "Interactive calculator to practice scoring Attack Vector, Complexity, Privileges, and CIA impact.", url: "https://first.org" },
   { category: "Vulnerability", title: "CISA Known Exploited Vulnerabilities (KEV) Catalog", desc: "Real-world prioritized vulnerability list demonstrating active exploitation vs. raw CVSS scores.", url: "https://cisa.gov" },
   { category: "Networking", title: "Wireshark Display Filter Reference", desc: "Quick lookup for filtering TCP flags, HTTP methods, DNS queries, and SMB traffic in PCAPs.", url: "https://wireshark.org" },
